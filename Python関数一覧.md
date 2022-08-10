@@ -39,11 +39,11 @@
 　　・1: シミュレーションモード  
 　　・2: 実機モード    
 + **setServoState(bool servo_state)**  
-サーボの切り替えを行う.（ロボットが実機モードである必要がある）.  
+サーボ状態の切り替えを行う.（ロボットが実機モードである必要がある）.  
 :arrow_forward: 引数:  
 　①bool servo_state:  
-　　・True:  サーボON
-　　・False:  サーボOFF
+　　・True:  サーボON  
+　　・False:  サーボOFF  
 :arrow_heading_up: 返り値:  
 　①bool:　サーボ切り替えの成否  
 　　・True: サーボ切り替え成功  
