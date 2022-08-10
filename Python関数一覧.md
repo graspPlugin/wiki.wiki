@@ -23,7 +23,7 @@
 　　・SIM_MODE (1):  
 　　・REAL_MODE (2):  
 :arrow_heading_up: 返り値:  
-　①bool:  
+　①bool: モード切り替えの成否  
 　　・True: モード切り替え成功  
 　　・False: モード切り替え失敗    
 + **getMode(int device_id)**  
@@ -41,13 +41,11 @@
 + **setServoState(bool servo_state)**  
 サーボの切り替えを行う.（ロボットが実機モードである必要がある）.  
 :arrow_forward: 引数:  
-　①int device_id:  
-　　・ROBOT (0):  
-　　・FORCE_SENSOR (1):  
-　　・CAMERA (2):  
-　　・GRIPPER (3):  
+　①bool servo_state:  
+　　・True:  サーボON
+　　・False:  サーボOFF
 :arrow_heading_up: 返り値:  
-　①int:  
-　　・1: シミュレーションモード  
-　　・2: 実機モード    
+　①bool:　サーボ切り替えの成否  
+　　・True: サーボ切り替え成功  
+　　・False: サーボ切り替え失敗    
 ## 動作関連
