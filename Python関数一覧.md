@@ -13,7 +13,7 @@
 　①string model_name:　シャッターグリッパロボットのモデル名  
 :arrow_heading_up: 返り値:  
 　①cnoidinterface:　インスタンス  
-## 制御・通信関連
+## 制御関連
 + **setMode(int operating_mode)**  
 ロボット・力覚センサ・カメラ・グリッパ全てのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
@@ -61,4 +61,11 @@
 　①bool:　サーボ切り替えの成否  
 　　・True: サーボ切り替え成功  
 　　・False: サーボ切り替え失敗    
+## ロボット関連
++ **getModelJointAngles()**  
+モデルの各関節角度を取得する.  
+:arrow_forward: 引数:  
+　なし  
+:arrow_heading_up: 返り値:  
+　①list:　各関節角度    
 ## 動作関連
