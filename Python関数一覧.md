@@ -55,8 +55,8 @@
 サーボ状態の切り替えを行う.（ロボットが実機モードである必要がある）.  
 :arrow_forward: 引数:  
 　①bool servo_state:  
-　　・True:  サーボON  
-　　・False:  サーボOFF  
+　　・True:　サーボON  
+　　・False:　サーボOFF  
 :arrow_heading_up: 返り値:  
 　①bool:　サーボ切り替えの成否  
 　　・True:　サーボ切り替え成功  
@@ -77,7 +77,7 @@
 + **getModelPRpy(string joint_name = "default")**  
 シミュレーション上のロボットの指定した関節の位置・姿勢を取得する.  
 :arrow_forward: 引数:  
-　①string joint_name = "default": 関節の名前.デフォルトは手先.  
+　①string joint_name = "default":　関節の名前.デフォルトは手先.  
 :arrow_heading_up: 返り値:  
 　①tuple(list, list):　(位置, 姿勢)    
 + **setIKCenter()**  
