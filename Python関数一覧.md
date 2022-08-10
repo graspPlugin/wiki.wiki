@@ -6,7 +6,6 @@
 + [グリッパ関連](#anchor5)
 + [動作関連](#anchor6)
 
-
 ## <a name = "anchor1">インターフェース作成</a>
 + **createGp7ParaInterface(string model_name)**  
 パラレルグリッパロボットのインターフェースを作成する.  
