@@ -97,7 +97,7 @@
 　①bool:　成否  
 　　・True:　成功  
 　　・False:　失敗    
-+ **setIKCenter()**  
++ **setIKCenter(list q)**  
 逆運動学を解くための初期値を指定した関節角度に設定する.  
 逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
 :arrow_forward: 引数:  
@@ -108,7 +108,17 @@
 　　・False:　失敗    
 
 ## <a name = "anchor4">力覚センサ関連</a>
++ **getForce()**  
+逆運動学を解くための初期値を指定した関節角度に設定する.  
+逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
+:arrow_forward: 引数:  
+　①list q:　初期値とする関節角度  
+:arrow_heading_up: 返り値:  
+　①bool:　成否  
+　　・True:　成功  
+　　・False:　失敗    
 
 ## <a name = "anchor5">グリッパ関連</a>
+
 
 ## <a name = "anchor6">動作関連</a>
