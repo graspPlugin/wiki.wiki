@@ -12,6 +12,7 @@
 　　・True:　モード切り替え成功  
 　　・False:　モード切り替え失敗    
 + **setMode(int device_id, int operating_mode)**  
+ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
 　①int device_id:  
 　　・ROBOT (0):  
