@@ -1,5 +1,18 @@
 [[_TOC_]]
 # 関数一覧
+## インターフェース作成
++ **createGp7ParaInterface(string model_name)**  
+パラレルグリッパロボットのインターフェースを作成する.  
+:arrow_forward: 引数:  
+　①string model_name:　パラレルグリッパロボットのモデル名  
+:arrow_heading_up: 返り値:  
+　①cnoidinterface:　インスタンス  
++ **createGp7ShutInterface(string model_name)**  
+シャッターグリッパロボットのインターフェースを作成する.  
+:arrow_forward: 引数:  
+　①string model_name:　シャッターグリッパロボットのモデル名  
+:arrow_heading_up: 返り値:  
+　①cnoidinterface:　インスタンス  
 ## 制御・通信関連
 + **setMode(int operating_mode)**  
 ロボット・力覚センサ・カメラ・グリッパ全てのモードを指定したモードに切り替える.  
