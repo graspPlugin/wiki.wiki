@@ -8,7 +8,7 @@
 　　・SIM_MODE (1):　シミュレーションモードに切り替える.<br>
 　　・REAL_MODE (2):　実機モードに切り替える. ロボット・力覚センサ・カメラ・グリッパの全てがオンライン状態である必要がある.<br>
 :arrow_heading_up: 返り値:<br>
-　①bool set_operating_mode_successfly:　モード切り替えの成否<br>
+　①bool:　モード切り替えの成否<br>
 　　・True:　モード切り替え成功<br>
 　　・False:　モード切り替え失敗<br><br>
 + **setMode(int device_id, int operating_mode)**<br>
@@ -22,7 +22,7 @@
 　　・SIM_MODE (1):<br>
 　　・REAL_MODE (2):<br>
 :arrow_heading_up: 返り値:<br>
-　①bool set_operating_mode_successfly:<br>
+　①bool:<br>
 　　・True: モード切り替え成功<br>
 　　・False: モード切り替え失敗<br><br>
 
