@@ -26,5 +26,16 @@
 　①bool:  
 　　・True: モード切り替え成功  
 　　・False: モード切り替え失敗    
-
++ **getMode(int device_id)**  
+ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを取得する.  
+:arrow_forward: 引数:  
+　①int device_id:  
+　　・ROBOT (0):  
+　　・FORCE_SENSOR (1):  
+　　・CAMERA (2):  
+　　・GRIPPER (3):  
+:arrow_heading_up: 返り値:  
+　①int:  
+　　・1: シミュレーションモード  
+　　・2: 実機モード    
 ## 動作関連
