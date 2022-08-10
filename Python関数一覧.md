@@ -63,9 +63,21 @@
 　　・False: サーボ切り替え失敗    
 ## ロボット関連
 + **getModelJointAngles()**  
-モデルの各関節角度を取得する.  
+シミュレーション上のロボットの各関節角度を取得する.  
 :arrow_forward: 引数:  
 　なし  
 :arrow_heading_up: 返り値:  
-　①list:　各関節角度    
+　①list:　各関節角度が格納されたリスト    
++ **getRealJointAngles()**  
+実機の各関節角度を取得する.  
+:arrow_forward: 引数:  
+　なし  
+:arrow_heading_up: 返り値:  
+　①list:　各関節角度が格納されたリスト    
++ **getModelPRpy(string joint_name = "default")**  
+シミュレーション上のロボットの指定した関節の位置・姿勢を取得する.  
+:arrow_forward: 引数:  
+　①string joint_name = "default": 関節の名前.デフォルトは手先.  
+:arrow_heading_up: 返り値:  
+　①tuple(list, list):　(位置, 姿勢)    
 ## 動作関連
