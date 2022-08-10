@@ -1,13 +1,14 @@
 # 関数一覧
 # 目次
 + [インターフェース作成](#anchor1)
-+ [制御関連](#anchor1_5)
-+ [ロボット関連](#anchor2)
-+ [力覚センサ関連](#anchor3)
-+ [グリッパ関連](#anchor4)
-+ [動作関連](#anchor5)
++ [制御関連](#anchor2)
++ [ロボット関連](#anchor3)
++ [力覚センサ関連](#anchor4)
++ [グリッパ関連](#anchor5)
++ [動作関連](#anchor6)
 
-## インターフェース作成
+
+## <a name = "anchor1">インターフェース作成</a>
 + **createGp7ParaInterface(string model_name)**  
 パラレルグリッパロボットのインターフェースを作成する.  
 :arrow_forward: 引数:  
