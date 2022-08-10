@@ -37,8 +37,8 @@
 　　・REAL_MODE (2):  
 :arrow_heading_up: 返り値:  
 　①bool: モード切り替えの成否  
-　　・True: モード切り替え成功  
-　　・False: モード切り替え失敗    
+　　・True:　モード切り替え成功  
+　　・False:　モード切り替え失敗    
 + **getMode(int device_id)**  
 ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを取得する.  
 :arrow_forward: 引数:  
@@ -49,8 +49,8 @@
 　　・GRIPPER (3):  
 :arrow_heading_up: 返り値:  
 　①int:  
-　　・1: シミュレーションモード  
-　　・2: 実機モード    
+　　・1:　シミュレーションモード  
+　　・2:　実機モード    
 + **setServoState(bool servo_state)**  
 サーボ状態の切り替えを行う.（ロボットが実機モードである必要がある）.  
 :arrow_forward: 引数:  
@@ -59,8 +59,8 @@
 　　・False:  サーボOFF  
 :arrow_heading_up: 返り値:  
 　①bool:　サーボ切り替えの成否  
-　　・True: サーボ切り替え成功  
-　　・False: サーボ切り替え失敗    
+　　・True:　サーボ切り替え成功  
+　　・False:　サーボ切り替え失敗    
 ## ロボット関連
 + **getModelJointAngles()**  
 シミュレーション上のロボットの各関節角度を取得する.  
@@ -87,6 +87,6 @@
 　なし  
 :arrow_heading_up: 返り値:  
 　①bool:　成否  
-　　・True: 成功  
-　　・False: 失敗    
+　　・True:　成功  
+　　・False:　失敗    
 ## 動作関連
