@@ -38,4 +38,16 @@
 　①int:  
 　　・1: シミュレーションモード  
 　　・2: 実機モード    
++ **setServoState(bool servo_state)**  
+サーボの切り替えを行う.（ロボットが実機モードである必要がある）.  
+:arrow_forward: 引数:  
+　①int device_id:  
+　　・ROBOT (0):  
+　　・FORCE_SENSOR (1):  
+　　・CAMERA (2):  
+　　・GRIPPER (3):  
+:arrow_heading_up: 返り値:  
+　①int:  
+　　・1: シミュレーションモード  
+　　・2: 実機モード    
 ## 動作関連
