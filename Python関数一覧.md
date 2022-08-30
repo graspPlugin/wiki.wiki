@@ -35,7 +35,7 @@ gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 from cnoid.CnoidInterface import *
 gp7_para = createGp7ShutInterface("gp7_shuttergripper_z_wrist")
 ```
-</details>    
+</details><br><br>
 
 ## <a name = "anchor2">制御関連</a>
 + **setMode(int operating_mode)**  
@@ -56,7 +56,7 @@ from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 gp7_para.setMode(REAL_MODE)
 ```
-</details>    
+</details><br><br>
 
 + **setMode(int device_id, int operating_mode)**  
 ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを指定したモードに切り替える.  
@@ -81,7 +81,7 @@ from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 gp7_para.setMode(GRIPPER, REAL_MODE)
 ```
-</details>    
+</details><br><br>
 
 + **getMode(int device_id)**  
 ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを取得する.  
@@ -103,7 +103,7 @@ from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 gp7_para.getMode(ROBOT)
 ```
-</details>    
+</details><br><br>
 
 + **setServoState(bool servo_state)**  
 サーボ状態の切り替えを行う.（ロボットが実機モードである必要がある）.  
@@ -123,7 +123,7 @@ from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 gp7_para.setServoState(True)
 ```
-</details>    
+</details><br><br>
 
 ## <a name = "anchor3">ロボット関連</a>
 + **getModelJointAngles()**  
@@ -140,7 +140,7 @@ from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 q = gp7_para.getModelJointAngles()
 ```
-</details>    
+</details><br><br>
 
 + **getRealJointAngles()**  
 実機の各関節角度を取得する.  
@@ -156,7 +156,7 @@ from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 q = gp7_para.getRealJointAngles()
 ```
-</details>    
+</details><br><br>
 
 + **getModelPRpy(string joint_name = "default")**  
 シミュレーション上のロボットの指定した関節の位置・姿勢を取得する.  
@@ -172,7 +172,7 @@ from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 p, R = gp7_para.getModelPRpy()
 ```
-</details>    
+</details><br><br>
 
 + **setIKCenter()**  
 逆運動学を解くための初期値をシミュレーターのロボットの位置に設定する.  
@@ -210,7 +210,7 @@ gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 forces = gp7_para.getForce()
 print(f"Fx: {forces[0]}")
 ```
-</details>    
+</details><br><br>
 
 ## <a name = "anchor5">グリッパ関連</a>
 
