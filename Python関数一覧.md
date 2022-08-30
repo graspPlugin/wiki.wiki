@@ -20,7 +20,7 @@
 from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 ```
-</details>    
+</details><br><br>
 
 + **createGp7ShutInterface(string model_name)**  
 シャッターグリッパロボットのインターフェースを作成する.  
