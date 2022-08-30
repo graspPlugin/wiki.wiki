@@ -13,12 +13,29 @@
 　①string model_name:　パラレルグリッパロボットのモデル名  
 :arrow_heading_up: 返り値:  
 　①cnoidinterface:　パラレルインターフェース  
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+```
+</details>    
+
 + **createGp7ShutInterface(string model_name)**  
 シャッターグリッパロボットのインターフェースを作成する.  
 :arrow_forward: 引数:  
 　①string model_name:　シャッターグリッパロボットのモデル名  
 :arrow_heading_up: 返り値:  
 　①cnoidinterface:　シャッターインターフェース    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ShutInterface("gp7_shuttergripper_z_wrist")
+```
+</details>    
 
 ## <a name = "anchor2">制御関連</a>
 + **setMode(int operating_mode)**  
@@ -31,6 +48,16 @@
 　①bool:　モード切り替えの成否  
 　　・True:　モード切り替え成功  
 　　・False:　モード切り替え失敗    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para.setMode(REAL_MODE)
+```
+</details>    
+
 + **setMode(int device_id, int operating_mode)**  
 ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
@@ -46,6 +73,16 @@
 　①bool: モード切り替えの成否  
 　　・True:　モード切り替え成功  
 　　・False:　モード切り替え失敗    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para.setMode(GRIPPER, REAL_MODE)
+```
+</details>    
+
 + **getMode(int device_id)**  
 ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを取得する.  
 :arrow_forward: 引数:  
@@ -58,6 +95,16 @@
 　①int:  
 　　・1:　シミュレーションモード  
 　　・2:　実機モード    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para.getMode(ROBOT)
+```
+</details>    
+
 + **setServoState(bool servo_state)**  
 サーボ状態の切り替えを行う.（ロボットが実機モードである必要がある）.  
 :arrow_forward: 引数:  
@@ -69,6 +116,15 @@
 　　・True:　サーボ切り替え成功  
 　　・False:　サーボ切り替え失敗    
 
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para.setServoState(True)
+```
+</details>    
+
 ## <a name = "anchor3">ロボット関連</a>
 + **getModelJointAngles()**  
 シミュレーション上のロボットの各関節角度を取得する.  
@@ -76,12 +132,32 @@
 　なし  
 :arrow_heading_up: 返り値:  
 　①list:　各関節角度が格納されたリスト    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+q = gp7_para.getModelJointAngles()
+```
+</details>    
+
 + **getRealJointAngles()**  
 実機の各関節角度を取得する.  
 :arrow_forward: 引数:  
 　なし  
 :arrow_heading_up: 返り値:  
 　①list:　各関節角度が格納されたリスト    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+q = gp7_para.getRealJointAngles()
+```
+</details>    
+
 + **getModelPRpy(string joint_name = "default")**  
 シミュレーション上のロボットの指定した関節の位置・姿勢を取得する.  
 :arrow_forward: 引数:  
@@ -96,7 +172,7 @@ from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 p, R = gp7_para.getModelPRpy()
 ```
-</details><br><br>
+</details>    
 
 + **setIKCenter()**  
 逆運動学を解くための初期値をシミュレーターのロボットの位置に設定する.  
@@ -107,6 +183,7 @@ p, R = gp7_para.getModelPRpy()
 　①bool:　成否  
 　　・True:　成功  
 　　・False:　失敗    
+
 + **setIKCenter(list q)**  
 逆運動学を解くための初期値を指定した関節角度に設定する.  
 逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
@@ -124,6 +201,16 @@ p, R = gp7_para.getModelPRpy()
 　なし  
 :arrow_heading_up: 返り値:  
 　①list:　力覚値が格納されたリスト（[Fx,Fy,Fz,Mx,My,Mz]）    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+forces = gp7_para.getForce()
+print(f"Fx: {forces[0]}")
+```
+</details>    
 
 ## <a name = "anchor5">グリッパ関連</a>
 
