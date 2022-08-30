@@ -88,6 +88,16 @@
 　①string joint_name = "default":　関節の名前.デフォルトは手先.  
 :arrow_heading_up: 返り値:  
 　①tuple(list, list):　(位置, 姿勢)    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+p, R = gp7_para.getModelPRpy()
+```
+</details><br><br>
+
 + **setIKCenter()**  
 逆運動学を解くための初期値をシミュレーターのロボットの位置に設定する.  
 逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
