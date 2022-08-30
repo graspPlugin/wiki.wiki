@@ -12,13 +12,13 @@
 :arrow_forward: 引数:  
 　①string model_name:　パラレルグリッパロボットのモデル名  
 :arrow_heading_up: 返り値:  
-　①cnoidinterface:　インスタンス  
+　①cnoidinterface:　パラレルインターフェース  
 + **createGp7ShutInterface(string model_name)**  
 シャッターグリッパロボットのインターフェースを作成する.  
 :arrow_forward: 引数:  
 　①string model_name:　シャッターグリッパロボットのモデル名  
 :arrow_heading_up: 返り値:  
-　①cnoidinterface:　インスタンス    
+　①cnoidinterface:　シャッターインターフェース    
 
 ## <a name = "anchor2">制御関連</a>
 + **setMode(int operating_mode)**  
