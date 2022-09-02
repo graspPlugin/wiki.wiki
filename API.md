@@ -219,8 +219,9 @@ print(f"Fx: {forces[0]}")
 + **moveJ(int servo_power, list target_joint_angles, list forces, bool is_wait, bool check_coll)**  
 ロボットを指定した関節角度に移動させる.  
 :arrow_forward: 引数:  
-　①int servo_power:　サーボパワー(1~100).　値が大きいほど動作スピードが上がる.  
-　②list target_joint_angles:　
+　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
+　②list target_joint_angles:　関節角度の配列.　第１関節から順に[q1,q2,...q6]の順に指定する.　単位は[deg].  
+　③list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメントが[Nm]  
 :arrow_heading_up: 返り値:  
 　①cnoidinterface:　パラレルインターフェース  
 
