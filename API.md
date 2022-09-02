@@ -216,3 +216,18 @@ print(f"Fx: {forces[0]}")
 
 
 ## <a name = "anchor6">動作関連</a>
++ **moveJ(int servo_power, list target_joint_angles, list forces, bool is_wait, bool check_coll)**  
+ロボットを指定した関節角度に移動させる.  
+:arrow_forward: 引数:  
+　①int servo_power:　サーボパワー(1~100).　値が大きいほど動作スピードが上がる.  
+　②list target_joint_angles:　
+:arrow_heading_up: 返り値:  
+　①cnoidinterface:　パラレルインターフェース  
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+```
+</details><br><br>
