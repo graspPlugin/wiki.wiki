@@ -200,7 +200,7 @@ p, R = gp7_para.getModelPRpy()
 :arrow_forward: 引数:  
 　なし  
 :arrow_heading_up: 返り値:  
-　①list:　力覚値が格納されたリスト（[Fx,Fy,Fz,Mx,My,Mz]）    
+　①list:　各力覚値が格納されたリスト（[Fx,Fy,Fz,Mx,My,Mz]）    
 
 <details><summary>サンプルコード</summary>
 
