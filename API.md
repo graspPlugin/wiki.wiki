@@ -295,7 +295,7 @@ gp7_para.moveL(speed, p, forces, True, True)
 </details><br><br>
 
 + **moveP(int servo_power, list p, list R, list forces, bool is_wait, bool check_coll)**  
-ロボットを指定した位置・姿勢に移動させる. grasp-plaginの逆運動学を解く機能を使用している.　手先(palm)を基準としている.  
+ロボットを指定した位置・姿勢に移動させる. grasp-plaginの逆運動学を解く機能を使用している.　手先(palm)を基準として逆運動学を解いている.  
 :arrow_forward: 引数:  
 　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
 　②list p:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
