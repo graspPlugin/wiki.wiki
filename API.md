@@ -16,7 +16,7 @@
 :arrow_forward: 引数:  
 　①string model_name:　パラレルグリッパロボットのモデル名  
 :arrow_heading_up: 返り値:  
-　①cnoidinterface:　パラレルインターフェース  
+　①CnoidInterface:　パラレルインターフェース  
 
 <details><summary>サンプルコード</summary>
 
@@ -31,7 +31,7 @@ gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 :arrow_forward: 引数:  
 　①string model_name:　シャッターグリッパロボットのモデル名.  
 :arrow_heading_up: 返り値:  
-　①cnoidinterface:　シャッターインターフェース.    
+　①CnoidInterface:　シャッターインターフェース.    
 
 <details><summary>サンプルコード</summary>
 
@@ -347,3 +347,33 @@ gp7_para.moveGrasp(servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
 
 # <a name = "anchor2">Python Motion Module</a>
 ## <a name = "anchor2_1">動作関連</a>
++ **moveJ(CnoidInterface gp7, int servo_power, list target_joint_angles, list forces, bool is_wait, bool check_coll)**  
+ロボットを指定した関節角度に移動させる.  
+:arrow_forward: 引数:  
+　①CnoidInterface gp7:　ロボットインターフェース.
+　②int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
+　③list target_joint_angles:　関節角度の配列.　第１関節から順に[q1,q2,...q6]の順に指定する.　単位は[deg].  
+　④list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.  
+　　　　　　　単位は力[N]，モーメント[Nm].  
+　⑤bool is_wait:　動作中，スリープするかどうかを指定する.  
+　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
+　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットに指令を送ることができる.  
+　⑥bool check_coll:　干渉判定を行うかどうかを指定する.  
+　　・True:　干渉判定を行う.  
+　　・False:　干渉判定を行わない.  
+:arrow_heading_up: 返り値:  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+servo_power = 1
+q = [0,0,0,0,-90,0]
+forces = [50,50,50,1,1,1]
+moveJ(gp7_para, servo_power, q, forces, True, True)
+```
+</details><br><br>
