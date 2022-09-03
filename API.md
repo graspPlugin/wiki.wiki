@@ -46,7 +46,8 @@ gp7_para = createGp7ShutInterface("gp7_shuttergripper_z_wrist")
 :arrow_forward: 引数:  
 　①int operating_mode:　切り替えるモード.  
 　　・SIM_MODE (1):　シミュレーションモードに切り替える.  
-　　・REAL_MODE (2):　実機モードに切り替える. ロボット・力覚センサ・カメラ・グリッパの全てがオンライン状態である必要がある.  
+　　・REAL_MODE (2):　実機モードに切り替える.  
+　　　　　　　　ロボット・力覚センサ・カメラ・グリッパの全てがオンライン状態である必要がある.  
 :arrow_heading_up: 返り値:  
 　①bool:　モード切り替えの成否.  
 　　・True:　モード切り替え成功.  
