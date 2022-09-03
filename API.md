@@ -7,7 +7,8 @@
    + [グリッパ関連](#anchor1_5)
    + [動作関連](#anchor1_6)
 
-## <a name = "anchor1">インターフェース作成</a>
+# <a name = "anchor1">CnoidInterface</a>
+## <a name = "anchor1_1">インターフェース作成</a>
 + **createGp7ParaInterface(string model_name)**  
 パラレルグリッパロボットのインターフェースを作成する.  
 :arrow_forward: 引数:  
@@ -38,7 +39,7 @@ gp7_para = createGp7ShutInterface("gp7_shuttergripper_z_wrist")
 ```
 </details><br><br>
 
-## <a name = "anchor2">制御関連</a>
+## <a name = "anchor1_2">制御関連</a>
 + **setMode(int operating_mode)**  
 ロボット・力覚センサ・カメラ・グリッパ全てのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
@@ -126,7 +127,7 @@ gp7_para.setServoState(True)
 ```
 </details><br><br>
 
-## <a name = "anchor3">ロボット関連</a>
+## <a name = "anchor1_3">ロボット関連</a>
 + **getModelJointAngles()**  
 シミュレーション上のロボットの各関節角度を取得する.  
 :arrow_forward: 引数:  
@@ -195,7 +196,7 @@ p, R = gp7_para.getModelPRpy()
 　　・True:　成功  
 　　・False:　失敗    
 
-## <a name = "anchor4">力覚センサ関連</a>
+## <a name = "anchor1_4">力覚センサ関連</a>
 + **getForce()**  
 全ての軸に対する力・モーメントの値を取得する.  
 :arrow_forward: 引数:  
@@ -213,10 +214,10 @@ print(f"Fx: {forces[0]}")
 ```
 </details><br><br>
 
-## <a name = "anchor5">グリッパ関連</a>
+## <a name = "anchor1_5">グリッパ関連</a>
 
 
-## <a name = "anchor6">動作関連</a>
+## <a name = "anchor1_6">動作関連</a>
 + **moveJ(int servo_power, list target_joint_angles, list forces, bool is_wait, bool check_coll)**  
 ロボットを指定した関節角度に移動させる.  
 :arrow_forward: 引数:  
