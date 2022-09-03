@@ -6,6 +6,7 @@
    + [力覚センサ関連](#anchor1_4)
    + [グリッパ関連](#anchor1_5)
    + [動作関連](#anchor1_6)
++ [Python Motion Module](#anchor2)
 
 # <a name = "anchor1">CnoidInterface</a>
 ## <a name = "anchor1_1">インターフェース作成</a>
@@ -234,3 +235,6 @@ from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 ```
 </details><br><br>
+
+
+# <a name = "anchor2">Python Motion Module</a>
