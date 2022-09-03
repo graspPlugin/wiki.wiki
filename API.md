@@ -224,7 +224,8 @@ print(f"Fx: {forces[0]}")
 :arrow_forward: 引数:  
 　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
 　②list target_joint_angles:　関節角度の配列.　第１関節から順に[q1,q2,...q6]の順に指定する.　単位は[deg].  
-　③list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
+　③list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　  
+　　　　　　　　　　単位は力[N]，モーメント[Nm].  
 　④bool is_wait:　動作中，スリープするかどうかを指定する.  
 　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
 　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットに指令を送ることができる.  
@@ -283,7 +284,7 @@ gp7_para.moveL(speed, p, forces, True, True)
 :arrow_forward: 引数:  
 　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
 　②list p:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
-　③list R:　（３×３）配列の回転行列.
+　③list R:　（３×３）配列の回転行列.  
 　④list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　⑤bool is_wait:　動作中，スリープするかどうかを指定する.  
 　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
