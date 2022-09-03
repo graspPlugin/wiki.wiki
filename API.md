@@ -7,6 +7,7 @@
    + [グリッパ関連](#anchor1_5)
    + [動作関連](#anchor1_6)
 + [Python Motion Module](#anchor2)
+   + [動作関連](#anchor2_1)
 
 # <a name = "anchor1">CnoidInterface</a>
 ## <a name = "anchor1_1">インターフェース作成</a>
@@ -313,4 +314,36 @@ gp7_para.moveP(servo_power, p, R, forces, True, True)
 ```
 </details><br><br>
 
++ **moveGrasp(int servo_power, string target_name, list offset, int graspID, list forces, bool is_wait, bool check_coll)**  
+choreonoid上でのあるオブジェクトに対して定義した把持パターンを元に，その位置まで移動する.  
+:arrow_forward: 引数:  
+　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
+　②string target_name:　対象となるオブジェクト.　chorenoid上でのオブジェクト名を入力する.  
+　③list offset:　定義した把持パターンからのオフセット距離.　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
+　④int graspID:　把持パターンを指定する.　デフォルトでは動作可能な把持パターンが選ばれ実行される.　  
+　⑤list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.  
+　　　　　　　単位は力[N]，モーメント[Nm].  
+　⑥bool is_wait:　動作中，スリープするかどうかを指定する.  
+　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
+　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットに指令を送ることができる.  
+　⑦bool check_coll:　干渉判定を行うかどうかを指定する.  
+　　・True:　干渉判定を行う.  
+　　・False:　干渉判定を行わない.  
+:arrow_heading_up: 返り値:  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+servo_power = 1
+forces = [50,50,50,1,1,1]
+gp7_para.moveGrasp(servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
+```
+</details><br><br>
+
 # <a name = "anchor2">Python Motion Module</a>
+## <a name = "anchor2_1">動作関連</a>
