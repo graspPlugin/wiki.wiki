@@ -9,7 +9,7 @@
 + [Python Motion Module](#anchor2)
 
 # <a name = "anchor1">CnoidInterface</a>
-### <a name = "anchor1_1">インターフェース作成</a>
+## <a name = "anchor1_1">インターフェース作成</a>
 + **createGp7ParaInterface(string model_name)**  
 パラレルグリッパロボットのインターフェースを作成する.  
 :arrow_forward: 引数:  
@@ -28,9 +28,9 @@ gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 + **createGp7ShutInterface(string model_name)**  
 シャッターグリッパロボットのインターフェースを作成する.  
 :arrow_forward: 引数:  
-　①string model_name:　シャッターグリッパロボットのモデル名  
+　①string model_name:　シャッターグリッパロボットのモデル名.  
 :arrow_heading_up: 返り値:  
-　①cnoidinterface:　シャッターインターフェース    
+　①cnoidinterface:　シャッターインターフェース.    
 
 <details><summary>サンプルコード</summary>
 
@@ -44,13 +44,13 @@ gp7_para = createGp7ShutInterface("gp7_shuttergripper_z_wrist")
 + **setMode(int operating_mode)**  
 ロボット・力覚センサ・カメラ・グリッパ全てのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
-　①int operating_mode:　切り替えるモード  
+　①int operating_mode:　切り替えるモード.  
 　　・SIM_MODE (1):　シミュレーションモードに切り替える.  
 　　・REAL_MODE (2):　実機モードに切り替える. ロボット・力覚センサ・カメラ・グリッパの全てがオンライン状態である必要がある.  
 :arrow_heading_up: 返り値:  
-　①bool:　モード切り替えの成否  
-　　・True:　モード切り替え成功  
-　　・False:　モード切り替え失敗    
+　①bool:　モード切り替えの成否.  
+　　・True:　モード切り替え成功.  
+　　・False:　モード切り替え失敗.    
 
 <details><summary>サンプルコード</summary>
 
@@ -64,18 +64,18 @@ gp7_para.setMode(REAL_MODE)
 + **setMode(int device_id, int operating_mode)**  
 ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
-　①int device_id:  
-　　・ROBOT (0):  
-　　・FORCE_SENSOR (1):  
-　　・CAMERA (2):  
-　　・GRIPPER (3):  
-　②int operating_mode:  
-　　・SIM_MODE (1):  
-　　・REAL_MODE (2):  
+　①int device_id:　デバイスID.　モードを切り替えたいデバイスのデバイスIDを入力する.  
+　　・ROBOT (0):　ロボット.  
+　　・FORCE_SENSOR (1):　力覚センサ.  
+　　・CAMERA (2):　カメラ.  
+　　・GRIPPER (3):　グリッパ.  
+　②int operating_mode:　切り替えるモード.  
+　　・SIM_MODE (1):　指定したデバイスをシミュレーションモードに切り替える.  
+　　・REAL_MODE (2):　指定したデバイスを実機モードに切り替える.  
 :arrow_heading_up: 返り値:  
-　①bool: モード切り替えの成否  
-　　・True:　モード切り替え成功  
-　　・False:　モード切り替え失敗    
+　①bool: モード切り替えの成否.  
+　　・True:　モード切り替え成功.  
+　　・False:　モード切り替え失敗.    
 
 <details><summary>サンプルコード</summary>
 
@@ -89,15 +89,15 @@ gp7_para.setMode(GRIPPER, REAL_MODE)
 + **getMode(int device_id)**  
 ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを取得する.  
 :arrow_forward: 引数:  
-　①int device_id:  
-　　・ROBOT (0):  
-　　・FORCE_SENSOR (1):  
-　　・CAMERA (2):  
-　　・GRIPPER (3):  
+　①int device_id:　デバイスID.　モードを取得したいデバイスのデバイスIDを入力する.  
+　　・ROBOT (0):　ロボット.  
+　　・FORCE_SENSOR (1):　力覚センサ.  
+　　・CAMERA (2):　カメラ.  
+　　・GRIPPER (3):　グリッパ.  
 :arrow_heading_up: 返り値:  
 　①int:  
-　　・1:　シミュレーションモード  
-　　・2:　実機モード    
+　　・1:　シミュレーションモード.  
+　　・2:　実機モード.    
 
 <details><summary>サンプルコード</summary>
 
@@ -112,12 +112,12 @@ gp7_para.getMode(ROBOT)
 サーボ状態の切り替えを行う.（ロボットが実機モードである必要がある）.  
 :arrow_forward: 引数:  
 　①bool servo_state:  
-　　・True:　サーボON  
-　　・False:　サーボOFF  
+　　・True:　サーボON.  
+　　・False:　サーボOFF.  
 :arrow_heading_up: 返り値:  
-　①bool:　サーボ切り替えの成否  
-　　・True:　サーボ切り替え成功  
-　　・False:　サーボ切り替え失敗    
+　①bool:　サーボ切り替えの成否.  
+　　・True:　サーボ切り替え成功.  
+　　・False:　サーボ切り替え失敗.    
 
 <details><summary>サンプルコード</summary>
 
@@ -132,9 +132,9 @@ gp7_para.setServoState(True)
 + **getModelJointAngles()**  
 シミュレーション上のロボットの各関節角度を取得する.  
 :arrow_forward: 引数:  
-　なし  
+　なし.  
 :arrow_heading_up: 返り値:  
-　①list:　各関節角度が格納されたリスト    
+　①list:　各関節角度が格納されたリスト.    
 
 <details><summary>サンプルコード</summary>
 
@@ -148,9 +148,9 @@ q = gp7_para.getModelJointAngles()
 + **getRealJointAngles()**  
 実機の各関節角度を取得する.  
 :arrow_forward: 引数:  
-　なし  
+　なし.  
 :arrow_heading_up: 返り値:  
-　①list:　各関節角度が格納されたリスト    
+　①list:　各関節角度が格納されたリスト.    
 
 <details><summary>サンプルコード</summary>
 
@@ -161,10 +161,10 @@ q = gp7_para.getRealJointAngles()
 ```
 </details><br><br>
 
-+ **getModelPRpy(string joint_name = "default")**  
++ **getModelPRpy(string joint_name = "palm")**  
 シミュレーション上のロボットの指定した関節の位置・姿勢を取得する.  
 :arrow_forward: 引数:  
-　①string joint_name = "default":　関節の名前.デフォルトは手先.  
+　①string joint_name = "palm":　関節の名前.　デフォルトは手先.  
 :arrow_heading_up: 返り値:  
 　①tuple(list, list):　(位置, 姿勢)    
 
@@ -181,29 +181,29 @@ p, R = gp7_para.getModelPRpy()
 逆運動学を解くための初期値を現在のシミュレーターのロボットの位置に設定する.  
 逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
 :arrow_forward: 引数:  
-　なし  
+　なし.  
 :arrow_heading_up: 返り値:  
-　①bool:　成否  
-　　・True:　成功  
-　　・False:　失敗    
+　①bool:　成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
 
 + **setIKCenter(list q)**  
 逆運動学を解くための初期値を指定した関節角度に設定する.  
 逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
 :arrow_forward: 引数:  
-　①list q:　初期値とする関節角度  
+　①list q:　初期値とする関節角度.  
 :arrow_heading_up: 返り値:  
-　①bool:　成否  
-　　・True:　成功  
-　　・False:　失敗    
+　①bool:　成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
 
 ## <a name = "anchor1_4">力覚センサ関連</a>
 + **getForce()**  
 全ての軸に対する力・モーメントの値を取得する.  
 :arrow_forward: 引数:  
-　なし  
+　なし.  
 :arrow_heading_up: 返り値:  
-　①list:　各力覚値が格納されたリスト（[Fx,Fy,Fz,Mx,My,Mz]）    
+　①list:　各力覚値が格納されたリスト.（[Fx,Fy,Fz,Mx,My,Mz]）    
 
 <details><summary>サンプルコード</summary>
 
@@ -224,17 +224,89 @@ print(f"Fx: {forces[0]}")
 :arrow_forward: 引数:  
 　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
 　②list target_joint_angles:　関節角度の配列.　第１関節から順に[q1,q2,...q6]の順に指定する.　単位は[deg].  
-　③list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメントが[Nm]  
+　③list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
+　④bool is_wait:　動作中，スリープするかどうかを指定する.  
+　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
+　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットに指令を送ることができる.  
+　⑤bool check_coll:　干渉判定を行うかどうかを指定する.  
+　　・True:　干渉判定を行う.  
+　　・False:　干渉判定を行わない.  
 :arrow_heading_up: 返り値:  
-　①cnoidinterface:　パラレルインターフェース  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
 
 <details><summary>サンプルコード</summary>
 
 ```
 from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+servo_power = 1
+q = [0,0,0,0,-90,0]
+forces = [50,50,50,1,1,1]
+gp7_para.moveJ(servo_power, q, forces, True, True)
 ```
 </details><br><br>
 
++ **moveL(float speed, list target_coordinates, list forces, bool is_wait, bool check_coll)**  
+ロボットの姿勢を変えずに，指定した座標に移動させる.　手先(palm)ではなく，手の根本を指定した座標に移動させる.  
+:arrow_forward: 引数:  
+　①float speed:　動作スピードを決める値.　単位は[m/s].　上限値が決められている(0.1[m/s]).  
+　②list target_joint_angles:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
+　③list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
+　④bool is_wait:　動作中，スリープするかどうかを指定する.  
+　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
+　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットに指令を送ることができる.  
+　⑤bool check_coll:　干渉判定を行うかどうかを指定する.  
+　　・True:　干渉判定を行う.  
+　　・False:　干渉判定を行わない.  
+:arrow_heading_up: 返り値:  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+speed = 0.01
+p, R = gp7_para.getModelPRpy("WRIST")
+p[2] += 0.1
+forces = [50,50,50,1,1,1]
+gp7_para.moveL(speed, p, forces, True, True)
+```
+</details><br><br>
+
++ **moveP(int servo_power, list p, list R, list forces, bool is_wait, bool check_coll)**  
+指定した位置・姿勢に移動する. grasp-plaginの逆運動学を解く機能を使用している.　手先(palm)を基準としている.  
+:arrow_forward: 引数:  
+　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
+　②list p:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
+　③list R:　（３×３）配列の回転行列.
+　④list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
+　⑤bool is_wait:　動作中，スリープするかどうかを指定する.  
+　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
+　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットに指令を送ることができる.  
+　⑥bool check_coll:　干渉判定を行うかどうかを指定する.  
+　　・True:　干渉判定を行う.  
+　　・False:　干渉判定を行わない.  
+:arrow_heading_up: 返り値:  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+servo_power = 1
+p, R = gp7_para.getModelPRpy()
+p[2] += 0.1
+forces = [50,50,50,1,1,1]
+gp7_para.moveP(servo_power, p, R, forces, True, True)
+```
+</details><br><br>
 
 # <a name = "anchor2">Python Motion Module</a>
