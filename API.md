@@ -315,10 +315,10 @@ gp7_para.moveP(servo_power, p, R, forces, True, True)
 </details><br><br>
 
 + **moveGrasp(int servo_power, string target_name, list offset, int graspID, list forces, bool is_wait, bool check_coll)**  
-choreonoid上でのあるオブジェクトに対して定義した把持パターンを元に，その位置まで移動する.  
+指定したオブジェクトに対して定義した把持パターンを元に，その位置まで移動する.  
 :arrow_forward: 引数:  
 　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
-　②string target_name:　対象となるオブジェクト.　chorenoid上でのオブジェクト名を入力する.  
+　②string target_name:　対象となるオブジェクト.　choreonoid上でのオブジェクト名を入力する.  
 　③list offset:　定義した把持パターンからのオフセット距離.　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
 　④int graspID:　把持パターンを指定する.　デフォルトでは動作可能な把持パターンが選ばれ実行される.　  
 　⑤list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.  
