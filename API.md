@@ -535,7 +535,13 @@ rotationMoveAtPalm(gp7_para, servo_power, [30,0,0], [0,0,0], forces, True, True)
 <details><summary>サンプルコード</summary>
 
 ```
+import sys
+from cnoid.Util import *
 from cnoid.CnoidInterface import *
+topdir = executableTopDirectory
+MotionModulePath = topdir + "/ext/graspPlugin/CnoidInterface/python_MotionModule/"
+sys.path.append(MotionModulePath)
+from MotionModule import *
 
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 servo_power = 1
