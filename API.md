@@ -287,7 +287,7 @@ from cnoid.CnoidInterface import *
 
 gp7_para = createGp7ParaInterface("gp7_paralellgripper")
 speed = 0.01
-p, R = gp7_para.getModelPRpy("WRIST")
+p, R = gp7_para.getModelPRpy("J6")
 p[2] += 0.1
 forces = [50,50,50,1,1,1]
 gp7_para.moveL(speed, p, forces, True, True)
