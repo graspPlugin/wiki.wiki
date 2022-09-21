@@ -26,7 +26,7 @@ OS: Ubuntu18.04
 Choreonoid: 1.7.0  
 
 # <a name = "anchor1_5">前提ソフトウェアのインストール</a>
-[このページ](http://133.28.122.56/gitlab/rkoba98/rcs_ros2/wikis/ROS2%E3%81%8A%E3%82%88%E3%81%B3RCS_ROS2%E3%81%AE%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
+[このページ](https://github.com/graspPlugin/wiki/wiki/ROS2,-RCS_ROS2%E3%81%AE%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
 を参考にROS2とRCS_ROS2をインストールする
 
 # <a name = "anchor2">Choreonoidのインストール</a>
