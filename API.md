@@ -23,7 +23,7 @@
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 ```
 </details><br><br>
 
@@ -61,7 +61,7 @@ gp7_para = createGp7ShutInterface("gp7_shuttergripper_z_wrist")
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 gp7_para.setMode(REAL_MODE)
 ```
 </details><br><br>
@@ -87,7 +87,7 @@ gp7_para.setMode(REAL_MODE)
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 gp7_para.setMode(GRIPPER, REAL_MODE)
 ```
 </details><br><br>
@@ -110,7 +110,7 @@ gp7_para.setMode(GRIPPER, REAL_MODE)
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 gp7_para.getMode(ROBOT)
 ```
 </details><br><br>
@@ -131,7 +131,7 @@ gp7_para.getMode(ROBOT)
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 gp7_para.setServoState(True)
 ```
 </details><br><br>
@@ -149,7 +149,7 @@ gp7_para.setServoState(True)
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 q = gp7_para.getModelJointAngles()
 ```
 </details><br><br>
@@ -166,7 +166,7 @@ q = gp7_para.getModelJointAngles()
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 q = gp7_para.getRealJointAngles()
 ```
 </details><br><br>
@@ -183,7 +183,7 @@ q = gp7_para.getRealJointAngles()
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 p, R = gp7_para.getModelPRpy()
 ```
 </details><br><br>
@@ -221,7 +221,7 @@ p, R = gp7_para.getModelPRpy()
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 forces = gp7_para.getForce()
 print(f"Fx: {forces[0]}")
 ```
@@ -254,7 +254,7 @@ print(f"Fx: {forces[0]}")
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 q = [0,0,0,0,-90,0]
 forces = [50,50,50,1,1,1]
@@ -285,7 +285,7 @@ gp7_para.moveJ(servo_power, q, forces, True, True)
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 speed = 0.01
 p, R = gp7_para.getModelPRpy("J6")
 p[2] += 0.1
@@ -318,7 +318,7 @@ gp7_para.moveL(speed, p, forces, True, True)
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 p, R = gp7_para.getModelPRpy()
 p[2] += 0.1
@@ -352,7 +352,7 @@ gp7_para.moveP(servo_power, p, R, forces, True, True)
 ```
 from cnoid.CnoidInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 forces = [50,50,50,1,1,1]
 gp7_para.moveGrasp(servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
@@ -391,7 +391,7 @@ MotionModulePath = topdir + "/ext/graspPlugin/CnoidInterface/python_MotionModule
 sys.path.append(MotionModulePath)
 from MotionModule import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 q = [0,0,0,0,-90,0]
 forces = [50,50,50,1,1,1]
@@ -429,7 +429,7 @@ MotionModulePath = topdir + "/ext/graspPlugin/CnoidInterface/python_MotionModule
 sys.path.append(MotionModulePath)
 from MotionModule import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 speed = 0.01
 forces = [50,50,50,1,1,1]
 moveRelative(gp7_para, speed, [0.1,0,0], forces, True, True)
@@ -466,7 +466,7 @@ MotionModulePath = topdir + "/ext/graspPlugin/CnoidInterface/python_MotionModule
 sys.path.append(MotionModulePath)
 from MotionModule import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 speed = 0.01
 forces = [50,50,50,1,1,1]
 translationMoveAtPalm(gp7_para, speed, [0.1,0,0], forces, True, True)
@@ -504,7 +504,7 @@ MotionModulePath = topdir + "/ext/graspPlugin/CnoidInterface/python_MotionModule
 sys.path.append(MotionModulePath)
 from MotionModule import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 forces = [50,50,50,1,1,1]
 rotationMoveAtPalm(gp7_para, servo_power, [30,0,0], [0,0,0], forces, True, True)
@@ -543,7 +543,7 @@ MotionModulePath = topdir + "/ext/graspPlugin/CnoidInterface/python_MotionModule
 sys.path.append(MotionModulePath)
 from MotionModule import *
 
-gp7_para = createGp7ParaInterface("gp7_paralellgripper")
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 forces = [50,50,50,1,1,1]
 moveGrasp(gp7_para, servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
