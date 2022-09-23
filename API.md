@@ -263,7 +263,7 @@ gp7_para.moveJ(servo_power, q, forces, True, True)
 </details><br><br>
 
 + **moveL(float speed, list target_coordinates, list forces, bool is_wait, bool check_coll)**  
-ロボットの姿勢を変えずに，指定した座標に移動させる.　手先(palm)ではなく，手の根本を指定した座標に移動させる.  
+ロボットの姿勢を変えずに，指定した座標に移動させる.　手先(palm)ではなく，手の根本(J6)を指定した座標に移動させる.  
 :arrow_forward: 引数:  
 　①float speed:　動作スピードを決める値.　単位は[m/s].　上限値が決められている(0.1[m/s]).  
 　②list target_joint_angles:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
@@ -396,6 +396,85 @@ servo_power = 1
 q = [0,0,0,0,-90,0]
 forces = [50,50,50,1,1,1]
 moveJ(gp7_para, servo_power, q, forces, True, True)
+```
+</details><br><br>
+
++ **moveL(CnoidInterface gp7, float speed, list target_coordinates, list forces, bool is_wait, bool check_coll)**  
+ロボットの姿勢を変えずに，指定した座標に移動させる.　手先(palm)ではなく，手の根本(J6)を指定した座標に移動させる.  
+:arrow_forward: 引数:  
+　①CnoidInterface gp7:　ロボットインターフェース.  
+　②float speed:　動作スピードを決める値.　単位は[m/s].　上限値が決められている(0.1[m/s]).  
+　③list target_joint_angles:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
+　④list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.  
+　　　　　　　単位は力[N]，モーメント[Nm].  
+　⑤bool is_wait:　動作中，スリープするかどうかを指定する.  
+　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
+　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットを動かすなどの指令を送ることができる.  
+　⑥bool check_coll:　干渉判定を行うかどうかを指定する.  
+　　・True:　干渉判定を行う.  
+　　・False:　干渉判定を行わない.  
+:arrow_heading_up: 返り値:  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+
+<details><summary>サンプルコード</summary>
+
+```
+import sys
+from cnoid.Util import *
+from cnoid.CnoidInterface import *
+topdir = executableTopDirectory
+MotionModulePath = topdir + "/ext/graspPlugin/CnoidInterface/python_MotionModule/"
+sys.path.append(MotionModulePath)
+from MotionModule import *
+
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
+speed = 0.01
+p, R = gp7_para.getModelPRpy("J6")
+p[2] += 0.1
+forces = [50,50,50,1,1,1]
+moveL(gp7_para, speed, p, forces, True, True)
+```
+</details><br><br>
+
++ **moveP(CnoidInterface gp7, int servo_power, list p, list R, list forces, bool is_wait, bool check_coll)**  
+ロボットを指定した位置・姿勢に移動させる. grasp-plaginの逆運動学を解く機能を使用している.　手先(palm)を基準として逆運動学を解いている.  
+:arrow_forward: 引数:  
+　①CnoidInterface gp7:　ロボットインターフェース.  
+　②int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
+　③list p:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
+　④list R:　（３×３）配列の回転行列.  
+　⑤list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.  
+　　　　　　　単位は力[N]，モーメント[Nm].  
+　⑥bool is_wait:　動作中，スリープするかどうかを指定する.  
+　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
+　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットを動かすなどの指令を送ることができる.  
+　⑦bool check_coll:　干渉判定を行うかどうかを指定する.  
+　　・True:　干渉判定を行う.  
+　　・False:　干渉判定を行わない.  
+:arrow_heading_up: 返り値:  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+
+<details><summary>サンプルコード</summary>
+
+```
+import sys
+from cnoid.Util import *
+from cnoid.CnoidInterface import *
+topdir = executableTopDirectory
+MotionModulePath = topdir + "/ext/graspPlugin/CnoidInterface/python_MotionModule/"
+sys.path.append(MotionModulePath)
+from MotionModule import *
+
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
+servo_power = 1
+p, R = gp7_para.getModelPRpy()
+p[2] += 0.1
+forces = [50,50,50,1,1,1]
+moveP(gp7_para, servo_power, p, R, forces, True, True)
 ```
 </details><br><br>
 
