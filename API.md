@@ -228,7 +228,36 @@ print(f"Fx: {forces[0]}")
 </details><br><br>
 
 ## <a name = "anchor1_5">グリッパ関連</a>
++ **moveGripper(string order, list values)**  
+グリッパを指定したオーダー通りに動かす.  
+:arrow_forward: 引数:  
+　①string order:　文字列型のオーダー.  
+　②list values:　グリッパの開き幅，電流値，速度などを指定する.  
+:arrow_heading_up: 返り値:  
+　①bool:　成否.  
+　　・True:　成功.  
+　　・False:　失敗.     
 
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.CnoidInterface import *
+
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
+gp7_para.moveGripper("open", [0]) # パラレルグリッパを最大まで開く
+gp7_para.moveGripper("open_width", [50]) # パラレルグリッパを50mm開く
+gp7_para.moveGripper("close", [200]) # パラレルグリッパを200pwmで閉じる
+gp7_para.moveGripper("close_low", [0]) # パラレルグリッパを弱め力（120pwm）で閉じる
+gp7_para.moveGripper("close_middle", [0]) # パラレルグリッパを300pwmで閉じる
+gp7_para.moveGripper("close_high", [0]) # パラレルグリッパを強めの力（350pwm）で閉じる
+
+gp7_shut = createGp7ShutInterface("gp7_shuttergripper_4finger")
+gp7_shut.moveGripper("open", [30]) # シャッターグリッパを30*2.69[mA]で開く
+gp7_shut.moveGripper("move", [30]) # シャッターグリッパを30*2.69[mA]で閉じる
+gp7_shut.moveGripper("rotate", [30]) # シャッターグリッパを30*2.69[mA]で回転させる
+gp7_shut.moveGripper("keep", [0]) # シャッターグリッパの回転を止める
+```
+</details><br><br>
 
 ## <a name = "anchor1_6">動作関連</a>
 + **moveJ(int servo_power, list target_joint_angles, list forces, bool is_wait, bool check_coll)**  
