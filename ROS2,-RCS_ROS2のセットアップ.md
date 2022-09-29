@@ -92,6 +92,15 @@ $ colcon build
 $ echo "source ~/rcs_ros2/install/local_setup.bash" >> ~/.bashrc
 ```
 
+### 力覚センサのudevファイルの設定
+力覚センサ用のudevファイルをシステムに適用することで，パソコンを再起動したりセンサを抜き差しするたびに権限を与える手間を省くことができる．
+`デバイスを接続せずに以下のコマンドを打つ`（認識されなくなってしまうため）
+```sh
+$ cd ~/rcs_ros2/src/force_sensor
+$ sudo cp 60-udev.rules /etc/udev/rules.d/
+$ sudo udevadm control --reload-rules
+```
+
 
 # 参考サイト
 + [ubuntu20.04LTSへのROS2 Foxyのインストール](https://qiita.com/porizou1/items/53053ce806304fd71f06)
