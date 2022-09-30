@@ -286,7 +286,7 @@ from cnoid.CnoidInterface import *
 gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 q = [0,0,0,0,-90,0]
-forces = [50,50,50,1,1,1]
+forces = [100,100,100,1,1,1]
 gp7_para.moveJ(servo_power, q, forces, True, True)
 ```
 </details><br><br>
@@ -318,7 +318,7 @@ gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 speed = 0.01
 p, R = gp7_para.getModelPRpy("YRC_PALM")
 p[2] += 0.1
-forces = [50,50,50,1,1,1]
+forces = [100,100,100,1,1,1]
 gp7_para.moveL(speed, p, forces, True, True)
 ```
 </details><br><br>
@@ -351,7 +351,7 @@ gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 p, R = gp7_para.getModelPRpy()
 p[2] += 0.1
-forces = [50,50,50,1,1,1]
+forces = [100,100,100,1,1,1]
 gp7_para.moveP(servo_power, p, R, forces, True, True)
 ```
 </details><br><br>
@@ -383,7 +383,7 @@ from cnoid.CnoidInterface import *
 
 gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
-forces = [50,50,50,1,1,1]
+forces = [100,100,100,1,1,1]
 gp7_para.moveGrasp(servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
 ```
 </details><br><br>
