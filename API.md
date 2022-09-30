@@ -252,9 +252,9 @@ gp7_para.moveGripper("close_middle", [0]) # パラレルグリッパを300pwmで
 gp7_para.moveGripper("close_high", [0]) # パラレルグリッパを強めの力（350pwm）で閉じる
 
 gp7_shut = createGp7ShutInterface("gp7_shuttergripper_4finger")
-gp7_shut.moveGripper("open", [30]) # シャッターグリッパを30*2.69[mA]で開く
-gp7_shut.moveGripper("move", [30]) # シャッターグリッパを30*2.69[mA]で閉じる
-gp7_shut.moveGripper("rotate", [30]) # シャッターグリッパを30*2.69[mA]で回転させる
+gp7_shut.moveGripper("open", [30]) # シャッターグリッパを30*2.69[mA]で開く(電流制御)
+gp7_shut.moveGripper("move", [30]) # シャッターグリッパを30*2.69[mA]で閉じる(電流制御)
+gp7_shut.moveGripper("rotate", [30]) # シャッターグリッパを30[rpm]で回転させる(速度制御)
 gp7_shut.moveGripper("keep", [0]) # シャッターグリッパの回転を止める
 ```
 </details><br><br>
@@ -292,7 +292,7 @@ gp7_para.moveJ(servo_power, q, forces, True, True)
 </details><br><br>
 
 + **moveL(float speed, list target_coordinates, list forces, bool is_wait, bool check_coll)**  
-ロボットの姿勢を変えずに，指定した座標に移動させる.　手先(palm)ではなく，手の根本(J6)を指定した座標に移動させる.  
+ロボットの姿勢を変えずに，指定した座標に移動させる.　手先(palm)ではなく，J6の先端(YRC_PALM)を指定した座標に移動させる.  
 :arrow_forward: 引数:  
 　①float speed:　動作スピードを決める値.　単位は[m/s].　上限値が決められている(0.1[m/s]).  
 　②list target_joint_angles:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
@@ -316,7 +316,7 @@ from cnoid.CnoidInterface import *
 
 gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 speed = 0.01
-p, R = gp7_para.getModelPRpy("J6")
+p, R = gp7_para.getModelPRpy("YRC_PALM")
 p[2] += 0.1
 forces = [50,50,50,1,1,1]
 gp7_para.moveL(speed, p, forces, True, True)
@@ -429,7 +429,7 @@ moveJ(gp7_para, servo_power, q, forces, True, True)
 </details><br><br>
 
 + **moveL(CnoidInterface gp7, float speed, list target_coordinates, list forces, bool is_wait, bool check_coll)**  
-ロボットの姿勢を変えずに，指定した座標に移動させる.　手先(palm)ではなく，手の根本(J6)を指定した座標に移動させる.  
+ロボットの姿勢を変えずに，指定した座標に移動させる.　手先(palm)ではなく，J6の先端(YRC_PALM)を指定した座標に移動させる.  
 :arrow_forward: 引数:  
 　①CnoidInterface gp7:　ロボットインターフェース.  
 　②float speed:　動作スピードを決める値.　単位は[m/s].　上限値が決められている(0.1[m/s]).  
@@ -460,7 +460,7 @@ from MotionModule import *
 
 gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 speed = 0.01
-p, R = gp7_para.getModelPRpy("J6")
+p, R = gp7_para.getModelPRpy("YRC_PALM")
 p[2] += 0.1
 forces = [50,50,50,1,1,1]
 moveL(gp7_para, speed, p, forces, True, True)
