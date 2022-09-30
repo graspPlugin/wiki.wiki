@@ -390,7 +390,7 @@ gp7_para.moveGrasp(servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
 
 # <a name = "anchor2">Python Motion Module</a>
 ## <a name = "anchor2_1">動作関連</a>
-+ **moveJ(CnoidInterface gp7, int servo_power, list target_joint_angles, list forces, bool is_wait, bool check_coll)**  
++ **moveJ(CnoidInterface gp7, int servo_power, list target_joint_angles, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True)**  
 ロボットを指定した関節角度に移動させる.  
 :arrow_forward: 引数:  
 　①CnoidInterface gp7:　ロボットインターフェース.  
