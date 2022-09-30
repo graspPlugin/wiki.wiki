@@ -390,8 +390,7 @@ gp7_para.moveGrasp(servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
 
 # <a name = "anchor2">Python Motion Module</a>
 ## <a name = "anchor2_1">動作関連</a>
-+ **moveJ(CnoidInterface gp7, int servo_power, list target_joint_angles, list forces = [100,100,100,1,1,1],
-　　　　　　bool is_wait = True, bool check_coll = True)**  
++ **moveJ(CnoidInterface gp7, int servo_power, list target_joint_angles, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True)**  
 ロボットを指定した関節角度に移動させる.  
 :arrow_forward: 引数:  
 　①CnoidInterface gp7:　ロボットインターフェース.  
@@ -424,12 +423,11 @@ from MotionModule import *
 gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 q = [0,0,0,0,-90,0]
-forces = [50,50,50,1,1,1]
-moveJ(gp7_para, servo_power, q, forces, True, True)
+moveJ(gp7_para, servo_power, q)
 ```
 </details><br><br>
 
-+ **moveL(CnoidInterface gp7, float speed, list target_coordinates, list forces, bool is_wait, bool check_coll)**  
++ **moveL(CnoidInterface gp7, float speed, list target_coordinates, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True)**  
 ロボットの姿勢を変えずに，指定した座標に移動させる.　手先(palm)ではなく，J6の先端(YRC_PALM)を指定した座標に移動させる.  
 :arrow_forward: 引数:  
 　①CnoidInterface gp7:　ロボットインターフェース.  
@@ -463,12 +461,11 @@ gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 speed = 0.01
 p, R = gp7_para.getModelPRpy("YRC_PALM")
 p[2] += 0.1
-forces = [50,50,50,1,1,1]
-moveL(gp7_para, speed, p, forces, True, True)
+moveL(gp7_para, speed, p)
 ```
 </details><br><br>
 
-+ **moveP(CnoidInterface gp7, int servo_power, list p, list R, list forces, bool is_wait, bool check_coll)**  
++ **moveP(CnoidInterface gp7, int servo_power, list p, list R, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True)**  
 ロボットを指定した位置・姿勢に移動させる. grasp-plaginの逆運動学を解く機能を使用している.　手先(palm)を基準として逆運動学を解いている.  
 :arrow_forward: 引数:  
 　①CnoidInterface gp7:　ロボットインターフェース.  
@@ -503,12 +500,11 @@ gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 p, R = gp7_para.getModelPRpy()
 p[2] += 0.1
-forces = [50,50,50,1,1,1]
-moveP(gp7_para, servo_power, p, R, forces, True, True)
+moveP(gp7_para, servo_power, p, R)
 ```
 </details><br><br>
 
-+ **moveRelative(CnoidInterface gp7, flaot speed, list target_vector, list forces, bool is_wait, bool check_coll)**  
++ **moveRelative(CnoidInterface gp7, flaot speed, list target_vector, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True)**  
 ロボットの現在位置からの相対座標を指定して移動させる.　ワールド座標系を入力する.  
 :arrow_forward: 引数:  
 　①CnoidInterface gp7:　ロボットインターフェース.  
@@ -540,12 +536,11 @@ from MotionModule import *
 
 gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 speed = 0.01
-forces = [50,50,50,1,1,1]
-moveRelative(gp7_para, speed, [0.1,0,0], forces, True, True)
+moveRelative(gp7_para, speed, [0.1,0,0])
 ```
 </details><br><br>
 
-+ **translationMoveAtPalm(CnoidInterface gp7, flaot speed, list palm_diff, list forces, bool is_wait, bool check_coll)**  
++ **translationMoveAtPalm(CnoidInterface gp7, flaot speed, list palm_diff, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True)**  
 ロボットの現在位置からの相対座標を指定して移動させる.　ハンド座標系を入力する.  
 :arrow_forward: 引数:  
 　①CnoidInterface gp7:　ロボットインターフェース.  
@@ -577,12 +572,11 @@ from MotionModule import *
 
 gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 speed = 0.01
-forces = [50,50,50,1,1,1]
-translationMoveAtPalm(gp7_para, speed, [0.1,0,0], forces, True, True)
+translationMoveAtPalm(gp7_para, speed, [0.1,0,0])
 ```
 </details><br><br>
 
-+ **rotationMoveAtPalm(CnoidInterface gp7, int servo_power, list euler, list offset, list forces, bool is_wait, bool check_coll)**  
++ **rotationMoveAtPalm(CnoidInterface gp7, int servo_power, list euler, list offset, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True)**  
 ハンド座標系の軸を回転中心に，指定した角度だけロボットを回転動作させる.　  
 :arrow_forward: 引数:  
 　①CnoidInterface gp7:　ロボットインターフェース.  
@@ -615,12 +609,11 @@ from MotionModule import *
 
 gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
-forces = [50,50,50,1,1,1]
-rotationMoveAtPalm(gp7_para, servo_power, [30,0,0], [0,0,0], forces, True, True)
+rotationMoveAtPalm(gp7_para, servo_power, [30,0,0], [0,0,0])
 ```
 </details><br><br>
 
-+ **moveGrasp(CnoidInterface gp7, int servo_power, string target_name, list offset, int graspID, list forces, bool is_wait, bool check_coll)**  
++ **moveGrasp(CnoidInterface gp7, int servo_power, string target_name, list offset = [0,0,0], int graspID = -1, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True)**  
 指定したオブジェクトに対して定義した把持パターンを元に，その位置まで移動する.  
 :arrow_forward: 引数:  
 　①CnoidInterface gp7:　ロボットインターフェース.  
@@ -654,7 +647,6 @@ from MotionModule import *
 
 gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
-forces = [50,50,50,1,1,1]
-moveGrasp(gp7_para, servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
+moveGrasp(gp7_para, servo_power, "peg_8", [0,0,0.01], 0)
 ```
 </details><br><br>
