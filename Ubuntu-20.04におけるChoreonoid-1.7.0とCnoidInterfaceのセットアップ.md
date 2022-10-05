@@ -91,7 +91,7 @@ $ readlink /usr/local/bin/choreonoid
 ### ソースコードのダウンロードと必須パッケージのインストール
 ```sh
 $ cd ~/choreonoid-1.7.0/ext/
-$ git clone http://133.28.122.56/gitlab/tsuji/grasp-plugin.git graspPlugin
+$ git clone git@github.com:graspPlugin/grasp-plugin.git graspPlugin
 $ bash ./graspPlugin/Grasp/install-requisities-ubuntu.sh
 ```
 
