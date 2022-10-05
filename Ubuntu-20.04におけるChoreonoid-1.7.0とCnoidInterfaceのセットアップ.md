@@ -89,6 +89,7 @@ $ readlink /usr/local/bin/choreonoid
 本研究室ではこのGraspPluginを用いてGP7の軌道・把持動作を生成します．
 
 ### ソースコードのダウンロードと必須パッケージのインストール
+この手順を行う前にあらかじめGitHubとSSH接続を確立しておく必要があります．[このページ](https://github.com/graspPlugin/wiki/wiki/GitHub%E3%81%A8%E3%81%AESSH%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A)を参考にあらかじめ接続しておきましょう．
 ```sh
 $ cd ~/choreonoid-1.7.0/ext/
 $ git clone git@github.com:graspPlugin/grasp-plugin.git graspPlugin
