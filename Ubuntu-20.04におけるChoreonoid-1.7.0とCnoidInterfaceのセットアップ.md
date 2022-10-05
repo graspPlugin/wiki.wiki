@@ -127,7 +127,7 @@ $ ccmake .
 方向キーで`GRASP_PLUGINS`を選択し，
 Enterキーを押してから以下のように記述する．
 ```
-Grasp;GeometryHandler;PRM;TaskBase;CnoidInterface
+Grasp;GeometryHandler;PRM;TaskBase;ROS2;CnoidInterface
 ```
 記述後に再びEnterキーを押す．
 
