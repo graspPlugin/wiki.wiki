@@ -33,7 +33,8 @@ $ echo "source /opt/ros/foxy/setup.bash" >> ~/.bashrc
 
 上を入力後，現在開いている端末を閉じ再度開く．
 <details>
-<summary>理由を知りたい方は以下参照</summary>
+<summary>理由を知りたい方はこちらから</summary>
+
 我々はShellと呼ばれるプログラムを介してOSを扱う．代表的なShellに`bash`や`zsh`，`fish`などがある．
 多くのLinuxディストリビューションはデフォルトでbashが搭載されている．
 bashを扱うにあたり設定ファイルが2つ存在する．
