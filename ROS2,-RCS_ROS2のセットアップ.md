@@ -26,7 +26,7 @@ $ sudo apt install ros-foxy-desktop
 ```
 
 ### パスの設定
-端末を開いた際にROS2用のコマンドを使用できるようにパスを通す．
+端末を開いた際にROS2用のコマンドを使用できるようにする．
 ```sh
 $ echo "source /opt/ros/foxy/setup.bash" >> ~/.bashrc
 ```
@@ -82,12 +82,12 @@ sudo apt install -y libglew-dev
 ### ソースコードのダウンロードとビルド
 ```sh
 $ cd
-$ git clone http://133.28.122.56/gitlab/rkoba98/rcs_ros2.git rcs_ros2
+$ git clone git@github.com:graspPlugin/rcs-ros2.git rcs_ros2
 $ cd ~/rcs_ros2/
 $ colcon build
 ```
 
-### パスの設定
+### .bashrc
 ```sh
 $ echo "source ~/rcs_ros2/install/local_setup.bash" >> ~/.bashrc
 ```
