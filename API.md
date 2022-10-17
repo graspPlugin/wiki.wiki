@@ -393,10 +393,9 @@ gp7_para.moveGrasp(servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
 複数の関節角度を初期値としてGraspPatternをトライし，最初にJ4がひっくり返らずに成功した初期値でmoveGraspを行う．
 動作後の姿勢でSetIKCenterするので注意．
 offsetはz軸以外を動かすとエラーが発生する可能性がある．
-:arrow_forward: 引数:
+:arrow_forward: 引数:  
 　moveGraspと共通のものは省略
-　⑧list ik_centers:　.  
-　　初期値候補となる複数の関節角度を内包したリスト.  
+　⑧list ik_centers: 初期値候補となる複数の関節角度を内包したリスト.  
 :arrow_heading_up: 返り値:  
 　①bool:　動作の成否.  
 　　・True:　成功.  
