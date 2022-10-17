@@ -652,7 +652,7 @@ moveGrasp(gp7_para, servo_power, "peg_8", [0,0,0.01], 0)
 </details><br><br>
 
 
-+ **moveGrasp(CnoidInterface gp7, int servo_power, string target_name, list offset = [0,0,0], int graspID = -1, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True), list ik_centers = [])**  
++ **moveGraspByIKCenters(CnoidInterface gp7, int servo_power, string target_name, list offset = [0,0,0], int graspID = -1, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True), list ik_centers = [])**  
 パーツの姿勢が未知の場合に，失敗せずmoveGraspを行うための関数．複数の関節角度を初期値としてGraspPatternをトライし，最初にJ4がひっくり返らずに成功した初期値でmoveGraspを行う．動作後の姿勢でSetIKCenterするので注意．offsetはz軸のみ安全，他の軸は保証しない．  
 :arrow_forward: 引数:  
 　moveGraspと共通のものは省略  
