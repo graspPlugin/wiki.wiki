@@ -388,29 +388,6 @@ gp7_para.moveGrasp(servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
 ```
 </details><br><br>
 
-+ **moveGraspByIKCenters(int servo_power, string target_name, list offset, int graspID, list forces, bool is_wait, bool check_coll, list ik_centers = [])**  
-パーツの姿勢が未知の場合に，失敗せずmoveGraspを行うための関数．複数の関節角度を初期値としてGraspPatternをトライし，最初にJ4がひっくり返らずに成功した初期値でmoveGraspを行う．動作後の姿勢でSetIKCenterするので注意．offsetはz軸のみ安全，他の軸は保証しない．  
-:arrow_forward: 引数:  
-　moveGraspと共通のものは省略  
-　⑧list ik_centers: 初期値候補となる複数の関節角度を内包したリスト.  
-:arrow_heading_up: 返り値:  
-　①bool:　動作の成否.  
-　　・True:　成功.  
-　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
-
-<details><summary>サンプルコード</summary>
-
-```
-from cnoid.CnoidInterface import *
-
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-servo_power = 1
-forces = [100,100,100,1,1,1]
-ik_centers = [[0.0, -30.0, -30.0, 0.0, -90.0, 0.0], [0.0, -30.0, -30.0, 0.0, -90.0, 90.0],[0.0, -30.0, -30.0, 0.0, -90.0, -90.0]]
-gp7_para.moveGraspByIKCenters(servo_power, "peg_8", [0,0,0.01], graspID = 0, ik_centers = ik_centers)
-```
-</details><br><br>
-
 # <a name = "anchor2">Python Motion Module</a>
 ## <a name = "anchor2_1">動作関連</a>
 + **moveJ(CnoidInterface gp7, int servo_power, list target_joint_angles, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True)**  
@@ -671,5 +648,34 @@ from MotionModule import *
 gp7_para = createGp7ParaInterface("gp7_parallelgripper")
 servo_power = 1
 moveGrasp(gp7_para, servo_power, "peg_8", [0,0,0.01], 0)
+```
+</details><br><br>
+
+
++ **moveGrasp(CnoidInterface gp7, int servo_power, string target_name, list offset = [0,0,0], int graspID = -1, list forces = [100,100,100,1,1,1], bool is_wait = True, bool check_coll = True), list ik_centers = [])**  
+パーツの姿勢が未知の場合に，失敗せずmoveGraspを行うための関数．複数の関節角度を初期値としてGraspPatternをトライし，最初にJ4がひっくり返らずに成功した初期値でmoveGraspを行う．動作後の姿勢でSetIKCenterするので注意．offsetはz軸のみ安全，他の軸は保証しない．  
+:arrow_forward: 引数:  
+　moveGraspと共通のものは省略  
+　⑧list ik_centers: 初期値候補となる複数の関節角度を内包したリスト.  
+:arrow_heading_up: 返り値:  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+
+<details><summary>サンプルコード</summary>
+
+```
+import sys
+from cnoid.Util import *
+from cnoid.CnoidInterface import *
+topdir = executableTopDirectory
+MotionModulePath = topdir + "/ext/graspPlugin/CnoidInterface/python_MotionModule/"
+sys.path.append(MotionModulePath)
+from MotionModule import *
+
+gp7_para = createGp7ParaInterface("gp7_parallelgripper")
+servo_power = 1
+ik_centers = [[0.0, -30.0, -30.0, 0.0, -90.0, 0.0], [0.0, -30.0, -30.0, 0.0, -90.0, 90.0],[0.0, -30.0, -30.0, 0.0, -90.0, -90.0]]
+moveGraspByIKCenters(gp7_para, servo_power, "peg_8", [0,0,0.01], 0, ik_centers = ik_centers)
 ```
 </details><br><br>
