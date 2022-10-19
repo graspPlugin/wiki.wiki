@@ -1,0 +1,37 @@
+# はじめに
+APTで`ros-foxy-desktop`パッケージをインストールした際にOpenCVも一緒にインストールされますが，GStreamerという無効にしたい機能が有効の状態でインストールされます．
+そこでこの手順ではGstreamerを無効にした上でOpenCVをビルドし，使えるようにします．
+
+### 前提パッケージのインストール
+```
+sudo apt update && sudo apt install -y cmake g++ wget unzip
+```
+
+### OpenCVのソースコードのダウンロード
+```
+cd
+wget -O opencv.zip https://github.com/opencv/opencv/archive/4.2.0.zip
+unzip opencv.zip
+```
+
+### ビルドオプションの設定（GStreamerの無効化）
+```
+cd opencv-4.2.0
+mkdir build && cd build
+ccmake ..
+```
+ここでビルドオプションの画面が表示されるので，`WITH_GSTREAMER`まで移動しエンターキーで`OFF`に切り替える．
+'c'->'g'キーを押し設定変更を適用する．
+
+### ビルドとインストール
+`make`コマンドでビルドを行う．結構時間がかかるので気長に待ちましょう．
+```
+make
+```
+終了したらビルドでできた成果物をシステムにインストールします．
+```
+sudo make install
+sudo /sbin/ldconfig
+```
+
+これでOpenCVをGStreamer機能を無効化した状態でインストールすることができました．
