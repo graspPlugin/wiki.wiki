@@ -74,25 +74,20 @@ $ ros2 run demo_nodes_py listener
 [このページ](https://github.com/graspPlugin/wiki/wiki/OpenCV4.2.0%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にOpenCVをシステムにインストールする．
 
 # <a name=anchor3>RCS_ROS2のインストール</a>
-### 前提パッケージのインストール
-RCS_ROS2のビルドに必要な前提パッケージをAPTでインストールする．
-```sh
-sudo apt install -y libx11-dev xorg-dev \
-                          libglu1-mesa libglu1-mesa-dev \
-                          libgl1-mesa-glx libgl1-mesa-dev
-sudo apt install -y libglfw3 libglfw3-dev
-sudo apt install -y libglew-dev
-```
+### GitHubとのSSH接続
+これから行う手順はあらかじめGitHubとSSH接続を確立しておく必要があります．[このページ](https://github.com/graspPlugin/wiki/wiki/GitHub%E3%81%A8%E3%81%AESSH%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A)を参考にあらかじめ設定しておきましょう．
 
 ### ソースコードのダウンロードとビルド
 ```sh
 $ cd
 $ git clone git@github.com:graspPlugin/rcs-ros2.git rcs_ros2
 $ cd ~/rcs_ros2/
+$ bash script/install-requisites-ubuntu-20.04.sh
 $ colcon build
 ```
 
-### .bashrc
+### .bashrcへの追記
+端末を開くと同時に自動でセットアップ用のファイルを読み込むように.bashrcに以下を追記する．
 ```sh
 $ echo "source ~/rcs_ros2/install/local_setup.bash" >> ~/.bashrc
 ```
