@@ -1,7 +1,11 @@
 # はじめに
 APTで`ros-foxy-desktop`パッケージをインストールした際にOpenCVも一緒にインストールされますが，GStreamerという無効にしたい機能が有効の状態でインストールされます．
-そこでこの手順ではGstreamerを無効にした上でOpenCVをビルドし，使えるようにします．
+そこでこのページではGstreamerを無効にした上でOpenCVをビルドし，使えるようにする手順を説明します．
 
+# 環境・バージョン
+OS: Ubuntu 20.04
+
+# インストール
 ### 前提パッケージのインストール
 ```
 sudo apt update && sudo apt install -y cmake g++ wget unzip
