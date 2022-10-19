@@ -119,6 +119,12 @@ $ make
 GP7はGraspPlugin上のCnoidInterfaceと呼ばれるプラグインを用いて制御する．
 制御プログラムの開発も主にこのCnoidInterfaceを改良する形で行う．
 
+CnoidInterfaceに必要な前提パッケージをインストールする．
+```sh
+$ cd ~/choreonoid-1.7.0/ext/graspPlugin/CnoidInterface
+$ bash install-requisities-ubuntu.sh
+```
+
 再びccmakeを用いて，CnoidInterface他必要なプラグインを記述する．
 ```sh
 $ cd ~/choreonoid-1.7.0/
