@@ -22,7 +22,7 @@ $マークのついていない行は基本的に入力に対する出力を表�
 + [Dynamixelのセットアップ](#anchor4)
 
 # <a name = "anchor1">環境・バージョン</a>
-OS: Ubuntu18.04  
+OS: Ubuntu20.04  
 Choreonoid: 1.7.0  
 
 # <a name = "anchor1_5">前提ソフトウェアのインストール</a>
