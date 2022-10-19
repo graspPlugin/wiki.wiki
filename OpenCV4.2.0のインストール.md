@@ -40,3 +40,6 @@ sudo /sbin/ldconfig
 ```
 
 これでOpenCVをGStreamer機能を無効化した状態でインストールすることができました．
+
+# 参考サイト
++ [OpenCV: Installation in Linux](https://docs.opencv.org/4.x/d7/d9f/tutorial_linux_install.html)
