@@ -43,3 +43,4 @@ sudo /sbin/ldconfig
 
 # 参考サイト
 + [OpenCV: Installation in Linux](https://docs.opencv.org/4.x/d7/d9f/tutorial_linux_install.html)
++ [OpenCVのインストール方法](https://pyopyopyo.hatenablog.com/entry/20100410/p1)
