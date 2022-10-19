@@ -12,16 +12,22 @@ sudo apt update && sudo apt install -y cmake g++ wget unzip
 ```
 
 ### OpenCVのソースコードのダウンロード
-```
+```sh
+# ホームディレクトリへ移動
 cd
+# ソースコードをダウンロード
 wget -O opencv.zip https://github.com/opencv/opencv/archive/4.2.0.zip
+# ダウンロードしたzipファイルを解凍
 unzip opencv.zip
 ```
 
 ### ビルドオプションの設定（GStreamerの無効化）
-```
+```sh
+# 解凍したディレクトリへ移動
 cd opencv-4.2.0
+# buildディレクトリを作成し移動
 mkdir build && cd build
+# ccmakeでオプションを設定
 ccmake ..
 ```
 ここでビルドオプションの画面が表示されるので，方向キーで`WITH_GSTREAMER`を選択し， Enterキーを押して`OFF`に切り替える．
@@ -30,11 +36,13 @@ ccmake ..
 
 ### ビルドとインストール
 `make`コマンドでビルドを行う．結構時間がかかるので気長に待ちましょう．
-```
+```sh
+# nprocコマンドで確認した数値をjオプションで指定することでマルチスレッドで処理しビルドが早くなる
+# nprocで8の場合 -> make -j8
 make
 ```
 終了したらビルドでできた成果物をシステムにインストールする．
-```
+```sh
 sudo make install
 sudo /sbin/ldconfig
 ```
