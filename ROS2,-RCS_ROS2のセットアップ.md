@@ -16,20 +16,23 @@ OS: Ubuntu 20.04.3 LTS
 ROS2用のAPTリポジトリを以下のコマンドで追加する．
 ```sh
 sudo apt update && sudo apt install curl gnupg2 lsb-release
+```
+```sh
 sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key  -o /usr/share/keyrings/ros-archive-keyring.gpg
+```
+```sh
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
 ```
 
 ### APTパッケージリストの更新とROS2のインストール
 ```sh
-$ sudo apt update
-$ sudo apt install ros-foxy-desktop
+sudo apt update && sudo apt install -y ros-foxy-desktop
 ```
 
 ### パスの設定
 端末を開いた際にROS2用のコマンドを使用できるようにする．
 ```sh
-$ echo "source /opt/ros/foxy/setup.bash" >> ~/.bashrc
+echo "source /opt/ros/foxy/setup.bash" >> ~/.bashrc
 ```
 
 上を入力後，現在開いている端末を閉じ再度開く．
@@ -47,25 +50,25 @@ bashを扱うにあたり設定ファイルが2つ存在する．
 *  現在開いている端末を閉じて再度開く
 *  コマンドライン上で以下を入力
 ```sh
-$ bash
+bash
 ```
 </details>
 
 ### colconのインストール
 ROS2用パッケージをビルドするためのビルドツール'colcon'をインストールする．
 ```sh
-$ sudo apt install python3-colcon-common-extensions
+sudo apt install python3-colcon-common-extensions
 ```
 
 ### 動作確認
 最後にデモ用のプログラムを実行し，ROS2が正常にインストールされ機能しているかを確認する．
 端末を立ち上げ以下を入力し実行．
 ```sh
-$ ros2 run demo_nodes_cpp talker
+ros2 run demo_nodes_cpp talker
 ```
 次に別の端末を立ち上げ以下を入力しを実行する．
 ```sh
-$ ros2 run demo_nodes_py listener
+ros2 run demo_nodes_cpp listener
 ```
 
 １つ目の端末（talker）で出力されているメッセージを2つ目の端末（listener）で取得できていれば成功．
@@ -79,26 +82,28 @@ $ ros2 run demo_nodes_py listener
 
 ### ソースコードのダウンロードとビルド
 ```sh
-$ cd
-$ git clone git@github.com:graspPlugin/rcs-ros2.git rcs_ros2
-$ cd ~/rcs_ros2/
-$ bash script/install-requisites-ubuntu-20.04.sh
-$ colcon build
+cd
+git clone git@github.com:graspPlugin/rcs-ros2.git rcs_ros2
+cd ~/rcs_ros2/
+bash script/install-requisites-ubuntu-20.04.sh
+colcon build
 ```
 
 ### .bashrcへの追記
 端末を開くと同時に自動でセットアップ用のファイルを読み込むように.bashrcに以下を追記する．
 ```sh
-$ echo "source ~/rcs_ros2/install/local_setup.bash" >> ~/.bashrc
+echo "source ~/rcs_ros2/install/local_setup.bash" >> ~/.bashrc
 ```
 
 ### 力覚センサのudevファイルの設定
 力覚センサ用のudevファイルをシステムに適用することで，パソコンを再起動したりセンサを抜き差しするたびに権限を与える手間を省くことができる．
 `デバイスを接続せずに以下のコマンドを打つ`（認識されなくなってしまうため）
 ```sh
-$ cd ~/rcs_ros2/src/force_sensor
-$ sudo cp 60-udev.rules /etc/udev/rules.d/
-$ sudo udevadm control --reload-rules
+cd ~/rcs_ros2/src/force_sensor
+sudo cp 60-udev.rules /etc/udev/rules.d/
+```
+```sh
+sudo udevadm control --reload-rules
 ```
 
 
