@@ -32,7 +32,7 @@ sudo apt update && sudo apt install -y ros-foxy-desktop
 ### パスの設定
 端末を開いた際にROS2用のコマンドを使用できるようにする．
 ```sh
-echo "source /opt/ros/foxy/setup.bash" >> ~/.bashrc
+echo -e "\nsource /opt/ros/foxy/setup.bash\n" >> ~/.bashrc
 ```
 
 上を入力後，現在開いている端末を閉じ再度開く．
