@@ -89,7 +89,7 @@ Summary: 1 package finished [0.30s]
 # パスの設定
 実行ファイルまでのパスを通します．`my_pkg`内の`install`ディレクトリにセットアップ用のスクリプトが配置されているので読み込みます．
 ```sh
-source install/local_seutp.bash
+source install/local_setup.bash
 ```
 なお，`local_setup.bash`はワークスペースディレクトリごとに存在し，各々読み込む必要があります．
 
