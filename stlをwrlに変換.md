@@ -2,7 +2,24 @@
 ## フォルダ移行
 cd ~/choreonoid-1.7.0/bin/
 ## 実行ファイルの存在確認
+```sh
 ls
+```
+stl2vrmlが存在しない場合、以下を実行して実行ファイルを生成。  
+```sh
+cd ~/choreonoid-1.7.0/
+```
+```sh
+ccmake .
+```
+BUILD_GEOMETRY_EXEをOFFからONに
+cキー→eキー→gキー
+```sh
+cmake .
+```
+```sh
+make -j16
+```
 
 ## 実行コマンド　stlファイル wrlファイル　スケール
 ./stl2vrml sample.stl sample.wrl 0.001
