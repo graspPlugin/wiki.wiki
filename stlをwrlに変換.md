@@ -12,7 +12,7 @@ cd ~/choreonoid-1.7.0/
 ```sh
 ccmake .
 ```
-BUILD_GEOMETRY_EXEをOFFからONに
+BUILD_GEOMETRY_EXEをOFFからONに  
 cキー→eキー→gキー
 ```sh
 cmake .
