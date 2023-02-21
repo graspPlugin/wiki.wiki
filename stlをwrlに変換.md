@@ -22,6 +22,14 @@ cmake .
 ```sh
 make -j16
 ```
+実行ファイルを生成できたか確認。
+```sh
+cd ~/choreonoid-1.7.0/bin/
+```
+```sh
+ls
+```
+stl2vrmlが存在することを確認。
 
 ## 実行コマンド　stlファイル wrlファイル　スケール
 ```sh
