@@ -1,6 +1,8 @@
 # コマンド一覧
 ## フォルダ移行
+```sh
 cd ~/choreonoid-1.7.0/bin/
+```
 ## 実行ファイルの存在確認
 ```sh
 ls
@@ -22,7 +24,9 @@ make -j16
 ```
 
 ## 実行コマンド　stlファイル wrlファイル　スケール
+```sh
 ./stl2vrml sample.stl sample.wrl 0.001
+```
 
 # 出力ファイル
 sample.wrl samplehrp.wrl 
