@@ -5,7 +5,7 @@ cd ~/choreonoid-1.7.0/bin/
 ```sh
 ls
 ```
-stl2vrmlが存在しない場合、以下を実行して実行ファイルを生成。  
+実行ファイル(stl2vrml)が存在しない場合、以下を実行して実行ファイルを生成。  
 ```sh
 cd ~/choreonoid-1.7.0/
 ```
