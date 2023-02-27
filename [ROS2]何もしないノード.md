@@ -20,7 +20,7 @@ touch simple_node.cpp
 
 class SimpleNode : public rclcpp::Node {
 public:
-  SimpleNode() : rclcpp::Node("simple_node") {
+  SimpleNode(std::string node_name) : rclcpp::Node(node_name) {
     RCLCPP_INFO(get_logger(), "constructor called");
   }
 
@@ -32,12 +32,11 @@ public:
 int main(int argc, char *argv[]) {
   rclcpp::init(argc, argv);
 
-  auto simple_node = std::make_shared<SimpleNode>();
+  auto simple_node = std::make_shared<SimpleNode>("simple_node");
   rclcpp::spin(simple_node);
 
   rclcpp::shutdown();
   return 0;
-}
 }
 ```
 
