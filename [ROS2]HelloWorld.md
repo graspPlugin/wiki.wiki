@@ -55,7 +55,7 @@ install(
 ```
 
 # package.xmlの記述
-パッケージディレクトリ直下の`CMakeLists.txt`を編集していきます．
+パッケージディレクトリ直下の`package.xml`を編集していきます．
 
 デフォルトで記述されている`test_depend`タグ付近に以下を追記します．
 ```sh
