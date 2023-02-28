@@ -16,6 +16,8 @@ touch hello_ros_world.cpp
 
 `hello_ros_world.cpp`の内部に以下を記述します．
 ```cpp
+#include <rclcpp/rclcpp.hpp>
+
 int main(int argc, char *argv[]) {
   rclcpp::init(argc, argv);
 
