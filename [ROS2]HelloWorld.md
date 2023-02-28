@@ -39,6 +39,8 @@ find_package(rclcpp REQUIRED)
 ```
 
 また作成したソースファイルから`hello_ros_world`という名前の実行ファイルを生成するように以下を追記します．
+
+`ament_target_dependencies`により`rclcpp`パッケージへの依存を記述します．
 ```sh
 add_executable(hello_ros_world src/hello_ros_world.cpp)
 ament_target_dependencies(hello_ros_world rclcpp)
