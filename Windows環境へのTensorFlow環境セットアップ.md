@@ -180,7 +180,7 @@ tf250環境において以下のコマンドを実行します．
 ```
 pip install tensorflow-gpu==2.5.0
 ```
-途中`pylint`,`black`,'astroid'パッケージのバージョン競合でエラーが出現しますが問題ありません．
+途中`pylint`,`black`,`astroid`パッケージのバージョン競合でエラーが出現しますが問題ありません．
 
 ## 動作確認
 プロンプトで`python`と入力しPythonを起動します．TensorFlow側でGPUを認識できているかを確認します．
