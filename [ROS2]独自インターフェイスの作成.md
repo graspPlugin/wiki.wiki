@@ -1,5 +1,5 @@
 # はじめに
-ROS2における独自インターフェイス（Custom interface）の作成方法も変わってのでその手順を示します．
+ROS2における独自インターフェイス（Custom interface）の作成手順を示します．
 
 # 環境
 |-|version|
