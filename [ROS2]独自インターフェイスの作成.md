@@ -116,3 +116,7 @@ ros2 interface list | grep my_pkg
     my_pkg/msg/SampleMsg
     my_pkg/srv/SampleSrv
 ```
+
+# 参考サイト
+* [Creating custom msg and srv files](https://docs.ros.org/en/foxy/Tutorials/Beginner-Client-Libraries/Custom-ROS2-Interfaces.html#creating-custom-msg-and-srv-files)
+* [ROS2独自メッセージの作成](https://qiita.com/NeK/items/26751b8ed12976ff977d)
