@@ -121,4 +121,5 @@ ros2 interface list | grep my_pkg
 
 # 参考サイト
 * [Creating custom msg and srv files](https://docs.ros.org/en/foxy/Tutorials/Beginner-Client-Libraries/Custom-ROS2-Interfaces.html#creating-custom-msg-and-srv-files)
+* [Implementing custom interfaces](https://docs.ros.org/en/foxy/Tutorials/Beginner-Client-Libraries/Single-Package-Define-And-Use-Interface.html)
 * [ROS2独自メッセージの作成](https://qiita.com/NeK/items/26751b8ed12976ff977d)
