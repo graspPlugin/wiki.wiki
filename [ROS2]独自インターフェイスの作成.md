@@ -40,8 +40,8 @@ mkdir srv
 
 `SampleMsg.msg`には以下のように変数の型名と変数名を記述します．
 ```
-float64 f64_data
-int32 i32_data
+float64 f64
+int32 i32
 ```
 
 ## srvファイル（サービス用）
@@ -55,10 +55,10 @@ int32 i32_data
 
 `SampleSrv.srv`には以下のよう記述します．
 ```
-float64 f64_data1
-float64 f64_data2
+float64 f64_1
+float64 f64_2
 ---
-int32 i32_data
+int32 i32
 ```
 はじめにリクエストで送る変数の型名と変数名を記述します．
 
