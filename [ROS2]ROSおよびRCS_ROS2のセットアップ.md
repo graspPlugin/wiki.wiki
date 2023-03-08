@@ -2,14 +2,17 @@
 本実験室のロボットや力覚センサ，グリッパの制御にはROS2と呼ばれるフレームワークを使用する．このページではROS2と各種デバイスを制御するためのパッケージのインストールを行う．
 
 # 目次
-+ [環境・バージョン](#anchor1)
++ [環境](#anchor1)
 + [ROS2のインストール](#anchor2)
 + [OpenCV4.2.0のインストール](#install_opencv)
 + [RCS_ROS2のインストール](#anchor3)
 
 
-# <a name = anchor1>環境・バージョン</a>
-OS: Ubuntu 20.04.3 LTS
+# <a name = anchor1>環境</a>
+|-|version|
+|:---:|:---:|
+| Ubuntu | 20.04 |
+|ROS2 | Foxy|
 
 # <a name = anchor2>ROS2のインストール</a>
 ### APTリポジトリの追加
