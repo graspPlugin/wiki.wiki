@@ -21,7 +21,7 @@
 # <a name=install_opencv>OpenCV4.2.0のインストール</a>
 [このページ](https://github.com/graspPlugin/wiki/wiki/OpenCV4.2.0%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にOpenCVをシステムにインストールする．
 
-# <a name=anchor3>RCS_ROS2のインストール</a>
+# <a name=anchor3>rcs-ros2のインストール</a>
 ### GitHubとのSSH接続
 これから行う手順はあらかじめGitHubとSSH接続を確立しておく必要があります．[このページ](https://github.com/graspPlugin/wiki/wiki/GitHub%E3%81%A8%E3%81%AESSH%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A)を参考にあらかじめ設定しておきましょう．
 
