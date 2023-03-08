@@ -1,0 +1,54 @@
+# はじめに
+本実験室のロボットや力覚センサ，グリッパの制御にはROS2と呼ばれるフレームワークを使用する．このページではROS2と各種デバイスを制御するためのパッケージのインストールを行う．
+
+# 目次
++ [環境](#anchor1)
++ [ROS2のインストール](#anchor2)
++ [OpenCV4.2.0のインストール](#install_opencv)
++ [rcs-ros2のインストール](#anchor3)
+
+# <a name = anchor1>環境</a>
+|-|version|
+|:---:|:---:|
+| Ubuntu | 20.04 |
+|ROS2 | Foxy|
+
+# <a name = anchor2>ROS2のインストール</a>
+[このページ]([ROS2のインストール](https://github.com/graspPlugin/wiki/wiki/%5BROS2%5DROS2%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB))を参考にROS2をシステムにインストールする．
+
+# <a name=install_opencv>OpenCV4.2.0のインストール</a>
+[このページ](https://github.com/graspPlugin/wiki/wiki/OpenCV4.2.0%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にOpenCVをシステムにインストールする．
+
+# <a name=anchor3>RCS_ROS2のインストール</a>
+### GitHubとのSSH接続
+これから行う手順はあらかじめGitHubとSSH接続を確立しておく必要があります．[このページ](https://github.com/graspPlugin/wiki/wiki/GitHub%E3%81%A8%E3%81%AESSH%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A)を参考にあらかじめ設定しておきましょう．
+
+### ソースコードのダウンロードとビルド
+```sh
+cd
+git clone git@github.com:graspPlugin/rcs-ros2.git rcs_ros2
+cd ~/rcs_ros2/
+bash script/install-requisites-ubuntu-20.04.sh
+colcon build
+```
+
+### .bashrcへの追記
+端末を開くと同時に自動でセットアップ用のファイルを読み込むように.bashrcに以下を追記する．
+```sh
+echo "source ~/rcs_ros2/install/local_setup.bash" >> ~/.bashrc
+```
+
+### 力覚センサのudevファイルの設定
+力覚センサ用のudevファイルをシステムに適用することで，パソコンを再起動したりセンサを抜き差しするたびに権限を与える手間を省くことができる．
+`デバイスを接続せずに以下のコマンドを打つ`（認識されなくなってしまうため）
+```sh
+cd ~/rcs_ros2/src/force_sensor
+sudo cp 60-udev.rules /etc/udev/rules.d/
+```
+```sh
+sudo udevadm control --reload-rules
+```
+
+
+# 参考サイト
++ [ubuntu20.04LTSへのROS2 Foxyのインストール](https://qiita.com/porizou1/items/53053ce806304fd71f06)
