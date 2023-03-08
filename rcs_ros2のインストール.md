@@ -57,7 +57,3 @@ sudo cp 60-udev.rules /etc/udev/rules.d/
 ```sh
 sudo udevadm control --reload-rules
 ```
-
-
-# 参考サイト
-+ [ubuntu20.04LTSへのROS2 Foxyのインストール](https://qiita.com/porizou1/items/53053ce806304fd71f06)
