@@ -1,5 +1,7 @@
 # はじめに
-本実験室のロボットや力覚センサ，グリッパの制御にはROS2と呼ばれるフレームワークを使用する．このページではROS2と各種デバイスを制御するためのパッケージのインストールを行う．
+本実験室のロボットシステム（ロボットや力覚センサ，グリッパ，カメラなど）の制御にはROS2を使用する．このページではROS2と各種デバイスを制御するためのパッケージ群`rcs-ros2`（ROS2のワークスペースとなる）のインストールを行う．
+
+`rcs-ros2`をインストールしたコンピュータがロボットからのUDP通信を受信し，各種デバイスとUSBなどを通じて接続することとなる．
 
 # 目次
 + [環境](#anchor1)
@@ -24,18 +26,25 @@
 これから行う手順はあらかじめGitHubとSSH接続を確立しておく必要があります．[このページ](https://github.com/graspPlugin/wiki/wiki/GitHub%E3%81%A8%E3%81%AESSH%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A)を参考にあらかじめ設定しておきましょう．
 
 ### ソースコードのダウンロードとビルド
+ホームディレクトリに移動しソースファイルをダウンロードする．
 ```sh
 cd
 git clone git@github.com:graspPlugin/rcs-ros2.git rcs_ros2
+```
+必要な前提ソフトウェアをスクリプトファイルを用いてインストールする．
+```sh
 cd ~/rcs_ros2/
 bash script/install-requisites-ubuntu-20.04.sh
+```
+最後に`colcon`を用いてビルドを行う．
+```sh
 colcon build
 ```
 
 ### .bashrcへの追記
 端末を開くと同時に自動でセットアップ用のファイルを読み込むように.bashrcに以下を追記する．
 ```sh
-echo "source ~/rcs_ros2/install/local_setup.bash" >> ~/.bashrc
+echo -e "\nsource ~/rcs_ros2/install/local_setup.bash\n" >> ~/.bashrc
 ```
 
 ### 力覚センサのudevファイルの設定
