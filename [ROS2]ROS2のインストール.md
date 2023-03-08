@@ -67,3 +67,6 @@ ros2 run demo_nodes_cpp listener
 ```
 
 １つ目の端末（talker）で出力されているメッセージを2つ目の端末（listener）で取得できていれば成功．
+
+# 参考サイト
++ [ubuntu20.04LTSへのROS2 Foxyのインストール](https://qiita.com/porizou1/items/53053ce806304fd71f06)
