@@ -71,7 +71,7 @@ ament_auto_package()
 
 そしてこれまで`add_executable`と`ament_target_dependencies`の2回に分けていた実行ファイルの生成が，`ament_auto_add_executable`だけで済みます．
 
-更に`ament_auto_package`ではこれまで主導で書いていた`install`の部分を含めて自動で処理を行ってくれます．
+更に`ament_auto_package`ではこれまで手動で書いていた`install`の部分を含めて自動で処理を行ってくれます．
 
 # 最後に
 `ament_cmake_auto`を用いることで，より大規模なパッケージになるほど記述が完結になりビルド設定に費やす時間を省くことができます．
