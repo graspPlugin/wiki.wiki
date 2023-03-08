@@ -1,5 +1,5 @@
 # はじめに
-本実験室のロボットシステムを動作させるためにはChoreonoidにGraspPluginおよびCnoidInterfaceの2つのプラグインを導入する必要があります．
+本実験室のロボットシステムを動作させるためにはChoreonoidに`GraspPlugin`と`CnoidInterface`プラグインを導入する必要があります．
 ここではその手順を示します．
 
 なお前提として以下の2つのセットアップが必要となるので済ませておいてください．
@@ -8,8 +8,11 @@
 
 # GraspPluginの導入
 ### GraspPluginとは？
-[GraspPlugin](https://www.jstage.jst.go.jp/article/jrsj/31/3/31_31_232/_pdf)とは辻先生と大阪大学の原田先生が開発したChoreonoidのプラグインです．
-アームの先端にハンドが取り付けられた構成のロボットシステムに対して、把持計画、軌道計画、作業計画など、（逆運動学を含む）種々の計画問題を解くことが出来るものです．
+[GraspPlugin](https://www.jstage.jst.go.jp/article/jrsj/31/3/31_31_232/_pdf)とは辻先生と大阪大学の原田先生が開発したChoreonoid用のプラグイン群です．
+アーム先端にエンドエフェクタが取り付けられた構成のロボットシステムに対して、把持計画、軌道計画、作業計画など、（逆運動学を含む）種々の計画問題を解くことが出来るものです．
+
+`GraspPlugin`にはベースとなる`Grasp`のほかに`TaskBase`や`PRM`といったプラグインが含まれます．
+
 本研究室ではこのGraspPluginを用いてGP7の軌道・把持動作を生成します．
 
 ### ソースコードのダウンロードと必須パッケージのインストール
@@ -47,7 +50,7 @@ make
 ### CnoidInterfaceとは？
 `CnoidInterface`とはChoreonoid上で`rcs-ros2`と通信を行いロボットシステムを制御するためのプラグインです．
 
-現在は`GraspPlugin`の機能を使いつつ開発を行っています．
+現在は`GraspPlugin`やその他プラグインの機能を使いつつ開発を行っています．
 
 ### 必須パッケージのインストール
 `CnoidInterface`に必要な必須パッケージをインストールします．
@@ -63,11 +66,11 @@ cd ~/choreonoid-1.7.0/
 ccmake .
 ```
 方向キーで`GRASP_PLUGINS`を選択し，
-Enterキーを押してから以下のように記述する．
+Enterキーを押してから以下のように記述します．これは`~/choreonoid-1.7.0/ext/graspPlugin/`配下のうちビルドしたいプラグインを羅列したものです．
 ```
 Grasp;GeometryHandler;PRM;TaskBase;ROS2;CnoidInterface
 ```
-記述後に再びEnterキーを押す．
+記述後に再びEnterキーを押します．
 
 方向キーで`BUILD_GEOMETRY_EXE`を選択し，
 Enterキーを押して`ON`に切り替えます．
