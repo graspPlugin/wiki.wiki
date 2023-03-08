@@ -60,8 +60,7 @@ ament_target_dependencies(simple_node rclcpp)
 
 今回は既に記述している`hello_world`という実行ファイルの下に追記します．
 ```sh
-install(
-  TARGETS
+install(TARGETS
   simple_node
   DESTINATION lib/${PROJECT_NAME}
 )
