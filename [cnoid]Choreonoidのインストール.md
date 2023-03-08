@@ -10,7 +10,6 @@ pwd
 
 # 目次
 + [環境](#anchor1)
-+ [前提ソフトウェアのインストール](#anchor1_5)
 + [Choreonoidのインストール](#anchor2)
 + [GraspPluginのインストール](#anchor3)
 + [Dynamixelのセットアップ](#anchor4)
@@ -20,10 +19,6 @@ pwd
 |:---:|:---:|
 | Ubuntu | 20.04 |
 |Choreonoid|1.7.0|
-
-# <a name = "anchor1_5">前提ソフトウェアのインストール</a>
-[このページ](https://github.com/graspPlugin/wiki/wiki/ROS2,-RCS_ROS2%E3%81%AE%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
-を参考にROS2とRCS_ROS2をインストールする
 
 # <a name = "anchor2">Choreonoidのインストール</a>
 参照サイト[Choreonoid Install](https://choreonoid.org/ja/manuals/1.7/install/install.html)  
@@ -89,100 +84,4 @@ sudo ln -s /home/robotlab/choreonoid-1.7.0/bin/choreonoid /usr/local/bin/choreon
 ```sh
 readlink /usr/local/bin/choreonoid
 # /home/robotlab/choreonoid-1.7.0/bin/choreonoid
-```
-
-# <a name = "anchor3">GraspPluginのインストール</a>
-### GraspPluginとは？
-[GraspPlugin](https://www.jstage.jst.go.jp/article/jrsj/31/3/31_31_232/_pdf)とは辻先生と大阪大学の原田先生が開発したChoreonoidのプラグインです．
-アームの先端にハンドが取り付けられた構成のロボットシステムに対して、把持計画、軌道計画、作業計画など、（逆運動学を含む）種々の計画問題を解くことが出来るものです．
-本研究室ではこのGraspPluginを用いてGP7の軌道・把持動作を生成します．
-
-### ソースコードのダウンロードと必須パッケージのインストール
-この手順を行う前にあらかじめGitHubとSSH接続を確立しておく必要があります．[このページ](https://github.com/graspPlugin/wiki/wiki/GitHub%E3%81%A8%E3%81%AESSH%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A)を参考にあらかじめ接続しておきましょう．
-
-ソースファイルのダウンロード
-```sh
-cd ~/choreonoid-1.7.0/ext/
-git clone git@github.com:graspPlugin/grasp-plugin.git graspPlugin
-```
-前提ソフトウェアのインストール
-```sh
-bash ./graspPlugin/Grasp/install-requisities-ubuntu.sh
-```
-
-### ブランチの切り替え
-```sh
-cd graspPlugin/
-git checkout ubuntu-2004_premaster
-```
-
-### ccmakeによるビルド設定とビルド実行
-一旦`choreonoid-1.7.0`ディレクトリに移動しccmake（GUIによるビルド設定ツール）を実行
-```sh
-cd ~/choreonoid-1.7.0/
-ccmake .
-```
-`c`->`e`->`c`->`e`->`g`の順にキーに押す．
-
-GraspPluginを含めた状態でchoreonoidをビルドする．
-```sh
-make
-```
-
-### CnoidInterfaceのビルド
-本実験室のロボットシステムは`CnoidInterface`プラグインを用いて制御する．
-制御プログラムの開発も主にこのプラグインを改良する形で行うことになる．
-
-必要な前提パッケージをインストール
-```sh
-cd ~/choreonoid-1.7.0/ext/graspPlugin/CnoidInterface
-bash install-requisities-ubuntu.sh
-```
-
-再びccmakeを用いてCnoidInterface他必要なプラグインを設定する．
-```sh
-cd ~/choreonoid-1.7.0/
-ccmake .
-```
-方向キーで`GRASP_PLUGINS`を選択し，
-Enterキーを押してから以下のように記述する．
-```
-Grasp;GeometryHandler;PRM;TaskBase;ROS2;CnoidInterface
-```
-記述後に再びEnterキーを押す．
-
-方向キーで`BUILD_GEOMETRY_EXE`を選択し，
-Enterキーを押して`ON`に切り替える．
-
-`c`->`e`->`c`->`e`->`g`の順にキーに押す．
-
-再度choreonoidをビルドする．
-```sh
-make
-```
-
-choreonoidを起動し正常にプラグインが読み込めているかを確認する．
-```sh
-choreonoid
-```
-
-# <a name = "anchor4">Dynamixelのセットアップ</a>
-### Dynamixelとは？
-Dynamixelは研究室のグリッパなどで使用しているサーボモータのシリーズです．
-
-ここではDynamixelをGraspPluginから使用できるようにセットアップを行います．
-
-### Dynamixelの設定・ビルド
-```sh
-cd ~/choreonoid-1.7.0/ext/graspPlugin/WRCInterfaceKnz/dynamixel-c++/build/linux64/
-make
-make clean
-make
-sudo make install
-```
-`デバイスを接続せずに以下のコマンドを打つ` （認識されなくなってしまうため）
-```sh
-cd ~/choreonoid-1.7.0/ext/graspPlugin/WRCInterfaceKnz/dynamixel-c++/
-sudo cp 50-udev.rules /etc/udev/rules.d/
-sudo udevadm control --reload-rules
 ```
