@@ -2,7 +2,7 @@
 本実験室のロボットシステムを動作させるためにはChoreonoidにGraspPluginおよびCnoidInterfaceの2つのプラグインを導入する必要があります．
 ここではその手順を示します．
 
-なお前提として以下の3つが必要となりますのでインストールを済ませておいてください．
+なお前提として以下の2つのセットアップが必要となるので済ませておいてください．
 * [rcs_ros2](https://github.com/graspPlugin/wiki/wiki/rcs_ros2%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
 * [Choreonoid](https://github.com/graspPlugin/wiki/wiki/%5Bcnoid%5DChoreonoid%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
 
