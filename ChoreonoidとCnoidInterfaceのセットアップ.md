@@ -3,27 +3,23 @@
 
 基本的に端末（ターミナル）での作業となるのでLinuxに慣れ親しむことをおすすめします．
 
-端末での操作は基本的に下に示す矩形で囲む部分です．
+端末への入力は基本的に下に示すような矩形で囲んだ部分です．
 ```sh
-$ pwd
-/home/robotlab
+pwd
 ```
 
-ここで`$`マークは端末上に表示されているもので（実際には`ユーザ名@PC名$ `のようなかんじ），
-この例で端末に入力する文字列は`$`マーク以降の文字列`pwd`になります．
-
-$マークのついていない行は基本的に入力に対する出力を表します．
-
 # 目次
-+ [環境・バージョン](#anchor1)
++ [環境](#anchor1)
 + [前提ソフトウェアのインストール](#anchor1_5)
 + [Choreonoidのインストール](#anchor2)
 + [GraspPluginのインストール](#anchor3)
 + [Dynamixelのセットアップ](#anchor4)
 
-# <a name = "anchor1">環境・バージョン</a>
-OS: Ubuntu20.04  
-Choreonoid: 1.7.0  
+# <a name = "anchor1">環境</a>
+|-|version|
+|:---:|:---:|
+| Ubuntu | 20.04 |
+|Choreonoid|1.7.0|
 
 # <a name = "anchor1_5">前提ソフトウェアのインストール</a>
 [このページ](https://github.com/graspPlugin/wiki/wiki/ROS2,-RCS_ROS2%E3%81%AE%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
@@ -34,31 +30,37 @@ Choreonoid: 1.7.0
 
 ### ソースコードのビルド
 [Choreonoidのホームページ](https://choreonoid.org/ja/downloads.html)からソースコードをダウンロードしビルドを行う．
+ホームディレクトリへ移動
 ```sh
-# ホームディレクトリへ移動
-$ cd
-$ pwd
-/home/robotlab
-# バージョン1.7.0のZIPファイルをダウンロード
-$ wget https://choreonoid.org/_downloads/82c0099aa3492a273519e1906ea56e54/choreonoid-1.7.0.zip
-# ZIPファイルの解凍
-$ unzip choreonoid-1.7.0.zip
-# 開発ツールと依存ソフトウェアのインストール
-$ cd ~/choreonoid-1.7.0/
-$ misc/script/install-requisites-ubuntu-18.04.sh
-# choreonoid本体のビルド（インストール）
-$ cmake .
-$ make
-$ sudo make install
+cd
+```
+バージョン1.7.0のZIPファイルをダウンロード
+```sh
+wget https://choreonoid.org/_downloads/82c0099aa3492a273519e1906ea56e54/choreonoid-1.7.0.zip
+```
+ZIPファイルの解凍
+```sh
+unzip choreonoid-1.7.0.zip
+```
+開発ツールと依存ソフトウェアのインストール
+```sh
+cd ~/choreonoid-1.7.0/
+misc/script/install-requisites-ubuntu-18.04.sh
+```
+choreonoid本体のビルド（インストール）
+```sh
+cmake .
+make
+sudo make install
 ```
 
 ### 動作確認（起動）
-インストールで生成したchoreonoidの実行ファイルは`/home/robotlab/choreonoid-1.7.0/bin`に配置される．
+インストールで生成したchoreonoidの実行ファイルは`~/choreonoid-1.7.0/bin`に配置される．
 
 それを実行し起動確認を行う．
 ```sh
-$ cd ~/choreonoid-1.7.0
-$ bin/choreonoid
+cd ~/choreonoid-1.7.0
+bin/choreonoid
 ```
 
 ### bin/choreonoidへのシンボリックリンク作成
@@ -66,20 +68,27 @@ $ bin/choreonoid
 
 そこで単に
 ```sh
-$ choreonoid
+choreonoid
 ```
 と打ち込んでchoreonoidを使用するためにシンボリックリンクを作成する．
+
+既存のシンボリックリンクが存在するかを確認
 ```sh
-# 既存のシンボリックリンクが存在するかを確認
-$ which choreonoid
-/usr/local/bin/choreonoid
-# 存在すれば一旦削除．なければ次のlnコマンドを実行
-$ sudo rm /usr/local/bin/choreonoid
-# ビルドしたchoreonoidへのシンボリックリンクを作成
-$ sudo ln -s /home/robotlab/choreonoid-1.7.0/bin/choreonoid /usr/local/bin/choreonoid
-# 作成したリンクの確認
-$ readlink /usr/local/bin/choreonoid
-/home/robotlab/choreonoid-1.7.0/bin/choreonoid
+which choreonoid
+# /usr/local/bin/choreonoid
+```
+存在すれば一旦削除
+```sh
+sudo rm /usr/local/bin/choreonoid
+```
+先ほどビルドしたchoreonoidへのシンボリックリンクを作成
+```sh
+sudo ln -s /home/robotlab/choreonoid-1.7.0/bin/choreonoid /usr/local/bin/choreonoid
+```
+作成したリンクの確認
+```sh
+readlink /usr/local/bin/choreonoid
+# /home/robotlab/choreonoid-1.7.0/bin/choreonoid
 ```
 
 # <a name = "anchor3">GraspPluginのインストール</a>
@@ -90,45 +99,50 @@ $ readlink /usr/local/bin/choreonoid
 
 ### ソースコードのダウンロードと必須パッケージのインストール
 この手順を行う前にあらかじめGitHubとSSH接続を確立しておく必要があります．[このページ](https://github.com/graspPlugin/wiki/wiki/GitHub%E3%81%A8%E3%81%AESSH%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A)を参考にあらかじめ接続しておきましょう．
+
+ソースファイルのダウンロード
 ```sh
-$ cd ~/choreonoid-1.7.0/ext/
-$ git clone git@github.com:graspPlugin/grasp-plugin.git graspPlugin
-$ bash ./graspPlugin/Grasp/install-requisities-ubuntu.sh
+cd ~/choreonoid-1.7.0/ext/
+git clone git@github.com:graspPlugin/grasp-plugin.git graspPlugin
+```
+前提ソフトウェアのインストール
+```sh
+bash ./graspPlugin/Grasp/install-requisities-ubuntu.sh
 ```
 
 ### ブランチの切り替え
 ```sh
-$ cd graspPlugin/
-$ git checkout ubuntu-2004_premaster
+cd graspPlugin/
+git checkout ubuntu-2004_premaster
 ```
 
 ### ccmakeによるビルド設定とビルド実行
 一旦`choreonoid-1.7.0`ディレクトリに移動しccmake（GUIによるビルド設定ツール）を実行
 ```sh
-$ cd ~/choreonoid-1.7.0/
-$ ccmake .
+cd ~/choreonoid-1.7.0/
+ccmake .
 ```
 `c`->`e`->`c`->`e`->`g`の順にキーに押す．
 
 GraspPluginを含めた状態でchoreonoidをビルドする．
 ```sh
-$ make
+make
 ```
 
 ### CnoidInterfaceのビルド
-GP7はGraspPlugin上のCnoidInterfaceと呼ばれるプラグインを用いて制御する．
-制御プログラムの開発も主にこのCnoidInterfaceを改良する形で行う．
+本実験室のロボットシステムは`CnoidInterface`プラグインを用いて制御する．
+制御プログラムの開発も主にこのプラグインを改良する形で行うことになる．
 
-CnoidInterfaceに必要な前提パッケージをインストールする．
+必要な前提パッケージをインストール
 ```sh
-$ cd ~/choreonoid-1.7.0/ext/graspPlugin/CnoidInterface
-$ bash install-requisities-ubuntu.sh
+cd ~/choreonoid-1.7.0/ext/graspPlugin/CnoidInterface
+bash install-requisities-ubuntu.sh
 ```
 
-再びccmakeを用いて，CnoidInterface他必要なプラグインを記述する．
+再びccmakeを用いてCnoidInterface他必要なプラグインを設定する．
 ```sh
-$ cd ~/choreonoid-1.7.0/
-$ ccmake .
+cd ~/choreonoid-1.7.0/
+ccmake .
 ```
 方向キーで`GRASP_PLUGINS`を選択し，
 Enterキーを押してから以下のように記述する．
@@ -144,12 +158,12 @@ Enterキーを押して`ON`に切り替える．
 
 再度choreonoidをビルドする．
 ```sh
-$ make
+make
 ```
 
 choreonoidを起動し正常にプラグインが読み込めているかを確認する．
 ```sh
-$ choreonoid
+choreonoid
 ```
 
 # <a name = "anchor4">Dynamixelのセットアップ</a>
@@ -160,15 +174,15 @@ Dynamixelは研究室のグリッパなどで使用しているサーボモー�
 
 ### Dynamixelの設定・ビルド
 ```sh
-$ cd ~/choreonoid-1.7.0/ext/graspPlugin/WRCInterfaceKnz/dynamixel-c++/build/linux64/
-$ make
-$ make clean
-$ make
-$ sudo make install
+cd ~/choreonoid-1.7.0/ext/graspPlugin/WRCInterfaceKnz/dynamixel-c++/build/linux64/
+make
+make clean
+make
+sudo make install
 ```
 `デバイスを接続せずに以下のコマンドを打つ` （認識されなくなってしまうため）
 ```sh
-$ cd ~/choreonoid-1.7.0/ext/graspPlugin/WRCInterfaceKnz/dynamixel-c++/
-$ sudo cp 50-udev.rules /etc/udev/rules.d/
-$ sudo udevadm control --reload-rules
+cd ~/choreonoid-1.7.0/ext/graspPlugin/WRCInterfaceKnz/dynamixel-c++/
+sudo cp 50-udev.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
 ```
