@@ -8,23 +8,17 @@
 pwd
 ```
 
-# 目次
-+ [環境](#anchor1)
-+ [Choreonoidのインストール](#anchor2)
-+ [GraspPluginのインストール](#anchor3)
-+ [Dynamixelのセットアップ](#anchor4)
-
-# <a name = "anchor1">環境</a>
+# 環境
 |-|version|
 |:---:|:---:|
 | Ubuntu | 20.04 |
 |Choreonoid|1.7.0|
 
-# <a name = "anchor2">Choreonoidのインストール</a>
-参照サイト[Choreonoid Install](https://choreonoid.org/ja/manuals/1.7/install/install.html)  
+# Choreonoidのインストール
 
 ### ソースコードのビルド
 [Choreonoidのホームページ](https://choreonoid.org/ja/downloads.html)からソースコードをダウンロードしビルドを行う．
+
 ホームディレクトリへ移動
 ```sh
 cd
@@ -85,3 +79,6 @@ sudo ln -s /home/robotlab/choreonoid-1.7.0/bin/choreonoid /usr/local/bin/choreon
 readlink /usr/local/bin/choreonoid
 # /home/robotlab/choreonoid-1.7.0/bin/choreonoid
 ```
+
+# 参考文献
+* [Choreonoid Install](https://choreonoid.org/ja/manuals/1.7/install/install.html)
