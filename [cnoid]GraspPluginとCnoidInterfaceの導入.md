@@ -87,24 +87,3 @@ choreonoidを起動し正常に`GraspPlugin`や`CnoidInterface`プラグイン�
 ```sh
 choreonoid
 ```
-
-# Dynamixelのセットアップ
-### Dynamixelとは？
-Dynamixelは研究室のグリッパなどで使用しているサーボモータのシリーズです．
-
-ここではDynamixelをGraspPluginから使用できるようにセットアップを行います．
-
-### Dynamixelの設定・ビルド
-```sh
-cd ~/choreonoid-1.7.0/ext/graspPlugin/WRCInterfaceKnz/dynamixel-c++/build/linux64/
-make
-make clean
-make
-sudo make install
-```
-`Dynamixelモータを接続せずに以下のコマンドを打つ`（認識されなくなってしまうため）
-```sh
-cd ~/choreonoid-1.7.0/ext/graspPlugin/WRCInterfaceKnz/dynamixel-c++/
-sudo cp 50-udev.rules /etc/udev/rules.d/
-sudo udevadm control --reload-rules
-```
