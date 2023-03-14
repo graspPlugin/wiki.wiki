@@ -3,10 +3,13 @@
 
 `rcs-ros2`をインストールしたコンピュータがロボットからのUDP通信を受信し，各種デバイスとUSBなどを通じて接続することとなる．
 
+これから行う手順はあらかじめGitHubとSSH接続を確立しておく必要がある．[このページ](https://github.com/graspPlugin/wiki/wiki/GitHub%E3%81%A8%E3%81%AESSH%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A)を参考にするとよい．
+
 # 目次
 + [環境](#anchor1)
 + [ROS2のインストール](#anchor2)
 + [OpenCV4.2.0のインストール](#install_opencv)
++ [Dynamixel SDKのインストール](#install_dxl)
 + [rcs-ros2のインストール](#anchor3)
 
 # <a name = anchor1>環境</a>
@@ -21,9 +24,25 @@
 # <a name=install_opencv>OpenCV4.2.0のインストール</a>
 [このページ](https://github.com/graspPlugin/wiki/wiki/OpenCV4.2.0%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にOpenCVをシステムにインストールする．
 
+# <a name=install_dxl>Dynamixel SDKのインストール</a>
+グリッパで使用しているサーボモータ`Dynamixel`の開発用キットをインストールする．
+
+GitHubからソースファイルのダウンロードする．
+```sh
+git clone https://github.com/ROBOTIS-GIT/DynamixelSDK.git
+```
+
+`make`を使ってビルドしシステムへインストールする．
+```sh
+# ディレクトリの移動
+cd DynamixelSDK/c++/build/linux64/
+# make
+make
+# システムへのインストール
+sudo make install
+```
+
 # <a name=anchor3>rcs-ros2のインストール</a>
-### GitHubとのSSH接続
-これから行う手順はあらかじめGitHubとSSH接続を確立しておく必要があります．[このページ](https://github.com/graspPlugin/wiki/wiki/GitHub%E3%81%A8%E3%81%AESSH%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A)を参考にあらかじめ設定しておきましょう．
 
 ### ソースコードのダウンロードとビルド
 ホームディレクトリに移動しソースファイルをダウンロードする．
@@ -47,13 +66,16 @@ colcon build
 echo -e "\nsource ~/rcs_ros2/install/local_setup.bash\n" >> ~/.bashrc
 ```
 
-### 力覚センサのudevファイルの設定
-力覚センサ用のudevファイルをシステムに適用することで，パソコンを再起動したりセンサを抜き差しするたびに権限を与える手間を省くことができる．
+### udevルールの追加
+Dynamixelと力覚センサのudevルールを適用することで，パソコンを再起動したりセンサを抜き差しするたびに権限を与える（`chmod`）手間を省くことができる．
 `デバイスを接続せずに以下のコマンドを打つ`（認識されなくなってしまうため）
 ```sh
-cd ~/rcs_ros2/src/force_sensor
+# Dynamixel
+cd ~/rcs_ros2/src/gripper/
+sudo cp 50-udev.rules /etc/udev/rules.d/
+# 力覚センサ
+cd ~/rcs_ros2/src/force_sensor/
 sudo cp 60-udev.rules /etc/udev/rules.d/
-```
-```sh
+# udevルールの再読込
 sudo udevadm control --reload-rules
 ```
