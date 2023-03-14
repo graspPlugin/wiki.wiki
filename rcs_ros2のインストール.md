@@ -36,7 +36,7 @@ git clone https://github.com/ROBOTIS-GIT/DynamixelSDK.git
 ```sh
 # ディレクトリの移動
 cd DynamixelSDK/c++/build/linux64/
-# make
+# ビルド
 make
 # システムへのインストール
 sudo make install
