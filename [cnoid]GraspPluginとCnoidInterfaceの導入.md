@@ -34,15 +34,12 @@ cd graspPlugin/
 git checkout ubuntu-2004_premaster
 ```
 
-### ccmakeによるビルド設定とビルド実行
-一旦`choreonoid-1.7.0`ディレクトリに移動しccmake（GUIによるビルド設定ツール）を実行
+### ビルド
+GraspPluginを含めた状態でchoreonoidを再ビルドします．
+一旦`choreonoid-1.7.0`ディレクトリに移動しcmakeを実行
 ```sh
 cd ~/choreonoid-1.7.0/
-ccmake .
-```
-`c`->`e`->`c`->`e`->`g`の順にキーに押します．
-GraspPluginを含めた状態でchoreonoidをビルドします．
-```sh
+cmake .
 make
 ```
 
