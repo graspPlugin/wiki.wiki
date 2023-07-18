@@ -733,6 +733,70 @@ if is_successful:
 ```
 </details><br><br>
 
++ **setIKCenter()**  
+GP7のモードがREAL_MODEの場合:　逆運動学を解くための初期値を現在の実機ロボットの関節角度に設定する.  
+GP7のモードがSIM_MODEの場合:　逆運動学を解くための初期値を現在のロボットモデルの関節角度に設定する.  
+逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
+デフォルトの値は[0, -30, -30, 0, -90, 0]（deg）.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①bool:　成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(SIM_MODE)
+para.setIKCenter()
+```
+</details><br><br>
+
++ **setIKCenter(list q)**  
+逆運動学を解くための初期値を指定した関節角度[deg]に設定する.  
+逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
+デフォルトの値は[0, -30, -30, 0, -90, 0]（deg）.  
+:arrow_forward: 引数:  
+　①list q:　逆運動学の初期値とする関節角度.  
+:arrow_heading_up: 返り値:  
+　①bool:　成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(SIM_MODE)
+para.setIKCenter([0, -30, -30, 0, -90, 90])
+```
+</details><br><br>
+
++ **getIKCenter()**  
+逆運動学を解くための初期値を指定した関節角度に設定する.  
+逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①list:　逆運動学を解くための初期値となる関節角度の配列.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(SIM_MODE)
+para.getIKCenter()
+```
+</details><br><br>
+
 
 
 
