@@ -430,6 +430,53 @@ para.GP7.getMode()
 ```
 </details><br><br>
 
++ **setServoState(bool servo_state)**  
+サーボ状態の切り替えを行う.  
+:arrow_forward: 引数:  
+　①bool servo_state:　サーボ状態.  
+　　・True:　サーボON.  
+　　・False:　サーボOFF.  
+:arrow_heading_up: 返り値:  
+　①bool:　サーボ切り替えの成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(REAL_MODE)
+para.GP7.setServoState(True)  # サーボオン
+para.GP7.setServoState(False)  # サーボオフ
+```
+</details><br><br>
+
++ **getServoState()**  
+サーボ状態を取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①bool:　サーボ状態取得の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+　①bool:　サーボ状態.  
+　　・True:　サーボON.  
+　　・False:　サーボOFF.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(REAL_MODE)
+para.GP7.setServoState(True)
+para.GP7.getServoState()
+```
+</details><br><br>
+
 
 
 ## <a name = "anchor1_6">動作関連</a>
