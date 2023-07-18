@@ -49,7 +49,7 @@ para.ForceSensor.realModeReady()
 ```
 </details><br><br>
 
-+ **setMode(int operating_mode)**  
++ **setMode(enum operating_mode)**  
 力覚センサのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
 　①enum OperatingMode operating_mode:　切り替えるモード.  
@@ -57,8 +57,8 @@ para.ForceSensor.realModeReady()
 　　・REAL_MODE:　実機モードに切り替える.  
 :arrow_heading_up: 返り値:  
 　①bool:　モード切り替えの成否.  
-　　・True:　モード切り替え成功.  
-　　・False:　モード切り替え失敗.    
+　　・True:　成功.  
+　　・False:　失敗.    
 
 <details><summary>サンプルコード</summary>
 
@@ -76,7 +76,7 @@ para.ForceSensor.setMode(REAL_MODE)  # 実機モードに切り替え
 :arrow_forward: 引数:  
 　なし.  
 :arrow_heading_up: 返り値:  
-　①enum OperatingMode:  
+　①enum OperatingMode:　モード.  
 　　・OperatingMode.SIM_MODE:　シミュレーションモード.  
 　　・OperatingMode.REAL_MODE:　実機モード.  
 　　・OperatingMode.INVALID_MODE:　無効なモード.    
@@ -174,7 +174,7 @@ para.Gripper.realModeReady()
 ```
 </details><br><br>
 
-+ **setMode(int operating_mode)**  
++ **setMode(enum operating_mode)**  
 グリッパーのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
 　①enum OperatingMode operating_mode:　切り替えるモード.  
@@ -182,8 +182,8 @@ para.Gripper.realModeReady()
 　　・REAL_MODE:　実機モードに切り替える.  
 :arrow_heading_up: 返り値:  
 　①bool:　モード切り替えの成否.  
-　　・True:　モード切り替え成功.  
-　　・False:　モード切り替え失敗.    
+　　・True:　成功.  
+　　・False:　失敗.    
 
 <details><summary>サンプルコード</summary>
 
@@ -201,7 +201,7 @@ para.Gripper.setMode(REAL_MODE)  # 実機モードに切り替え
 :arrow_forward: 引数:  
 　なし.  
 :arrow_heading_up: 返り値:  
-　①enum OperatingMode:  
+　①enum OperatingMode:　モード.  
 　　・OperatingMode.SIM_MODE:　シミュレーションモード.  
 　　・OperatingMode.REAL_MODE:　実機モード.  
 　　・OperatingMode.INVALID_MODE:　無効なモード.    
@@ -233,75 +233,137 @@ para.Gripper.getMode()
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Gripper.realModeReady()
 para.Gripper.setMode(REAL_MODE)
-gp7_para.moveGripper("open", [0]) # パラレルグリッパを最大まで開く
-gp7_para.moveGripper("open_width", [50]) # パラレルグリッパを50mm開く
-gp7_para.moveGripper("close", [200]) # パラレルグリッパを200pwmで閉じる
-gp7_para.moveGripper("close_low", [0]) # パラレルグリッパを弱め力（120pwm）で閉じる
-gp7_para.moveGripper("close_middle", [0]) # パラレルグリッパを300pwmで閉じる
-gp7_para.moveGripper("close_high", [0]) # パラレルグリッパを強めの力（350pwm）で閉じる
+para.moveGripper("open", [0])  # パラレルグリッパを最大まで開く
+para.moveGripper("open_width", [50])  # パラレルグリッパを50mm開く
+para.moveGripper("close", [200])  # パラレルグリッパを200pwmで閉じる
+para.moveGripper("close_low", [0])  # パラレルグリッパを弱め力（120pwm）で閉じる
+para.moveGripper("close_middle", [0])  # パラレルグリッパを中くらいの力（300pwm）で閉じる
+para.moveGripper("close_high", [0])  # パラレルグリッパを強めの力（350pwm）で閉じる
 
-gp7_shut = createGp7ShutInterface("gp7_shuttergripper_4finger")
-gp7_shut.moveGripper("open", [30]) # シャッターグリッパを30*2.69[mA]で開く(電流制御)
-gp7_shut.moveGripper("move", [30]) # シャッターグリッパを30*2.69[mA]で閉じる(電流制御)
-gp7_shut.moveGripper("rotate", [30]) # シャッターグリッパを30[rpm]で回転させる(速度制御)
-gp7_shut.moveGripper("keep", [0]) # シャッターグリッパの回転を止める
+shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper")
+shut.Gripper.realModeReady()
+shut.Gripper.setMode(REAL_MODE)
+shut.moveGripper("open", [30]) # シャッターグリッパを30*2.69[mA]で開く(電流制御)
+shut.moveGripper("move", [30]) # シャッターグリッパを30*2.69[mA]で閉じる(電流制御)
+shut.moveGripper("rotate", [30]) # シャッターグリッパを30[rpm]で回転させる(速度制御)
+shut.moveGripper("keep", [0]) # シャッターグリッパの回転を止める
 ```
 </details><br><br>
-
-+ **getModelPRpy(string joint_name = "palm")**  
-シミュレーション上のロボットの指定した関節の位置・姿勢を取得する.  
-:arrow_forward: 引数:  
-　①string joint_name = "palm":　関節の名前.　デフォルトは手先.  
-:arrow_heading_up: 返り値:  
-　①tuple(list, list):　(位置, 姿勢)    
-
-<details><summary>サンプルコード</summary>
-
-```
-from cnoid.CnoidInterface import *
-
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-p, R = gp7_para.getModelPRpy()
-```
-</details><br><br>
-
-+ **setIKCenter()**  
-逆運動学を解くための初期値を現在のシミュレーターのロボットの位置に設定する.  
-逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
-:arrow_forward: 引数:  
-　なし.  
-:arrow_heading_up: 返り値:  
-　①bool:　成否.  
-　　・True:　成功.  
-　　・False:　失敗.    
-
-+ **setIKCenter(list q)**  
-逆運動学を解くための初期値を指定した関節角度に設定する.  
-逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
-:arrow_forward: 引数:  
-　①list q:　初期値とする関節角度.  
-:arrow_heading_up: 返り値:  
-　①bool:　成否.  
-　　・True:　成功.  
-　　・False:　失敗.    
 
 ## <a name = "anchor1_4">Camera Module</a>
-+ **getForce()**  
-全ての軸に対する力・モーメントの値を取得する.  
++ **realModeReady()**  
+カメラとの通信状態を確認する.  
 :arrow_forward: 引数:  
 　なし.  
 :arrow_heading_up: 返り値:  
-　①list:　各力覚値が格納されたリスト.（[Fx,Fy,Fz,Mx,My,Mz]）    
+　①bool:　通信状態確認の結果.  
+　　・True:　通信可.  
+　　・False:　通信不可.    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-forces = gp7_para.getForce()
-print(f"Fx: {forces[0]}")
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Camera.realModeReady()
+```
+</details><br><br>
+
++ **setMode(enum operating_mode)**  
+カメラのモードを指定したモードに切り替える.  
+:arrow_forward: 引数:  
+　①enum OperatingMode operating_mode:　切り替えるモード.  
+　　・SIM_MODE:　シミュレーションモードに切り替える.  
+　　・REAL_MODE:　実機モードに切り替える.  
+:arrow_heading_up: 返り値:
+　①bool:　モード切り替えの成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Camera.setMode(SIM_MODE)  # シミュレーションモードに切り替え
+para.Camera.setMode(REAL_MODE)  # 実機モードに切り替え
+```
+</details><br><br>
+
++ **getMode()**  
+カメラの現在のモードを取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①enum OperatingMode:　モード.  
+　　・OperatingMode.SIM_MODE:　シミュレーションモード.  
+　　・OperatingMode.REAL_MODE:　実機モード.  
+　　・OperatingMode.INVALID_MODE:　無効なモード.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Camera.setMode(SIM_MODE)
+para.Camera.getMode()
+```
+</details><br><br>
+
++ **getCameraImage()**  
+カメラ画像を取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①bool:　カメラ画像取得の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+　②array:　カメラ画像.  
+　③array:　カメラ内部パラメータ行列.  
+　④array:　レンズ歪み係数.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Camera.realModeReady()
+para.Camera.setMode(REAL_MODE)
+is_successful, img, K_mtx, dist_coef = para.Camera.getCameraImage()
+if is_successful:
+    cv2.imwrite("/home/robotlab/para_sample_image.png", img)
+```
+</details><br><br>
+
++ **setCameraParameter(int parameter, int value)**  
+カメラのパラメータを設定する.  
+:arrow_forward: 引数:  
+　①int parameter:　設定するパラメータ.  
+　　・AUTOFOCUS:　オートフォーカスモードの設定.  
+　　・FOCAL_LENGTH:　焦点距離の設定.  
+　②int value:　パラメータの詳細情報を指定する.  
+:arrow_heading_up: 返り値:  
+　①bool:　カメラパラメータ設定の成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Camera.realModeReady()
+para.Camera.setMode(REAL_MODE)
+para.Camera.setCameraParameter(para.Camera.AUTOFOCUS, 0)  # オートフォーカスを無効化
+para.Camera.setCameraParameter(para.Camera.AUTOFOCUS, 1)  # オートフォーカスを有効化
+para.Camera.setCameraParameter(para.Camera.FOCAL_LENGTH, 100)  # 焦点距離の設定値(0〜225)を100に設定
 ```
 </details><br><br>
 
