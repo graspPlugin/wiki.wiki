@@ -112,38 +112,140 @@ print(forces)
 ```
 </details><br><br>
 
-## <a name = "anchor1_3">Gripper Module</a>
-+ **setForceLimit()**  
-シミュレーション上のロボットの各関節角度を取得する.  
++ **setForceLimit(list force_limit)**  
+力覚上限値を設定する.  
 :arrow_forward: 引数:  
-　なし.  
+　①list force_limit:　力覚上限値([N][Nm])を格納したリスト.（[Fx_min,Fx_max,Fy_min,Fy_max,Fz_min,Fz_max,Mx_min,Mx_max,My_min,My_max,Mz_min,Mz_max]）  
 :arrow_heading_up: 返り値:  
-　①list:　各関節角度が格納されたリスト.    
+　①bool:　力覚上限値設定の成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-q = gp7_para.getModelJointAngles()
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.ForceSensor.realModeReady()
+para.ForceSensor.setMode(REAL_MODE)
+forces = para.ForceSensor.setForceLimit([-500, 500, -500, 500, -500, 500, -4, 4, -4, 4, -4, 4])
 ```
 </details><br><br>
 
-+ **getRealJointAngles()**  
-実機の各関節角度を取得する.  
++ **setRelativeForceLimit(list relative_force_limit)**  
+現在の力覚値からの相対量を入力として力覚上限値を設定する.  
 :arrow_forward: 引数:  
-　なし.  
+　①list relative_force_limit:　相対力覚上限値([N][Nm])を格納したリスト.（[d_Fx,d_Fy,d_Fz,d_Mx,d_My,d_Mz]）  
 :arrow_heading_up: 返り値:  
-　①list:　各関節角度が格納されたリスト.    
+　①bool:　力覚上限値設定の成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-q = gp7_para.getRealJointAngles()
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.ForceSensor.realModeReady()
+para.ForceSensor.setMode(REAL_MODE)
+forces = para.ForceSensor.setRelativeForceLimit([20, 20, 20, 1, 1, 1])
+```
+</details><br><br>
+
+## <a name = "anchor1_3">Gripper Module</a>
++ **realModeReady()**  
+グリッパーとの通信状態を確認する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①bool:　通信状態確認の結果.  
+　　・True:　通信可.  
+　　・False:　通信不可.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Gripper.realModeReady()
+```
+</details><br><br>
+
++ **setMode(int operating_mode)**  
+グリッパーのモードを指定したモードに切り替える.  
+:arrow_forward: 引数:  
+　①enum OperatingMode operating_mode:　切り替えるモード.  
+　　・SIM_MODE:　シミュレーションモードに切り替える.  
+　　・REAL_MODE:　実機モードに切り替える.  
+:arrow_heading_up: 返り値:  
+　①bool:　モード切り替えの成否.  
+　　・True:　モード切り替え成功.  
+　　・False:　モード切り替え失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Gripper.setMode(SIM_MODE)  # シミュレーションモードに切り替え
+para.Gripper.setMode(REAL_MODE)  # 実機モードに切り替え
+```
+</details><br><br>
+
++ **getMode()**  
+グリッパーの現在のモードを取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①enum OperatingMode:  
+　　・OperatingMode.SIM_MODE:　シミュレーションモード.  
+　　・OperatingMode.REAL_MODE:　実機モード.  
+　　・OperatingMode.INVALID_MODE:　無効なモード.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Gripper.setMode(SIM_MODE)
+para.Gripper.getMode()
+```
+</details><br><br>
+
++ **moveGripper(string order, list values)**  
+グリッパーを指定したオーダー通りに動かす.  
+:arrow_forward: 引数:  
+　①string order:　文字列型のオーダー.  
+　②list values:　グリッパーの開き幅，電流値，速度などを指定する.  
+:arrow_heading_up: 返り値:  
+　①bool:　グリッパー動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.     
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Gripper.setMode(REAL_MODE)
+gp7_para.moveGripper("open", [0]) # パラレルグリッパを最大まで開く
+gp7_para.moveGripper("open_width", [50]) # パラレルグリッパを50mm開く
+gp7_para.moveGripper("close", [200]) # パラレルグリッパを200pwmで閉じる
+gp7_para.moveGripper("close_low", [0]) # パラレルグリッパを弱め力（120pwm）で閉じる
+gp7_para.moveGripper("close_middle", [0]) # パラレルグリッパを300pwmで閉じる
+gp7_para.moveGripper("close_high", [0]) # パラレルグリッパを強めの力（350pwm）で閉じる
+
+gp7_shut = createGp7ShutInterface("gp7_shuttergripper_4finger")
+gp7_shut.moveGripper("open", [30]) # シャッターグリッパを30*2.69[mA]で開く(電流制御)
+gp7_shut.moveGripper("move", [30]) # シャッターグリッパを30*2.69[mA]で閉じる(電流制御)
+gp7_shut.moveGripper("rotate", [30]) # シャッターグリッパを30[rpm]で回転させる(速度制御)
+gp7_shut.moveGripper("keep", [0]) # シャッターグリッパの回転を止める
 ```
 </details><br><br>
 
