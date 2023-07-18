@@ -5,7 +5,8 @@
    + [Gripper Module](#anchor1_3)
    + [Camera Module](#anchor1_4)
    + [GP7 Module](#anchor1_5)
-   + [その他](#anchor1_6)
+   + [ロボット動作指令](#anchor1_6)
+   + [その他](#anchor1_7)
 + [Python Motion Module](#anchor2)
    + [動作関連](#anchor2_1)
 
@@ -447,6 +448,7 @@ para.GP7.getMode()
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
 para.GP7.setMode(REAL_MODE)
 para.GP7.setServoState(True)  # サーボオン
 para.GP7.setServoState(False)  # サーボオフ
@@ -471,6 +473,7 @@ para.GP7.setServoState(False)  # サーボオフ
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
 para.GP7.setMode(REAL_MODE)
 para.GP7.setServoState(True)
 para.GP7.getServoState()
@@ -493,6 +496,7 @@ para.GP7.getServoState()
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
 para.GP7.setMode(REAL_MODE)
 para.GP7.getJointAngles()
 ```
@@ -513,6 +517,7 @@ para.GP7.getJointAngles()
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
 para.GP7.setMode(REAL_MODE)
 para.GP7.setServoPowerLimit(15)
 ```
@@ -530,6 +535,7 @@ para.GP7.setServoPowerLimit(15)
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
 para.GP7.setMode(REAL_MODE)
 para.GP7.getServoPowerLimit()
 ```
@@ -550,6 +556,7 @@ para.GP7.getServoPowerLimit()
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
 para.GP7.setMode(REAL_MODE)
 para.GP7.setSpeedLimit(0.35)
 ```
@@ -568,12 +575,13 @@ para.GP7.setSpeedLimit(0.35)
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
 para.GP7.setMode(REAL_MODE)
 para.GP7.getSpeedLimit()
 ```
 </details><br><br>
 
-## <a name = "anchor1_6">その他</a>
+## <a name = "anchor1_6">ロボット動作指令</a>
 + **moveJ(int servo_power, list joint_angles, list thresh_forces, bool is_wait, bool check_coll)**  
 ロボットを指定した関節角度に移動させる.  
 :arrow_forward: 引数:  
@@ -598,6 +606,7 @@ para.GP7.getSpeedLimit()
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
 para.GP7.setMode(REAL_MODE)
 para.moveJ(1, [0, -30, -30, 0, -90, 90], [20, 20, 20, 1, 1, 1], True, True)
 ```
@@ -619,30 +628,28 @@ para.moveJ(1, [0, -30, -30, 0, -90, 90], [20, 20, 20, 1, 1, 1], True, True)
 :arrow_heading_up: 返り値:  
 　①bool:　動作の成否.  
 　　・True:　成功.  
-　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+　　・False:　失敗.    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-speed = 0.01
-p, R = gp7_para.getModelPRpy("YRC_PALM")
-p[2] += 0.1
-forces = [100,100,100,1,1,1]
-gp7_para.moveL(speed, p, forces, True, True)
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
+para.GP7.setMode(REAL_MODE)
+para.moveL(0.05, [1.05, 0.425, 0.5], [20, 20, 20, 1, 1, 1], True, True)
 ```
 </details><br><br>
 
-+ **moveP(int servo_power, list p, list R, list forces, bool is_wait, bool check_coll)**  
-ロボットを指定した位置・姿勢に移動させる. grasp-plaginの逆運動学を解く機能を使用している.　手先(palm)を基準として逆運動学を解いている.  
++ **movePR(int servo_power, list p, list R, list thresh_forces, bool is_wait, bool check_coll)**  
+ロボットを指定した位置・姿勢に移動させる. grasp-plaginの逆運動学を解く機能を利用している.　手先(palm)を基準として逆運動学を解いている.  
 :arrow_forward: 引数:  
-　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
+　①int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
 　②list p:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
 　③list R:　（３×３）配列の回転行列.  
-　④list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.  
-　　　　　　　単位は力[N]，モーメント[Nm].  
+　④list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
+　　　　　　　　　　　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　⑤bool is_wait:　動作中，スリープするかどうかを指定する.  
 　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
 　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットを動かすなどの指令を送ることができる.  
@@ -652,31 +659,31 @@ gp7_para.moveL(speed, p, forces, True, True)
 :arrow_heading_up: 返り値:  
 　①bool:　動作の成否.  
 　　・True:　成功.  
-　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+　　・False:　失敗.    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-servo_power = 1
-p, R = gp7_para.getModelPRpy()
-p[2] += 0.1
-forces = [100,100,100,1,1,1]
-gp7_para.moveP(servo_power, p, R, forces, True, True)
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
+para.GP7.setMode(REAL_MODE)
+p = [1.0675, 0.425, 0.3156]
+R = [[0, 0, -1],[0, -1, 0],[-1, 0, 0]]
+para.movePR(1, p, R, [10, 10, 10, 1, 1, 1], True, True)
 ```
 </details><br><br>
 
-+ **moveGrasp(int servo_power, string target_name, list offset, int graspID, list forces, bool is_wait, bool check_coll)**  
-指定したオブジェクトに対して定義した把持パターンを元に，その位置まで移動する.  
++ **moveGrasp(int servo_power, string target_item_name, list offset, int grasp_id, list thresh_forces, bool is_wait, bool check_coll)**  
+指定したオブジェクトに対して，あらかじめ保存した把持パターンを元に移動する.  
 :arrow_forward: 引数:  
-　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
-　②string target_name:　対象となるオブジェクト.　choreonoid上でのオブジェクト名を入力する.  
-　③list offset:　定義した把持パターンからのオフセット距離.　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
-　④int graspID:　把持パターンを指定する.　デフォルトでは動作可能な把持パターンが選ばれ実行される.　  
-　⑤list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.  
-　　　　　　　単位は力[N]，モーメント[Nm].  
+　①int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
+　②string target_item_name:　対象となるオブジェクト.　choreonoid上におけるオブジェクト名を入力する.  
+　③list offset:　指定した把持パターンからのオフセット距離.　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
+　④int grasp_id:　把持パターンを指定する.　-1を指定すると自動で把持パターンが選ばれ実行される.  
+　⑤list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
+　　　　　　　　　　　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　⑥bool is_wait:　動作中，スリープするかどうかを指定する.  
 　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
 　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットを動かすなどの指令を送ることができる.  
@@ -686,19 +693,23 @@ gp7_para.moveP(servo_power, p, R, forces, True, True)
 :arrow_heading_up: 返り値:  
 　①bool:　動作の成否.  
 　　・True:　成功.  
-　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+　　・False:　失敗.    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-servo_power = 1
-forces = [100,100,100,1,1,1]
-gp7_para.moveGrasp(servo_power, "peg_8", [0,0,0.01], 0, forces, True, True)
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
+para.GP7.setMode(REAL_MODE)
+para.moveGrasp(1, "belt", [0, 0, 0.05], 0, [20, 20, 20, 1, 1, 1], True, True)
 ```
 </details><br><br>
+
+## <a name = "anchor1_7">その他</a>
+
+
 
 # <a name = "anchor2">Python Motion Module</a>
 ## <a name = "anchor2_1">動作関連</a>
