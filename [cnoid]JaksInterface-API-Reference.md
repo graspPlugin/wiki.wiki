@@ -108,8 +108,7 @@ from cnoid.JaksInterface import *
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.ForceSensor.realModeReady()
 para.ForceSensor.setMode(REAL_MODE)
-forces = para.ForceSensor.getForce()
-print(forces)
+para.ForceSensor.getForce()
 ```
 </details><br><br>
 
@@ -794,6 +793,46 @@ from cnoid.JaksInterface import *
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.GP7.setMode(SIM_MODE)
 para.getIKCenter()
+```
+</details><br><br>
+
++ **getModelJointAngles()**  
+シミュレーション上のロボットモデルの各関節角度を取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①list:　関節角度の配列.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(SIM_MODE)
+para.getModelJointAngles()
+```
+</details><br><br>
+
++ **getJointAngles()**  
+GP7のモードがREAL_MODEの場合:　実機ロボットの各関節角度を取得する.  
+GP7のモードがSIM_MODEの場合:　ロボットモデルの各関節角度を取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①bool:　各関節角度取得の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+　②list:　関節角度の配列.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(SIM_MODE)
+para.getJointAngles()
 ```
 </details><br><br>
 
