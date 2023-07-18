@@ -15,6 +15,7 @@
 ロボットのインターフェースを作成する.  
 :arrow_forward: 引数:  
 　①string ros_namespace:　ros名前空間名  
+　②string robot_body_name:　ロボットモデル名  
 :arrow_heading_up: 返り値:  
 　①class JaksInterface*:　JaksInterfaceクラスのインスタンス  
 
