@@ -1,5 +1,5 @@
 # 目次
-+ [CnoidInterface](#anchor1)
++ [JaksInterface](#anchor1)
    + [インターフェース作成](#anchor1_1)
    + [制御関連](#anchor1_2)
    + [ロボット関連](#anchor1_3)
@@ -9,37 +9,22 @@
 + [Python Motion Module](#anchor2)
    + [動作関連](#anchor2_1)
 
-# <a name = "anchor1">CnoidInterface</a>
+# <a name = "anchor1">JaksInterface</a>
 ## <a name = "anchor1_1">インターフェース作成</a>
-+ **createGp7ParaInterface(string model_name)**  
-パラレルグリッパロボットのインターフェースを作成する.  
++ **createJaksInterface(string ros_namespace, string robot_body_name)**  
+ロボットのインターフェースを作成する.  
 :arrow_forward: 引数:  
-　①string model_name:　パラレルグリッパロボットのモデル名  
+　①string ros_namespace:　ros名前空間名  
 :arrow_heading_up: 返り値:  
-　①CnoidInterface:　パラレルインターフェース  
+　①class JaksInterface*:　JaksInterfaceクラスのインスタンス  
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-```
-</details><br><br>
-
-+ **createGp7ShutInterface(string model_name)**  
-シャッターグリッパロボットのインターフェースを作成する.  
-:arrow_forward: 引数:  
-　①string model_name:　シャッターグリッパロボットのモデル名.  
-:arrow_heading_up: 返り値:  
-　①CnoidInterface:　シャッターインターフェース.    
-
-<details><summary>サンプルコード</summary>
-
-```
-from cnoid.CnoidInterface import *
-
-gp7_para = createGp7ShutInterface("gp7_shuttergripper_z_wrist")
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")  # parallelのInterfaceの作成
+shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper")  # shutterのInterfaceの作成
 ```
 </details><br><br>
 
