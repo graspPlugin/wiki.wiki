@@ -832,10 +832,76 @@ from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.GP7.setMode(SIM_MODE)
-para.getJointAngles()
+is_successful, joint_angles = para.getJointAngles()
+if is_successful:
+    print(joint_angles)
 ```
 </details><br><br>
 
++ **getModelPR(string joint_name="")**  
+シミュレーション上のロボットモデルの指定した関節の位置・姿勢を取得する.  
+:arrow_forward: 引数:  
+　①string joint_name="":　関節の名前.　デフォルトは手先.  
+:arrow_heading_up: 返り値:  
+　①list:　指定した関節の位置.  
+　②list:　指定した関節の姿勢.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(SIM_MODE)
+p, R = para.getModelPR()
+print(p)
+print(R)
+```
+</details><br><br>
+
++ **getPR(string joint_name="")**  
+GP7のモードがREAL_MODEの場合:　実機ロボットの指定した関節の位置・姿勢を取得する.  
+GP7のモードがSIM_MODEの場合:　ロボットモデルの指定した関節の位置・姿勢を取得する.  
+:arrow_forward: 引数:  
+　①string joint_name="":　関節の名前.　デフォルトは手先.  
+:arrow_heading_up: 返り値:  
+　①bool:　位置・姿勢取得の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+　②list:　指定した関節の位置.  
+　③list:　指定した関節の姿勢.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(SIM_MODE)
+is_successful, p, R = para.getPR()
+if is_successful:
+    print(p)
+    print(R)
+```
+</details><br><br>
+
++ **rosNameSpace()**  
+ros名前空間名を取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①string:　ros名前空間名.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(SIM_MODE)
+para.rosNameSpace()
+```
+</details><br><br>
 
 
 
