@@ -1,10 +1,10 @@
 # 目次
 + [JaksInterface](#anchor1)
    + [インターフェース作成](#anchor1_1)
-   + [制御関連](#anchor1_2)
-   + [ロボット関連](#anchor1_3)
-   + [力覚センサ関連](#anchor1_4)
-   + [グリッパ関連](#anchor1_5)
+   + [Force Sensor Module](#anchor1_2)
+   + [Gripper Module](#anchor1_3)
+   + [Camera Module](#anchor1_4)
+   + [GP7 Module](#anchor1_5)
    + [動作関連](#anchor1_6)
 + [Python Motion Module](#anchor2)
    + [動作関連](#anchor2_1)
@@ -29,14 +29,13 @@ shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper")  # 
 ```
 </details><br><br>
 
-## <a name = "anchor1_2">制御関連</a>
-+ **setMode(int operating_mode)**  
-ロボット・力覚センサ・カメラ・グリッパ全てのモードを指定したモードに切り替える.  
+## <a name = "anchor1_2">Force Sensor Module</a>
++ **realModeReady()**  
+力覚センサのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
-　①int operating_mode:　切り替えるモード.  
-　　・SIM_MODE (1):　シミュレーションモードに切り替える.  
-　　・REAL_MODE (2):　実機モードに切り替える.  
-　　　　　　　　　　　　ロボット・力覚センサ・カメラ・グリッパの全てがオンライン状態である必要がある.  
+　①enum OperatingMode operating_mode:　切り替えるモード.  
+　　・SIM_MODE:　シミュレーションモードに切り替える.  
+　　・REAL_MODE:　実機モードに切り替える.  
 :arrow_heading_up: 返り値:  
 　①bool:　モード切り替えの成否.  
 　　・True:　モード切り替え成功.  
@@ -45,59 +44,54 @@ shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper")  # 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-gp7_para.setMode(REAL_MODE)
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.ForceSensor.setMode(SIM_MODE)  # シミュレーションモードに切り替え
+para.ForceSensor.setMode(REAL_MODE)  # 実機モードに切り替え
 ```
 </details><br><br>
 
-+ **setMode(int device_id, int operating_mode)**  
-ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを指定したモードに切り替える.  
++ **setMode(int operating_mode)**  
+力覚センサのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
-　①int device_id:　デバイスID.　モードを切り替えたいデバイスのデバイスIDを入力する.  
-　　・ROBOT (0):　ロボット.  
-　　・FORCE_SENSOR (1):　力覚センサ.  
-　　・CAMERA (2):　カメラ.  
-　　・GRIPPER (3):　グリッパ.  
-　②int operating_mode:　切り替えるモード.  
-　　・SIM_MODE (1):　指定したデバイスをシミュレーションモードに切り替える.  
-　　・REAL_MODE (2):　指定したデバイスを実機モードに切り替える.  
+　①enum OperatingMode operating_mode:　切り替えるモード.  
+　　・SIM_MODE:　シミュレーションモードに切り替える.  
+　　・REAL_MODE:　実機モードに切り替える.  
 :arrow_heading_up: 返り値:  
-　①bool: モード切り替えの成否.  
+　①bool:　モード切り替えの成否.  
 　　・True:　モード切り替え成功.  
 　　・False:　モード切り替え失敗.    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-gp7_para.setMode(GRIPPER, REAL_MODE)
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.ForceSensor.setMode(SIM_MODE)  # シミュレーションモードに切り替え
+para.ForceSensor.setMode(REAL_MODE)  # 実機モードに切り替え
 ```
 </details><br><br>
 
-+ **getMode(int device_id)**  
-ロボット・力覚センサ・カメラ・グリッパのいずれかのモードを取得する.  
++ **getMode()**  
+力覚センサの現在のモードを取得する.  
 :arrow_forward: 引数:  
-　①int device_id:　デバイスID.　モードを取得したいデバイスのデバイスIDを入力する.  
-　　・ROBOT (0):　ロボット.  
-　　・FORCE_SENSOR (1):　力覚センサ.  
-　　・CAMERA (2):　カメラ.  
-　　・GRIPPER (3):　グリッパ.  
+　なし.  
 :arrow_heading_up: 返り値:  
-　①int:  
-　　・1:　シミュレーションモード.  
-　　・2:　実機モード.    
+　①enum OperatingMode:  
+　　・OperatingMode.SIM_MODE:　シミュレーションモード.  
+　　・OperatingMode.REAL_MODE:　実機モード.  
+　　・OperatingMode.INVALID_MODE:　無効なモード.    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-gp7_para.getMode(ROBOT)
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.ForceSensor.setMode(SIM_MODE)
+para.ForceSensor.getMode()
 ```
 </details><br><br>
 
@@ -122,7 +116,7 @@ gp7_para.setServoState(True)
 ```
 </details><br><br>
 
-## <a name = "anchor1_3">ロボット関連</a>
+## <a name = "anchor1_3">Gripper Module</a>
 + **getModelJointAngles()**  
 シミュレーション上のロボットの各関節角度を取得する.  
 :arrow_forward: 引数:  
@@ -194,7 +188,7 @@ p, R = gp7_para.getModelPRpy()
 　　・True:　成功.  
 　　・False:　失敗.    
 
-## <a name = "anchor1_4">力覚センサ関連</a>
+## <a name = "anchor1_4">Camera Module</a>
 + **getForce()**  
 全ての軸に対する力・モーメントの値を取得する.  
 :arrow_forward: 引数:  
@@ -213,7 +207,7 @@ print(f"Fx: {forces[0]}")
 ```
 </details><br><br>
 
-## <a name = "anchor1_5">グリッパ関連</a>
+## <a name = "anchor1_5">GP7 Module</a>
 + **moveGripper(string order, list values)**  
 グリッパを指定したオーダー通りに動かす.  
 :arrow_forward: 引数:  
