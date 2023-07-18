@@ -31,15 +31,13 @@ shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper")  # 
 
 ## <a name = "anchor1_2">Force Sensor Module</a>
 + **realModeReady()**  
-力覚センサのモードを指定したモードに切り替える.  
+力覚センサとの通信状態を確認する.  
 :arrow_forward: 引数:  
-　①enum OperatingMode operating_mode:　切り替えるモード.  
-　　・SIM_MODE:　シミュレーションモードに切り替える.  
-　　・REAL_MODE:　実機モードに切り替える.  
+　なし.  
 :arrow_heading_up: 返り値:  
-　①bool:　モード切り替えの成否.  
-　　・True:　モード切り替え成功.  
-　　・False:　モード切り替え失敗.    
+　①bool:　通信状態確認の結果.  
+　　・True:　通信可.  
+　　・False:　通信不可.    
 
 <details><summary>サンプルコード</summary>
 
@@ -47,8 +45,7 @@ shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper")  # 
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
-para.ForceSensor.setMode(SIM_MODE)  # シミュレーションモードに切り替え
-para.ForceSensor.setMode(REAL_MODE)  # 実機モードに切り替え
+para.ForceSensor.realModeReady()
 ```
 </details><br><br>
 
