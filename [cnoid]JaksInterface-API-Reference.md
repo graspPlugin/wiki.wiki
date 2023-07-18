@@ -368,36 +368,69 @@ para.Camera.setCameraParameter(para.Camera.FOCAL_LENGTH, 100)  # 焦点距離の
 </details><br><br>
 
 ## <a name = "anchor1_5">GP7 Module</a>
-+ **moveGripper(string order, list values)**  
-グリッパを指定したオーダー通りに動かす.  
++ **realModeReady()**  
+ロボットとの通信状態を確認する.  
 :arrow_forward: 引数:  
-　①string order:　文字列型のオーダー.  
-　②list values:　グリッパの開き幅，電流値，速度などを指定する.  
+　なし.  
 :arrow_heading_up: 返り値:  
-　①bool:　成否.  
-　　・True:　成功.  
-　　・False:　失敗.     
+　①bool:　通信状態確認の結果.  
+　　・True:　通信可.  
+　　・False:　通信不可.    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-gp7_para.moveGripper("open", [0]) # パラレルグリッパを最大まで開く
-gp7_para.moveGripper("open_width", [50]) # パラレルグリッパを50mm開く
-gp7_para.moveGripper("close", [200]) # パラレルグリッパを200pwmで閉じる
-gp7_para.moveGripper("close_low", [0]) # パラレルグリッパを弱め力（120pwm）で閉じる
-gp7_para.moveGripper("close_middle", [0]) # パラレルグリッパを300pwmで閉じる
-gp7_para.moveGripper("close_high", [0]) # パラレルグリッパを強めの力（350pwm）で閉じる
-
-gp7_shut = createGp7ShutInterface("gp7_shuttergripper_4finger")
-gp7_shut.moveGripper("open", [30]) # シャッターグリッパを30*2.69[mA]で開く(電流制御)
-gp7_shut.moveGripper("move", [30]) # シャッターグリッパを30*2.69[mA]で閉じる(電流制御)
-gp7_shut.moveGripper("rotate", [30]) # シャッターグリッパを30[rpm]で回転させる(速度制御)
-gp7_shut.moveGripper("keep", [0]) # シャッターグリッパの回転を止める
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
 ```
 </details><br><br>
+
++ **setMode(enum operating_mode)**  
+ロボットのモードを指定したモードに切り替える.  
+:arrow_forward: 引数:  
+　①enum OperatingMode operating_mode:　切り替えるモード.  
+　　・SIM_MODE:　シミュレーションモードに切り替える.  
+　　・REAL_MODE:　実機モードに切り替える.  
+:arrow_heading_up: 返り値:
+　①bool:　モード切り替えの成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(SIM_MODE)  # シミュレーションモードに切り替え
+para.GP7.setMode(REAL_MODE)  # 実機モードに切り替え
+```
+</details><br><br>
+
++ **getMode()**  
+ロボットの現在のモードを取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①enum OperatingMode:　モード.  
+　　・OperatingMode.SIM_MODE:　シミュレーションモード.  
+　　・OperatingMode.REAL_MODE:　実機モード.  
+　　・OperatingMode.INVALID_MODE:　無効なモード.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(SIM_MODE)
+para.GP7.getMode()
+```
+</details><br><br>
+
+
 
 ## <a name = "anchor1_6">動作関連</a>
 + **moveJ(int servo_power, list target_joint_angles, list forces, bool is_wait, bool check_coll)**  
