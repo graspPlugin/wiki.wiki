@@ -92,29 +92,28 @@ para.ForceSensor.getMode()
 ```
 </details><br><br>
 
-+ **setServoState(bool servo_state)**  
-サーボ状態の切り替えを行う.（ロボットが実機モードである必要がある）.  
++ **getForce()**  
+力覚センサの全ての軸に対する力[N]・モーメント[Nm]の値を取得する.  
 :arrow_forward: 引数:  
-　①bool servo_state:  
-　　・True:　サーボON.  
-　　・False:　サーボOFF.  
+　なし.  
 :arrow_heading_up: 返り値:  
-　①bool:　サーボ切り替えの成否.  
-　　・True:　サーボ切り替え成功.  
-　　・False:　サーボ切り替え失敗.    
+　①list:　各力覚値が格納されたリスト.（[Fx,Fy,Fz,Mx,My,Mz]）    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-gp7_para.setServoState(True)
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.ForceSensor.realModeReady()
+para.ForceSensor.setMode(REAL_MODE)
+forces = para.ForceSensor.getForce()
+print(forces)
 ```
 </details><br><br>
 
 ## <a name = "anchor1_3">Gripper Module</a>
-+ **getModelJointAngles()**  
++ **setForceLimit()**  
 シミュレーション上のロボットの各関節角度を取得する.  
 :arrow_forward: 引数:  
 　なし.  
