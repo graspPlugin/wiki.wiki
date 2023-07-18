@@ -679,7 +679,7 @@ para.movePR(1, p, R, [10, 10, 10, 1, 1, 1], True, True)
 指定したオブジェクトに対して，あらかじめ保存した把持パターンを元に移動する.  
 :arrow_forward: 引数:  
 　①int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
-　②string target_item_name:　対象となるオブジェクト.　choreonoid上におけるオブジェクト名を入力する.  
+　②string target_item_name:　把持パターンの対象となるオブジェクト.　choreonoid上におけるオブジェクト名を入力する.  
 　③list offset:　指定した把持パターンからのオフセット距離.　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
 　④int grasp_id:　把持パターンを指定する.　-1を指定すると自動で把持パターンが選ばれ実行される.  
 　⑤list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
@@ -708,7 +708,27 @@ para.moveGrasp(1, "belt", [0, 0, 0.05], 0, [20, 20, 20, 1, 1, 1], True, True)
 </details><br><br>
 
 ## <a name = "anchor1_7">その他</a>
++ **getGraspJointAngles(string target_item_name, int grasp_id)**  
+把持パターンを解いたときの各関節角度を取得する.  
+:arrow_forward: 引数:  
+　①string target_item_name:　対象となるオブジェクト.　choreonoid上におけるオブジェクト名を入力する.  
+　②int grasp_id:　把持パターンを指定する.　-1を指定すると自動で把持パターンが選ばれ実行される.  
+:arrow_heading_up: 返り値:  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
 
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
+para.GP7.setMode(REAL_MODE)
+para.moveGrasp(1, "belt", [0, 0, 0.05], 0, [20, 20, 20, 1, 1, 1], True, True)
+```
+</details><br><br>
 
 
 # <a name = "anchor2">Python Motion Module</a>
