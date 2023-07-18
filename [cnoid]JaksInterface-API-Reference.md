@@ -5,7 +5,7 @@
    + [Gripper Module](#anchor1_3)
    + [Camera Module](#anchor1_4)
    + [GP7 Module](#anchor1_5)
-   + [動作関連](#anchor1_6)
+   + [その他](#anchor1_6)
 + [Python Motion Module](#anchor2)
    + [動作関連](#anchor2_1)
 
@@ -477,16 +477,110 @@ para.GP7.getServoState()
 ```
 </details><br><br>
 
++ **getJointAngles()**  
+実機の各関節角度を取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①bool:　各関節角度取得の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+　②list:　各関節角度が格納されたリスト.    
 
+<details><summary>サンプルコード</summary>
 
-## <a name = "anchor1_6">動作関連</a>
-+ **moveJ(int servo_power, list target_joint_angles, list forces, bool is_wait, bool check_coll)**  
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(REAL_MODE)
+para.GP7.getJointAngles()
+```
+</details><br><br>
+
++ **setServoPowerLimit(int servo_power)**  
+サーボパワーの上限値を設定する.　デフォルトのサーボパワー上限値は10[%].  
+:arrow_forward: 引数:  
+　①int servo_power:　サーボパワー上限値.  
+:arrow_heading_up: 返り値:  
+　①bool:　サーボパワー上限値設定の成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(REAL_MODE)
+para.GP7.setServoPowerLimit(15)
+```
+</details><br><br>
+
++ **getServoPowerLimit()**  
+サーボパワーの上限値を取得する.  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①int:　サーボパワー上限値.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(REAL_MODE)
+para.GP7.getServoPowerLimit()
+```
+</details><br><br>
+
++ **setSpeedLimit(float speed)**  
+スピードの上限値を設定する.　デフォルトのスピード上限値は0.3[m/s].  
+:arrow_forward: 引数:  
+　①float speed:　スピード上限値.  
+:arrow_heading_up: 返り値:  
+　①bool:　スピード上限値設定の成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(REAL_MODE)
+para.GP7.setSpeedLimit(0.35)
+```
+</details><br><br>
+
++ **getSpeedLimit()**  
+スピードの上限値を取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①float:　スピード上限値.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(REAL_MODE)
+para.GP7.getSpeedLimit()
+```
+</details><br><br>
+
+## <a name = "anchor1_6">その他</a>
++ **moveJ(int servo_power, list joint_angles, list thresh_forces, bool is_wait, bool check_coll)**  
 ロボットを指定した関節角度に移動させる.  
 :arrow_forward: 引数:  
-　①int servo_power:　動作スピードを決める値.　1〜100の範囲の値を入れる.　値が大きいほど動作スピードが上がる.  
-　②list target_joint_angles:　関節角度の配列.　第１関節から順に[q1,q2,...q6]の順に指定する.　単位は[deg].  
-　③list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.  
-　　　　　　　単位は力[N]，モーメント[Nm].  
+　①int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
+　②list joint_angles:　関節角度の配列.　第１関節から[q1,q2,...q6]の順に指定する.　単位は[deg].  
+　③list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
+　　　　　　　　　　　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　④bool is_wait:　動作中，スリープするかどうかを指定する.  
 　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
 　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットを動かすなどの指令を送ることができる.  
@@ -496,28 +590,26 @@ para.GP7.getServoState()
 :arrow_heading_up: 返り値:  
 　①bool:　動作の成否.  
 　　・True:　成功.  
-　　・False:　失敗.　エラーメッセージから失敗した原因を探ることができる.    
+　　・False:　失敗.    
 
 <details><summary>サンプルコード</summary>
 
 ```
-from cnoid.CnoidInterface import *
+from cnoid.JaksInterface import *
 
-gp7_para = createGp7ParaInterface("gp7_parallelgripper")
-servo_power = 1
-q = [0,0,0,0,-90,0]
-forces = [100,100,100,1,1,1]
-gp7_para.moveJ(servo_power, q, forces, True, True)
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(REAL_MODE)
+para.moveJ(1, [0, -30, -30, 0, -90, 90], [20, 20, 20, 1, 1, 1], True, True)
 ```
 </details><br><br>
 
-+ **moveL(float speed, list target_coordinates, list forces, bool is_wait, bool check_coll)**  
-ロボットの姿勢を変えずに，指定した座標に移動させる.　手先(palm)ではなく，J6の先端(YRC_PALM)を指定した座標に移動させる.  
++ **moveL(float speed, list coordinates, list thresh_forces, bool is_wait, bool check_coll)**  
+ロボットの姿勢を変えずに，J6の先端(YRC_PALM)を指定した座標に移動させる.  
 :arrow_forward: 引数:  
-　①float speed:　動作スピードを決める値.　単位は[m/s].　上限値が決められている(0.1[m/s]).  
-　②list target_joint_angles:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
-　③list forces:　力覚センサの閾値を指定する.　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.  
-　　　　　　　単位は力[N]，モーメント[Nm].  
+　①float speed:　動作スピードを決める値.　単位は[m/s].　上限値(デフォルト)は0.3[m/s].  
+　②list coordinates:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
+　③list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
+　　　　　　　　　　　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　④bool is_wait:　動作中，スリープするかどうかを指定する.  
 　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
 　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットを動かすなどの指令を送ることができる.  
