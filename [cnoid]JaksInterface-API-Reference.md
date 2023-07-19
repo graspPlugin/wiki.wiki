@@ -13,7 +13,7 @@
 
 # <a name = "anchor1">JaksInterface</a>
 ## <a name = "anchor1_1">インターフェース作成</a>
-+ **createJaksInterface(string ros_namespace, string robot_body_name)**  
++ **createJaksInterface(<font color="red">string</font> ros_namespace, string robot_body_name)**  
 ロボットのインターフェースを作成する.  
 :arrow_forward: 引数:  
 　①string ros_namespace:　ros名前空間名  
