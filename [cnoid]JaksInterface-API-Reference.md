@@ -681,7 +681,7 @@ collision_controller.getBodyItemEnv()
 　①int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
 　②list joint_angles:　関節角度の配列.　第１関節から[q1,q2,...q6]の順に指定する.　単位は[deg].  
 　③list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
-　　　　　　　　　　　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
+　　　　　　　　　　　x軸方向の力から[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　④bool is_wait:　動作中，スリープするかどうかを指定する.  
 　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
 　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットを動かすなどの指令を送ることができる.  
@@ -711,7 +711,7 @@ para.moveJ(1, [0, -30, -30, 0, -90, 90], [20, 20, 20, 1, 1, 1], True, True)
 　①float speed:　動作スピードを決める値.　単位は[m/s].　上限値(デフォルト)は0.3[m/s].  
 　②list coordinates:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
 　③list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
-　　　　　　　　　　　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
+　　　　　　　　　　　x軸方向の力から[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　④bool is_wait:　動作中，スリープするかどうかを指定する.  
 　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
 　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットを動かすなどの指令を送ることができる.  
@@ -742,7 +742,7 @@ para.moveL(0.05, [1.05, 0.425, 0.5], [20, 20, 20, 1, 1, 1], True, True)
 　②list p:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
 　③list R:　（３×３）配列の回転行列.  
 　④list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
-　　　　　　　　　　　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
+　　　　　　　　　　　x軸方向の力から[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　⑤bool is_wait:　動作中，スリープするかどうかを指定する.  
 　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
 　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットを動かすなどの指令を送ることができる.  
@@ -776,7 +776,7 @@ para.movePR(1, p, R, [10, 10, 10, 1, 1, 1], True, True)
 　③list offset:　指定した把持パターンからのオフセット距離.　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
 　④int grasp_id:　把持パターンを指定する.　-1を指定すると自動で把持パターンが選ばれ実行される.  
 　⑤list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
-　　　　　　　　　　　x軸方向の力から順に[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
+　　　　　　　　　　　x軸方向の力から[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　⑥bool is_wait:　動作中，スリープするかどうかを指定する.  
 　　・True:　動作中，スリープが入る.　スリープ中は他の指令を送れない.  
 　　・False:　動作中，スリープが入らない.　動作中，もう片方のロボットを動かすなどの指令を送ることができる.  
@@ -947,9 +947,12 @@ from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.GP7.setMode(SIM_MODE)
-p, R = para.getModelPR()
+p, R = para.getModelPR()  # 手先の位置・姿勢を取得する
 print(p)
 print(R)
+p_camera, R_camera = para.getModelPR("CAMERA")  # カメラジョイントの位置・姿勢を取得する
+print(p_camera)
+print(R_camera)
 ```
 </details><br><br>
 
@@ -972,10 +975,14 @@ from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.GP7.setMode(SIM_MODE)
-is_successful, p, R = para.getPR()
+is_successful, p, R = para.getPR()  # 手先の位置・姿勢を取得する
 if is_successful:
     print(p)
     print(R)
+is_successful, p_camera, R_camera = para.getPR("CAMERA")  # カメラジョイントの位置・姿勢を取得する
+if is_successful:
+    print(p_camera)
+    print(R_camera)
 ```
 </details><br><br>
 
