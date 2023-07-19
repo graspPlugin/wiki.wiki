@@ -1011,10 +1011,10 @@ para.rosNameSpace()
 
 # <a name = "anchor2">Python Motion Module</a>
 ## <a name = "anchor2_1">ロボット動作指令</a>
-+ **moveJ(CnoidInterface gp7, int servo_power, list joint_angles, list thresh_forces=[], bool is_wait=True, bool check_coll=True)**  
++ **moveJ($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ joint_angles, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットを指定した関節角度に移動させる.  
 :arrow_forward: 引数:  
-　①CnoidInterface gp7:　ロボットインターフェース.  
+　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
 　③list joint_angles:　関節角度の配列.　第１関節から[q1,q2,...q6]の順に指定する.　単位は[deg].  
 　④list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
@@ -1048,10 +1048,10 @@ moveJ(para, 1, [0, -30, -30, 0, -90, 90])
 ```
 </details><br><br>
 
-+ **moveL(CnoidInterface gp7, float speed, list coordinates, list thresh_forces=[], bool is_wait=True, bool check_coll=True)**  
++ **moveL($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{float}}`$ speed, $`\textcolor{mediumblue}{\text{list}}`$ coordinates, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットの姿勢を変えずに，J6の先端(YRC_PALM)を指定した座標に移動させる.  
 :arrow_forward: 引数:  
-　①CnoidInterface gp7:　ロボットインターフェース.  
+　①JaksInterface gp7:　ロボットインターフェース.  
 　②float speed:　動作スピードを決める値.　単位は[m/s].　上限値(デフォルト)は0.3[m/s].  
 　③list coordinates:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
 　④list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
@@ -1085,10 +1085,10 @@ moveL(para, 0.05, [1.05, 0.425, 0.5])
 ```
 </details><br><br>
 
-+ **movePR(CnoidInterface gp7, int servo_power, list p, list R, list thresh_forces=[], bool is_wait=True, bool check_coll=True)**  
++ **movePR($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ p, $`\textcolor{mediumblue}{\text{list}}`$ R, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットを指定した位置・姿勢に移動させる. grasp-plaginの逆運動学を解く機能を利用している.　手先(palm)を基準として逆運動学を解いている.  
 :arrow_forward: 引数:  
-　①CnoidInterface gp7:　ロボットインターフェース.  
+　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
 　③list p:　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
 　④list R:　（３×３）配列の回転行列.  
@@ -1125,10 +1125,10 @@ movePR(para, 1, p, R)
 ```
 </details><br><br>
 
-+ **moveGrasp(CnoidInterface gp7, int servo_power, string target_item_name, list offset=[0, 0, 0], int grasp_id=-1, list thresh_forces=[], bool is_wait=True, bool check_coll=True)**  
++ **moveGrasp($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{list}}`$ offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{int}}`$ grasp_id=-1, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 指定したオブジェクトに対して，あらかじめ保存した把持パターンを元に移動する.  
 :arrow_forward: 引数:  
-　①CnoidInterface gp7:　ロボットインターフェース.  
+　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
 　③string target_item_name:　対象となるオブジェクト.　choreonoid上におけるオブジェクト名を入力する.  
 　④list offset:　指定した把持パターンからのオフセット距離.　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
@@ -1164,10 +1164,10 @@ moveGrasp(para, 1, "belt", offset=[0, 0, 0.05], grasp_id=0)
 ```
 </details><br><br>
 
-+ **moveGraspByIKCenters(CnoidInterface gp7, int servo_power, string target_item_name, list offset=[0, 0, 0], int grasp_id=-1, ik_centers=[], list thresh_forces=[], bool is_wait=True, bool check_coll=True)**  
++ **moveGraspByIKCenters($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{list}}`$ offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{int}}`$ grasp_id=-1, $`\textcolor{mediumblue}{\text{list}}`$ ik_centers=[], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 パーツの姿勢が未知の場合に，失敗せずmoveGraspを行うための関数.　複数の関節角度を逆運動学を解くための初期値としてGraspPatternをトライし，最初にJ4がひっくり返らずに成功した初期値でmoveGraspを行う.　offsetはz軸のみ安全，他の軸は保証しない.  
 :arrow_forward: 引数:  
-　①CnoidInterface gp7:　ロボットインターフェース.  
+　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
 　③string target_item_name:　対象となるオブジェクト.　choreonoid上におけるオブジェクト名を入力する.  
 　④list offset:　指定した把持パターンからのオフセット距離.　（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
@@ -1205,10 +1205,10 @@ moveGraspByIKCenters(para, 1, "belt", offset=[0, 0, 0.05], grasp_id=0, ik_center
 ```
 </details><br><br>
 
-+ **moveRelative(CnoidInterface gp7, flaot speed, list target_vector, list thresh_forces=[], bool is_wait=True, bool check_coll=True)**  
++ **moveRelative($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{float}}`$ speed, $`\textcolor{mediumblue}{\text{list}}`$ target_vector, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットの現在位置からの相対座標(ワールド座標系)を指定して移動させる.  
 :arrow_forward: 引数:  
-　①CnoidInterface gp7:　ロボットインターフェース.  
+　①JaksInterface gp7:　ロボットインターフェース.  
 　②float speed:　動作スピードを決める値.　単位は[m/s].　上限値(デフォルト)は0.3[m/s].  
 　③list target_vector:　現在位置からの相対座標.（１×３）配列のワールド座標系[x,y,z].　単位は[m].  
 　④list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
@@ -1242,10 +1242,10 @@ moveRelative(para, 0.05, [0, 0, 0.1])
 ```
 </details><br><br>
 
-+ **translationMoveAtPalm(CnoidInterface gp7, flaot speed, list palm_diff, list thresh_forces=[], bool is_wait=True, bool check_coll=True)**  
++ **translationMoveAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{float}}`$ speed, $`\textcolor{mediumblue}{\text{list}}`$ palm_diff, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットの現在位置からの相対座標(ハンド座標系)を指定して移動させる.  
 :arrow_forward: 引数:  
-　①CnoidInterface gp7:　ロボットインターフェース.  
+　①JaksInterface gp7:　ロボットインターフェース.  
 　②float speed:　動作スピードを決める値.　単位は[m/s].　上限値(デフォルト)は0.3[m/s].  
 　③list palm_diff:　現在位置からの相対座標.（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
 　④list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
@@ -1279,10 +1279,10 @@ translationMoveAtPalm(para, 0.05, [0.1, 0, 0])
 ```
 </details><br><br>
 
-+ **rotationMoveAtPalm(CnoidInterface gp7, int servo_power, list euler, list axis_offset=[0, 0, 0], list palm_offset=[0, 0, 0], list thresh_forces=[], bool is_wait=True, bool check_coll=True)**  
++ **rotationMoveAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ハンド座標系の軸を回転中心として，指定した角度だけロボットを回転動作させる.　  
 :arrow_forward: 引数:  
-　①CnoidInterface gp7:　ロボットインターフェース.  
+　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
 　③list euler:　回転角度.　（１×３）配列のハンド座標系[x軸周り,y軸回り,z軸回り].　単位は[deg].  
 　④list axis_offset:　回転軸のオフセット量.　（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
