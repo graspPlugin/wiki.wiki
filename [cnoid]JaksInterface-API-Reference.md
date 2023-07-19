@@ -582,8 +582,97 @@ para.GP7.getSpeedLimit()
 </details><br><br>
 
 ## <a name = "anchor1_6">干渉環境設定</a>
++ **setEnvironment(string body_item_name)**  
+指定したオブジェクトを干渉環境にセットする.  
+:arrow_forward: 引数:  
+　①string body_item_name:　干渉環境にセットするオブジェクト名.  
+:arrow_heading_up: 返り値:  
+　①bool:　干渉環境設定の成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
 
+<details><summary>サンプルコード</summary>
 
+```
+from cnoid.JaksInterface import *
+
+collision_controller = CollisionController()  # インスタンス作成
+collision_controller.setEnvironment("gp7_parallelgripper")
+```
+</details><br><br>
+
++ **setEnvironment()**  
+チェックのついた全てのオブジェクトを干渉環境にセットする.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　なし.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+collision_controller = CollisionController()  # インスタンス作成
+collision_controller.setEnvironment()
+```
+</details><br><br>
+
++ **removeEnvironment(string body_item_name)**  
+指定したオブジェクトを干渉環境から取り除く.  
+:arrow_forward: 引数:  
+　①string body_item_name:　干渉環境から取り除くオブジェクト名.  
+:arrow_heading_up: 返り値:  
+　①bool:　干渉環境設定の成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+collision_controller = CollisionController()  # インスタンス作成
+collision_controller.setEnvironment("gp7_parallelgripper")
+collision_controller.removeEnvironment("gp7_parallelgripper")
+```
+</details><br><br>
+
++ **removeEnvironment()**  
+チェックのついた全てのオブジェクトを干渉環境から取り除く.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　なし.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+collision_controller = CollisionController()  # インスタンス作成
+collision_controller.setEnvironment()
+collision_controller.removeEnvironment()
+```
+</details><br><br>
+
++ **getBodyItemEnv()**  
+干渉環境オブジェクトを取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①list:　干渉環境オブジェクト名の配列.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+
+collision_controller = CollisionController()  # インスタンス作成
+collision_controller.setEnvironment()
+collision_controller.getBodyItemEnv()
+```
+</details><br><br>
 
 ## <a name = "anchor1_7">ロボット動作指令</a>
 + **moveJ(int servo_power, list joint_angles, list thresh_forces, bool is_wait, bool check_coll)**  
