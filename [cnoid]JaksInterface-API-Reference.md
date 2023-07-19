@@ -51,7 +51,7 @@ para.ForceSensor.realModeReady()
 ```
 </details><br><br>
 
-+ **setMode(enum operating_mode)**  
++ **setMode($`\textcolor{mediumblue}{\text{enum}}`$ operating_mode)**  
 力覚センサのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
 　①enum OperatingMode operating_mode:　切り替えるモード.  
@@ -113,7 +113,7 @@ para.ForceSensor.getForce()
 ```
 </details><br><br>
 
-+ **setForceLimit(list force_limit)**  
++ **setForceLimit($`\textcolor{mediumblue}{\text{list}}`$ force_limit)**  
 力覚上限値を設定する.  
 :arrow_forward: 引数:  
 　①list force_limit:　力覚上限値([N][Nm])を格納したリスト.（[Fx_min,Fx_max,Fy_min,Fy_max,Fz_min,Fz_max,Mx_min,Mx_max,My_min,My_max,Mz_min,Mz_max]）  
@@ -134,7 +134,7 @@ forces = para.ForceSensor.setForceLimit([-500, 500, -500, 500, -500, 500, -4, 4,
 ```
 </details><br><br>
 
-+ **setRelativeForceLimit(list relative_force_limit)**  
++ **setRelativeForceLimit($`\textcolor{mediumblue}{\text{list}}`$ relative_force_limit)**  
 現在の力覚値からの相対量を入力として力覚上限値を設定する.  
 :arrow_forward: 引数:  
 　①list relative_force_limit:　相対力覚上限値([N][Nm])を格納したリスト.（[d_Fx,d_Fy,d_Fz,d_Mx,d_My,d_Mz]）  
@@ -175,7 +175,7 @@ para.Gripper.realModeReady()
 ```
 </details><br><br>
 
-+ **setMode(enum operating_mode)**  
++ **setMode($`\textcolor{mediumblue}{\text{enum}}`$ operating_mode)**  
 グリッパーのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
 　①enum OperatingMode operating_mode:　切り替えるモード.  
@@ -218,7 +218,7 @@ para.Gripper.getMode()
 ```
 </details><br><br>
 
-+ **moveGripper(string order, list values)**  
++ **moveGripper($`\textcolor{mediumblue}{\text{string}}`$ order, $`\textcolor{mediumblue}{\text{list}}`$ values)**  
 グリッパーを指定したオーダー通りに動かす.  
 :arrow_forward: 引数:  
 　①string order:　文字列型のオーダー.  
@@ -273,7 +273,7 @@ para.Camera.realModeReady()
 ```
 </details><br><br>
 
-+ **setMode(enum operating_mode)**  
++ **setMode($`\textcolor{mediumblue}{\text{enum}}`$ operating_mode)**  
 カメラのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
 　①enum OperatingMode operating_mode:　切り替えるモード.  
@@ -342,7 +342,7 @@ if is_successful:
 ```
 </details><br><br>
 
-+ **setCameraParameter(int parameter, int value)**  
++ **setCameraParameter($`\textcolor{mediumblue}{\text{int}}`$ parameter, $`\textcolor{mediumblue}{\text{int}}`$ value)**  
 カメラのパラメータを設定する.  
 :arrow_forward: 引数:  
 　①int parameter:　設定するパラメータ.  
@@ -388,7 +388,7 @@ para.GP7.realModeReady()
 ```
 </details><br><br>
 
-+ **setMode(enum operating_mode)**  
++ **setMode($`\textcolor{mediumblue}{\text{enum}}`$ operating_mode)**  
 ロボットのモードを指定したモードに切り替える.  
 :arrow_forward: 引数:  
 　①enum OperatingMode operating_mode:　切り替えるモード.  
@@ -431,7 +431,7 @@ para.GP7.getMode()
 ```
 </details><br><br>
 
-+ **setServoState(bool servo_state)**  
++ **setServoState($`\textcolor{mediumblue}{\text{bool}}`$ servo_state)**  
 サーボ状態の切り替えを行う.  
 :arrow_forward: 引数:  
 　①bool servo_state:　サーボ状態.  
@@ -502,7 +502,7 @@ para.GP7.getJointAngles()
 ```
 </details><br><br>
 
-+ **setServoPowerLimit(int servo_power)**  
++ **setServoPowerLimit($`\textcolor{mediumblue}{\text{int}}`$ servo_power)**  
 サーボパワーの上限値を設定する.　デフォルトのサーボパワー上限値は10[%].  
 :arrow_forward: 引数:  
 　①int servo_power:　サーボパワー上限値.  
@@ -541,7 +541,7 @@ para.GP7.getServoPowerLimit()
 ```
 </details><br><br>
 
-+ **setSpeedLimit(float speed)**  
++ **setSpeedLimit($`\textcolor{mediumblue}{\text{float}}`$ speed)**  
 スピードの上限値を設定する.　デフォルトのスピード上限値は0.3[m/s].  
 :arrow_forward: 引数:  
 　①float speed:　スピード上限値.  
@@ -582,7 +582,7 @@ para.GP7.getSpeedLimit()
 </details><br><br>
 
 ## <a name = "anchor1_6">干渉環境設定</a>
-+ **setEnvironment(string body_item_name)**  
++ **setEnvironment($`\textcolor{mediumblue}{\text{string}}`$ body_item_name)**  
 指定したオブジェクトを干渉環境にセットする.  
 :arrow_forward: 引数:  
 　①string body_item_name:　干渉環境にセットするオブジェクト名.  
@@ -618,7 +618,7 @@ collision_controller.setEnvironment()
 ```
 </details><br><br>
 
-+ **removeEnvironment(string body_item_name)**  
++ **removeEnvironment($`\textcolor{mediumblue}{\text{string}}`$ body_item_name)**  
 指定したオブジェクトを干渉環境から取り除く.  
 :arrow_forward: 引数:  
 　①string body_item_name:　干渉環境から取り除くオブジェクト名.  
@@ -675,7 +675,7 @@ collision_controller.getBodyItemEnv()
 </details><br><br>
 
 ## <a name = "anchor1_7">ロボット動作指令</a>
-+ **moveJ(int servo_power, list joint_angles, list thresh_forces, bool is_wait, bool check_coll)**  
++ **moveJ($`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ joint_angles, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces, $`\textcolor{mediumblue}{\text{bool}}`$ is_wait, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll)**  
 ロボットを指定した関節角度に移動させる.  
 :arrow_forward: 引数:  
 　①int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
@@ -705,7 +705,7 @@ para.moveJ(1, [0, -30, -30, 0, -90, 90], [20, 20, 20, 1, 1, 1], True, True)
 ```
 </details><br><br>
 
-+ **moveL(float speed, list coordinates, list thresh_forces, bool is_wait, bool check_coll)**  
++ **moveL($`\textcolor{mediumblue}{\text{float}}`$ speed, $`\textcolor{mediumblue}{\text{list}}`$ coordinates, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces, $`\textcolor{mediumblue}{\text{bool}}`$ is_wait, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll)**  
 ロボットの姿勢を変えずに，J6の先端(YRC_PALM)を指定した座標に移動させる.  
 :arrow_forward: 引数:  
 　①float speed:　動作スピードを決める値.　単位は[m/s].　上限値(デフォルト)は0.3[m/s].  
@@ -735,7 +735,7 @@ para.moveL(0.05, [1.05, 0.425, 0.5], [20, 20, 20, 1, 1, 1], True, True)
 ```
 </details><br><br>
 
-+ **movePR(int servo_power, list p, list R, list thresh_forces, bool is_wait, bool check_coll)**  
++ **movePR($`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ p, $`\textcolor{mediumblue}{\text{list}}`$ R, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces, $`\textcolor{mediumblue}{\text{bool}}`$ is_wait, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll)**  
 ロボットを指定した位置・姿勢に移動させる. grasp-plaginの逆運動学を解く機能を利用している.　手先(palm)を基準として逆運動学を解いている.  
 :arrow_forward: 引数:  
 　①int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
@@ -768,7 +768,7 @@ para.movePR(1, p, R, [10, 10, 10, 1, 1, 1], True, True)
 ```
 </details><br><br>
 
-+ **moveGrasp(int servo_power, string target_item_name, list offset, int grasp_id, list thresh_forces, bool is_wait, bool check_coll)**  
++ **moveGrasp($`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{list}}`$ offset, $`\textcolor{mediumblue}{\text{int}}`$ grasp_id, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces, $`\textcolor{mediumblue}{\text{bool}}`$ is_wait, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll)**  
 指定したオブジェクトに対して，あらかじめ保存した把持パターンを元に移動する.  
 :arrow_forward: 引数:  
 　①int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
@@ -801,7 +801,7 @@ para.moveGrasp(1, "belt", [0, 0, 0.05], 0, [20, 20, 20, 1, 1, 1], True, True)
 </details><br><br>
 
 ## <a name = "anchor1_8">その他</a>
-+ **getGraspJointAngles(string target_item_name, int grasp_id)**  
++ **getGraspJointAngles($`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{int}}`$ grasp_id)**  
 把持パターンを解いたときの各関節角度を取得する.  
 :arrow_forward: 引数:  
 　①string target_item_name:　対象となるオブジェクト.　choreonoid上におけるオブジェクト名を入力する.  
@@ -849,7 +849,7 @@ para.setIKCenter()
 ```
 </details><br><br>
 
-+ **setIKCenter(list q)**  
++ **setIKCenter($`\textcolor{mediumblue}{\text{list}}`$ q)**  
 逆運動学を解くための初期値を指定した関節角度[deg]に設定する.  
 逆運動学を解けない，または望まない解が出る場合に理想的な解の周辺に設定すると良い.  
 デフォルトの値は[0, -30, -30, 0, -90, 0]（deg）.  
@@ -932,7 +932,7 @@ if is_successful:
 ```
 </details><br><br>
 
-+ **getModelPR(string joint_name="")**  
++ **getModelPR($`\textcolor{mediumblue}{\text{string}}`$ joint_name="")**  
 シミュレーション上のロボットモデルの指定した関節の位置・姿勢を取得する.  
 :arrow_forward: 引数:  
 　①string joint_name="":　関節の名前.　デフォルトは手先.  
@@ -953,7 +953,7 @@ print(R)
 ```
 </details><br><br>
 
-+ **getPR(string joint_name="")**  
++ **getPR($`\textcolor{mediumblue}{\text{string}}`$ joint_name="")**  
 GP7のモードがREAL_MODEの場合:　実機ロボットの指定した関節の位置・姿勢を取得する.  
 GP7のモードがSIM_MODEの場合:　ロボットモデルの指定した関節の位置・姿勢を取得する.  
 :arrow_forward: 引数:  
