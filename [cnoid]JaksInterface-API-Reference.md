@@ -1359,7 +1359,7 @@ translationMoveAtPalm(para, 0.05, [0.1, 0, 0])
 </details><br><br>
 
 + **rotationMoveAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0],  
-　　　　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
+　　　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ハンド座標系の軸を回転中心として，指定した角度だけロボットを回転動作させる.　  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
@@ -1436,7 +1436,7 @@ movePoseAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.2, 0, 0], palm_offset=[
 </details><br><br>
 
 + **moveCircleAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0],  
-　　　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
+　　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ハンド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢は変化しない.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
