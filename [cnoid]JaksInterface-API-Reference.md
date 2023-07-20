@@ -1320,7 +1320,8 @@ moveCircle(para, 1, theta=90, rotate_axis="x", palm_axis_offset=[0.2, 0, 0], pal
 ```
 </details><br><br>
 
-+ **translationMoveAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{float}}`$ speed, $`\textcolor{mediumblue}{\text{list}}`$ palm_diff, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **translationMoveAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{float}}`$ speed, $`\textcolor{mediumblue}{\text{list}}`$ palm_diff, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True,  
+　　　　　　　　　　　　$`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットの現在位置からの相対座標(ハンド座標系)を指定して移動させる.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
@@ -1357,7 +1358,8 @@ translationMoveAtPalm(para, 0.05, [0.1, 0, 0])
 ```
 </details><br><br>
 
-+ **rotationMoveAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **rotationMoveAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0],  
+　　　　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ハンド座標系の軸を回転中心として，指定した角度だけロボットを回転動作させる.　  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
@@ -1396,7 +1398,8 @@ rotationMoveAtPalm(para, 1, euler=[0, 0, 45], axis_offset=[0.02, 0, 0], palm_off
 ```
 </details><br><br>
 
-+ **movePoseAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **movePoseAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0],  
+　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ハンド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢も変化する.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
@@ -1432,7 +1435,8 @@ movePoseAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.2, 0, 0], palm_offset=[
 ```
 </details><br><br>
 
-+ **moveCircleAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **moveCircleAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0],  
+　　　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ハンド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢は変化しない.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
