@@ -769,7 +769,7 @@ para.movePR(1, p, R, [10, 10, 10, 1, 1, 1], True, True)
 </details><br><br>
 
 + **moveGrasp($`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{list}}`$ offset, $`\textcolor{mediumblue}{\text{int}}`$ grasp_id, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces, $`\textcolor{mediumblue}{\text{bool}}`$ is_wait,  
-　　　　　　$`\textcolor{mediumblue}{\text{bool}}`$ check_coll)**  
+　　　　　　　$`\textcolor{mediumblue}{\text{bool}}`$ check_coll)**  
 指定したオブジェクトに対して，あらかじめ保存した把持パターンを元に移動する.  
 :arrow_forward: 引数:  
 　①int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
