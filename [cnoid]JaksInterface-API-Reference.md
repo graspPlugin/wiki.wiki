@@ -1164,7 +1164,7 @@ moveGrasp(para, 1, "belt", offset=[0, 0, 0.05], grasp_id=0)
 </details><br><br>
 
 + **moveGraspByIKCenters($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{list}}`$ offset=[0, 0, 0],  
-　　　　　　　　　$`\textcolor{mediumblue}{\text{int}}`$ grasp_id=-1, $`\textcolor{mediumblue}{\text{list}}`$ ik_centers=[], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
+　　　　　　　　　　　　$`\textcolor{mediumblue}{\text{int}}`$ grasp_id=-1, $`\textcolor{mediumblue}{\text{list}}`$ ik_centers=[], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 パーツの姿勢が未知の場合に，失敗せずmoveGraspを行うための関数.　複数の関節角度を逆運動学を解くための初期値としてGraspPatternをトライし，最初にJ4がひっくり返らずに成功した初期値でmoveGraspを行う.　offsetはz軸のみ安全，他の軸は保証しない.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
