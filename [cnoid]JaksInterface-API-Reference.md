@@ -1237,18 +1237,19 @@ moveRelative(para, 0.05, [0, 0, 0.1])
 ```
 </details><br><br>
 
-+ **movePose($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ p_ctr_palm, $`\textcolor{mediumblue}{\text{float}}`$ theta, $`\textcolor{mediumblue}{\text{string}}`$ rotate_axis, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **movePose($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{float}}`$ theta, $`\textcolor{mediumblue}{\text{string}}`$ rotate_axis, $`\textcolor{mediumblue}{\text{list}}`$ palm_axis_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ワールド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢も変化する.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
-　③list p_ctr_palm:　回転軸の手先からのオフセット量.（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
-　④float theta:　回転角度.　単位は[deg].  
-　⑤string rotate_axis:　ワールド座標系の軸("x","y","z")のいずれかを指定する.  
-　⑥list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
+　③float theta:　回転角度.　単位は[deg].  
+　④string rotate_axis:　ワールド座標系の軸("x","y","z")のいずれかを指定する.  
+　⑤list palm_axis_offset:　回転軸の手先からのオフセット量.（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
+　⑥list palm_offset:　回転中の手先のオフセット量.　（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
+　⑦list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
 　　　　　　　　　　　x軸方向の力から[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　　　　　　　　　　　デフォルトの値が存在する.  
-　⑦bool check_coll:　干渉判定を行うかどうかを指定する.  
+　⑧bool check_coll:　干渉判定を行うかどうかを指定する.  
 　　・True:　干渉判定を行う.  
 　　・False:　干渉判定を行わない.  
 :arrow_heading_up: 返り値:  
@@ -1269,22 +1270,23 @@ from MotionModule import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.GP7.setMode(REAL_MODE)
-movePose(para, 1, p_ctr_palm=[0.2, 0, 0], theta=90, rotate_axis="x")
+movePose(para, 1, theta=90, rotate_axis="x", palm_axis_offset=[0.2, 0, 0], palm_offset=[0, 0, 0.1])
 ```
 </details><br><br>
 
-+ **moveCircle($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ p_ctr_palm, $`\textcolor{mediumblue}{\text{float}}`$ theta, $`\textcolor{mediumblue}{\text{string}}`$ rotate_axis, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **moveCircle($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{float}}`$ theta, $`\textcolor{mediumblue}{\text{string}}`$ rotate_axis, $`\textcolor{mediumblue}{\text{list}}`$ palm_axis_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ワールド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢は変化しない.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
-　③list p_ctr_palm:　回転軸の手先からのオフセット量.（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
-　④float theta:　回転角度.　単位は[deg].  
-　⑤string rotate_axis:　ワールド座標系の軸("x","y","z")のいずれかを指定する.  
-　⑥list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
+　③float theta:　回転角度.　単位は[deg].  
+　④string rotate_axis:　ワールド座標系の軸("x","y","z")のいずれかを指定する.  
+　⑤list palm_axis_offset:　回転軸の手先からのオフセット量.（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
+　⑥list palm_offset:　回転中の手先のオフセット量.　（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
+　⑦list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
 　　　　　　　　　　　x軸方向の力から[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　　　　　　　　　　　デフォルトの値が存在する.  
-　⑦bool check_coll:　干渉判定を行うかどうかを指定する.  
+　⑧bool check_coll:　干渉判定を行うかどうかを指定する.  
 　　・True:　干渉判定を行う.  
 　　・False:　干渉判定を行わない.  
 :arrow_heading_up: 返り値:  
@@ -1305,7 +1307,7 @@ from MotionModule import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.GP7.setMode(REAL_MODE)
-moveCircle(para, 1, p_ctr_palm=[0.2, 0, 0], theta=90, rotate_axis="x")
+moveCircle(para, 1, theta=90, rotate_axis="x", palm_axis_offset=[0.2, 0, 0], palm_offset=[0, 0, 0.1])
 ```
 </details><br><br>
 
@@ -1352,8 +1354,8 @@ translationMoveAtPalm(para, 0.05, [0.1, 0, 0])
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
 　③list euler:　回転角度.　（１×３）配列のハンド座標系[x軸周り,y軸回り,z軸回り].　単位は[deg].  
-　④list axis_offset:　回転軸のオフセット量.　（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
-　⑤list palm_offset:　回転中の手先のオフセット量.　（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
+　④list axis_offset:　回転軸の手先からのオフセット量.（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
+　⑤list palm_offset:　手先のオフセット量.　（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
 　⑥list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
 　　　　　　　　　　　x軸方向の力から[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
 　　　　　　　　　　　デフォルトの値が存在する.  
@@ -1381,11 +1383,78 @@ from MotionModule import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.GP7.setMode(REAL_MODE)
-rotationMoveAtPalm(para, 1, [0, 0, 45], axis_offset=[0.02, 0, 0], palm_offset=[0, 0, 0])
+rotationMoveAtPalm(para, 1, euler=[0, 0, 45], axis_offset=[0.02, 0, 0], palm_offset=[0, 0, 0])
 ```
 </details><br><br>
 
++ **movePoseAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
+ハンド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢も変化する.  
+:arrow_forward: 引数:  
+　①JaksInterface gp7:　ロボットインターフェース.  
+　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
+　③list euler:　回転角度.　（１×３）配列のハンド座標系[x軸周り,y軸回り,z軸回り].　単位は[deg].  
+　④list axis_offset:　回転軸の手先からのオフセット量.（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
+　⑤list palm_offset:　回転中の手先のオフセット量.　（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
+　⑥list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
+　　　　　　　　　　　x軸方向の力から[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
+　　　　　　　　　　　デフォルトの値が存在する.  
+　⑦bool check_coll:　干渉判定を行うかどうかを指定する.  
+　　・True:　干渉判定を行う.  
+　　・False:　干渉判定を行わない.  
+:arrow_heading_up: 返り値:  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
 
+<details><summary>サンプルコード</summary>
 
+```
+from cnoid.JaksInterface import *
+from cnoid.Util import *
+import sys
+topdir = executableTopDirectory
+python_module_path = topdir + "/ext/graspPlugin/JaksInterface/python_Module/"
+sys.path.append(python_module_path)
+from MotionModule import *
 
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(REAL_MODE)
+movePoseAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.2, 0, 0], palm_offset=[0, 0, 0.1])
+```
+</details><br><br>
 
++ **moveCircleAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
+ハンド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢は変化しない.  
+:arrow_forward: 引数:  
+　①JaksInterface gp7:　ロボットインターフェース.  
+　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
+　③list euler:　回転角度.　（１×３）配列のハンド座標系[x軸周り,y軸回り,z軸回り].　単位は[deg].  
+　④list axis_offset:　回転軸の手先からのオフセット量.（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
+　⑤list palm_offset:　回転中の手先のオフセット量.　（１×３）配列のハンド座標系[x,y,z].　単位は[m].  
+　⑥list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
+　　　　　　　　　　　x軸方向の力から[Fx,Fy,Fz,Mx,My,Mz]の順に指定する.　単位は力[N]，モーメント[Nm].  
+　　　　　　　　　　　デフォルトの値が存在する.  
+　⑦bool check_coll:　干渉判定を行うかどうかを指定する.  
+　　・True:　干渉判定を行う.  
+　　・False:　干渉判定を行わない.  
+:arrow_heading_up: 返り値:  
+　①bool:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.    
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+from cnoid.Util import *
+import sys
+topdir = executableTopDirectory
+python_module_path = topdir + "/ext/graspPlugin/JaksInterface/python_Module/"
+sys.path.append(python_module_path)
+from MotionModule import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.setMode(REAL_MODE)
+moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset=[0, 0, 0.05])
+```
+</details><br><br>
