@@ -1083,7 +1083,7 @@ moveL(para, 0.05, [1.05, 0.425, 0.5])
 </details><br><br>
 
 + **movePR($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ p, $`\textcolor{mediumblue}{\text{list}}`$ R, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True,  
-　　　　$`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
+　　　　　$`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットを指定した位置・姿勢に移動させる. grasp-plaginの逆運動学を解く機能を利用している.　手先(palm)を基準として逆運動学を解いている.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
@@ -1124,7 +1124,7 @@ movePR(para, 1, p, R)
 </details><br><br>
 
 + **moveGrasp($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{list}}`$ offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{int}}`$ grasp_id=-1,  
-　　　　$`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
+　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 指定したオブジェクトに対して，あらかじめ保存した把持パターンを元に移動する.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
@@ -1163,7 +1163,8 @@ moveGrasp(para, 1, "belt", offset=[0, 0, 0.05], grasp_id=0)
 ```
 </details><br><br>
 
-+ **moveGraspByIKCenters($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{list}}`$ offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{int}}`$ grasp_id=-1, $`\textcolor{mediumblue}{\text{list}}`$ ik_centers=[], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **moveGraspByIKCenters($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{list}}`$ offset=[0, 0, 0],  
+　　　　　　　　　$`\textcolor{mediumblue}{\text{int}}`$ grasp_id=-1, $`\textcolor{mediumblue}{\text{list}}`$ ik_centers=[], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 パーツの姿勢が未知の場合に，失敗せずmoveGraspを行うための関数.　複数の関節角度を逆運動学を解くための初期値としてGraspPatternをトライし，最初にJ4がひっくり返らずに成功した初期値でmoveGraspを行う.　offsetはz軸のみ安全，他の軸は保証しない.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
