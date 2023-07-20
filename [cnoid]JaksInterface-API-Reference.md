@@ -1044,7 +1044,8 @@ moveJ(para, 1, [0, -30, -30, 0, -90, 90])
 ```
 </details><br><br>
 
-+ **moveL($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{float}}`$ speed, $`\textcolor{mediumblue}{\text{list}}`$ coordinates, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **moveL($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{float}}`$ speed, $`\textcolor{mediumblue}{\text{list}}`$ coordinates, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True,  
+　　　　$`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットの姿勢を変えずに，J6の先端(YRC_PALM)を指定した座標に移動させる.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
@@ -1081,7 +1082,8 @@ moveL(para, 0.05, [1.05, 0.425, 0.5])
 ```
 </details><br><br>
 
-+ **movePR($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ p, $`\textcolor{mediumblue}{\text{list}}`$ R, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **movePR($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ p, $`\textcolor{mediumblue}{\text{list}}`$ R, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True,  
+　　　　$`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットを指定した位置・姿勢に移動させる. grasp-plaginの逆運動学を解く機能を利用している.　手先(palm)を基準として逆運動学を解いている.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
@@ -1121,7 +1123,8 @@ movePR(para, 1, p, R)
 ```
 </details><br><br>
 
-+ **moveGrasp($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{list}}`$ offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{int}}`$ grasp_id=-1, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **moveGrasp($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{list}}`$ offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{int}}`$ grasp_id=-1,  
+　　　　$`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 指定したオブジェクトに対して，あらかじめ保存した把持パターンを元に移動する.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
