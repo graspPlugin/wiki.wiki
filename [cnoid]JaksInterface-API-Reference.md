@@ -1006,7 +1006,8 @@ para.rosNameSpace()
 
 # <a name = "anchor2">Python Motion Module</a>
 ## <a name = "anchor2_1">ロボット動作指令</a>
-+ **moveJ($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ joint_angles, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **moveJ($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ joint_angles, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True,  
+　　　　　$`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットを指定した関節角度に移動させる.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
