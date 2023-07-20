@@ -9,7 +9,7 @@
    + [ロボット動作指令](#anchor1_7)
    + [その他](#anchor1_8)
 + [Python Motion Module](#anchor2)
-   + [動作関連](#anchor2_1)
+   + [ロボット動作指令](#anchor2_1)
 
 # <a name = "anchor1">JaksInterface</a>
 ## <a name = "anchor1_1">インターフェース作成</a>
