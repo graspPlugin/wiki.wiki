@@ -1207,7 +1207,7 @@ moveGraspByIKCenters(para, 1, "belt", offset=[0, 0, 0.05], grasp_id=0, ik_center
 </details><br><br>
 
 + **moveRelative($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{float}}`$ speed, $`\textcolor{mediumblue}{\text{list}}`$ target_vector, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True,  
-　　　　　　　　$`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
+　　　　　　　$`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ロボットの現在位置からの相対座標(ワールド座標系)を指定して移動させる.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
@@ -1282,7 +1282,8 @@ movePose(para, 1, theta=90, rotate_axis="x", palm_axis_offset=[0.2, 0, 0], palm_
 ```
 </details><br><br>
 
-+ **moveCircle($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{float}}`$ theta, $`\textcolor{mediumblue}{\text{string}}`$ rotate_axis, $`\textcolor{mediumblue}{\text{list}}`$ palm_axis_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
++ **moveCircle($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{float}}`$ theta, $`\textcolor{mediumblue}{\text{string}}`$ rotate_axis, $`\textcolor{mediumblue}{\text{list}}`$ palm_axis_offset=[0, 0, 0],  
+　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
 ワールド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢は変化しない.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
