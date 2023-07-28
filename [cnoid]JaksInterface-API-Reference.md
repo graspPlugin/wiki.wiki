@@ -99,7 +99,10 @@ para.ForceSensor.getMode()
 :arrow_forward: 引数:  
 　なし.  
 :arrow_heading_up: 返り値:  
-　①list:　各力覚値が格納されたリスト.（[Fx,Fy,Fz,Mx,My,Mz]）    
+　①bool:　力覚値取得の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+　②list:　各力覚値が格納されたリスト.（[Fx,Fy,Fz,Mx,My,Mz]）    
 
 <details><summary>サンプルコード</summary>
 
