@@ -335,6 +335,7 @@ para.Camera.getMode()
 
 ```
 from cnoid.JaksInterface import *
+import cv2
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.Camera.realModeReady()
