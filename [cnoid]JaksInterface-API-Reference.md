@@ -1250,7 +1250,7 @@ moveRelative(para, 0.05, [0, 0, 0.1])
 
 + **movePose($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{float}}`$ theta, $`\textcolor{mediumblue}{\text{string}}`$ rotate_axis, $`\textcolor{mediumblue}{\text{list}}`$ palm_axis_offset=[0, 0, 0],  
 　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
-ワールド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢も変化する.  
+ワールド座標系の軸を回転軸として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢も変化する.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
@@ -1288,7 +1288,7 @@ movePose(para, 1, theta=90, rotate_axis="x", palm_axis_offset=[0.2, 0, 0], palm_
 
 + **moveCircle($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{float}}`$ theta, $`\textcolor{mediumblue}{\text{string}}`$ rotate_axis, $`\textcolor{mediumblue}{\text{list}}`$ palm_axis_offset=[0, 0, 0],  
 　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
-ワールド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢は変化しない.  
+ワールド座標系の軸を回転軸として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢は変化しない.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
@@ -1364,7 +1364,7 @@ translationMoveAtPalm(para, 0.05, [0.1, 0, 0])
 
 + **rotationMoveAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0],  
 　　　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
-ハンド座標系の軸を回転中心として，指定した角度だけロボットを回転動作させる.　  
+ハンド座標系の軸を回転軸として，指定した角度だけロボットを回転動作させる.　  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
@@ -1404,7 +1404,7 @@ rotationMoveAtPalm(para, 1, euler=[0, 0, 45], axis_offset=[0.02, 0, 0], palm_off
 
 + **movePoseAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0],  
 　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
-ハンド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢も変化する.  
+ハンド座標系の軸を回転軸として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢も変化する.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
@@ -1441,7 +1441,7 @@ movePoseAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.2, 0, 0], palm_offset=[
 
 + **moveCircleAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0],  
 　　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
-ハンド座標系の軸を回転中心として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢は変化しない.  
+ハンド座標系の軸を回転軸として，指定した角度に達するまで徐々にロボットを回転動作させる.　姿勢は変化しない.  
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
