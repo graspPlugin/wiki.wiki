@@ -112,7 +112,9 @@ from cnoid.JaksInterface import *
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.ForceSensor.realModeReady()
 para.ForceSensor.setMode(REAL_MODE)
-para.ForceSensor.getForce()
+is_successful, force = para.ForceSensor.getForce()
+if is_successful:
+    print(force)
 ```
 </details><br><br>
 
