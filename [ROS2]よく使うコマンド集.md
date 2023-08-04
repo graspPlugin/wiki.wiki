@@ -61,8 +61,8 @@ ros2 topic echo /sample_msg
 指定したトピックのメッセージを閲覧します．上の例ではトピック名`/sample_msg`の中身を見ます．    
 [ros2 topic list でトピック通信の一覧が返ってこない場合]  
 問題のPC上でros2 multicast receiveを実行してから正常動作するPCでros2 multicast sendを実行し，
-何も返ってこない場合はubuntuのファイアウォールの設定が変更された可能性があるので，以下を実行する．  
-source: https://answers.ros.org/question/300370/ros2-talker-cannot-communicate-with-listener/
+何も返ってこない場合はubuntuのファイアウォールの設定が変更された可能性があるので，以下を実行する．
+（[source](https://hans-robo.hatenablog.com/entry/2020/12/15/153503)）
 ```sh
 sudo ufw allow in proto udp from 192.168.0.0/4
 ```
