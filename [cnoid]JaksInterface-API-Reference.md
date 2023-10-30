@@ -241,12 +241,12 @@ from cnoid.JaksInterface import *
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.Gripper.realModeReady()
 para.Gripper.setMode(REAL_MODE)
-para.moveGripper("open", [0])  # パラレルグリッパを最大まで開く
-para.moveGripper("open_width", [50])  # パラレルグリッパを50mm開く
-para.moveGripper("close", [200])  # パラレルグリッパを200pwmで閉じる
-para.moveGripper("close_low", [0])  # パラレルグリッパを弱め力（120pwm）で閉じる
-para.moveGripper("close_middle", [0])  # パラレルグリッパを中くらいの力（300pwm）で閉じる
-para.moveGripper("close_high", [0])  # パラレルグリッパを強めの力（350pwm）で閉じる
+para.Gripper.moveGripper("open", [0])  # パラレルグリッパを最大まで開く
+para.Gripper.moveGripper("open_width", [50])  # パラレルグリッパを50mm開く
+para.Gripper.moveGripper("close", [200])  # パラレルグリッパを200pwmで閉じる
+para.Gripper.moveGripper("close_low", [0])  # パラレルグリッパを弱め力（120pwm）で閉じる
+para.Gripper.moveGripper("close_middle", [0])  # パラレルグリッパを中くらいの力（300pwm）で閉じる
+para.Gripper.moveGripper("close_high", [0])  # パラレルグリッパを強めの力（350pwm）で閉じる
 
 shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper")
 shut.Gripper.realModeReady()
