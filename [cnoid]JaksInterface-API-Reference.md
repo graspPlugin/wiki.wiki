@@ -24,7 +24,7 @@
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")  # parallelのInterfaceの作成
@@ -44,7 +44,7 @@ shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper")  # 
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -65,7 +65,7 @@ para.ForceSensor.realModeReady()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -86,7 +86,7 @@ para.ForceSensor.setMode(REAL_MODE)  # 実機モードに切り替え
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -107,7 +107,7 @@ para.ForceSensor.getMode()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -130,7 +130,7 @@ if is_successful:
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -151,7 +151,7 @@ forces = para.ForceSensor.setForceLimit([-500, 500, -500, 500, -500, 500, -4, 4,
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -173,7 +173,7 @@ forces = para.ForceSensor.setRelativeForceLimit([20, 20, 20, 1, 1, 1])
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -194,7 +194,7 @@ para.Gripper.realModeReady()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -215,7 +215,7 @@ para.Gripper.setMode(REAL_MODE)  # 実機モードに切り替え
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -236,7 +236,7 @@ para.Gripper.getMode()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -271,7 +271,7 @@ shut.moveGripper("keep", [0]) # シャッターグリッパの回転を止める
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -292,7 +292,7 @@ para.Camera.realModeReady()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -313,7 +313,7 @@ para.Camera.setMode(REAL_MODE)  # 実機モードに切り替え
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -336,7 +336,7 @@ para.Camera.getMode()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 import cv2
 
@@ -363,7 +363,7 @@ if is_successful:
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -387,7 +387,7 @@ para.Camera.setCameraParameter(para.Camera.FOCAL_LENGTH, 100)  # 焦点距離の
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -408,7 +408,7 @@ para.GP7.realModeReady()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -429,7 +429,7 @@ para.GP7.setMode(REAL_MODE)  # 実機モードに切り替え
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -451,7 +451,7 @@ para.GP7.getMode()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -476,7 +476,7 @@ para.GP7.setServoState(False)  # サーボオフ
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -499,7 +499,7 @@ para.GP7.getServoState()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -520,7 +520,7 @@ para.GP7.getJointAngles()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -538,7 +538,7 @@ para.GP7.setServoPowerLimit(15)
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -559,7 +559,7 @@ para.GP7.getServoPowerLimit()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -578,7 +578,7 @@ para.GP7.setSpeedLimit(0.35)
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -600,7 +600,7 @@ para.GP7.getSpeedLimit()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 collision_controller = CollisionController()  # インスタンス作成
@@ -617,7 +617,7 @@ collision_controller.setEnvironment("gp7_parallelgripper")
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 collision_controller = CollisionController()  # インスタンス作成
@@ -636,7 +636,7 @@ collision_controller.setEnvironment()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 collision_controller = CollisionController()  # インスタンス作成
@@ -654,7 +654,7 @@ collision_controller.removeEnvironment("gp7_parallelgripper")
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 collision_controller = CollisionController()  # インスタンス作成
@@ -672,7 +672,7 @@ collision_controller.removeEnvironment()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 collision_controller = CollisionController()  # インスタンス作成
@@ -702,7 +702,7 @@ collision_controller.getBodyItemEnv()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -732,7 +732,7 @@ para.moveJ(1, [0, -30, -30, 0, -90, 90], [20, 20, 20, 1, 1, 1], True, True)
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -763,7 +763,7 @@ para.moveL(0.05, [1.05, 0.425, 0.5], [20, 20, 20, 1, 1, 1], True, True)
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -798,7 +798,7 @@ para.movePR(1, p, R, [10, 10, 10, 1, 1, 1], True, True)
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -823,7 +823,7 @@ para.moveGrasp(1, "belt", [0, 0, 0.05], 0, [20, 20, 20, 1, 1, 1], True, True)
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -849,7 +849,7 @@ GP7のモードがSIM_MODEの場合:　逆運動学を解くための初期値�
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -871,7 +871,7 @@ para.setIKCenter()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -889,7 +889,7 @@ para.setIKCenter([0, -30, -30, 0, -90, 90])
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -907,7 +907,7 @@ para.getIKCenter()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -929,7 +929,7 @@ GP7のモードがSIM_MODEの場合:　ロボットモデルの各関節角度�
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -950,7 +950,7 @@ if is_successful:
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -978,7 +978,7 @@ GP7のモードがSIM_MODEの場合:　ロボットモデルの指定した関�
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -1003,7 +1003,7 @@ ros名前空間名を取得する.
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -1037,7 +1037,7 @@ para.rosNameSpace()
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1075,7 +1075,7 @@ moveJ(para, 1, [0, -30, -30, 0, -90, 90])
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1114,7 +1114,7 @@ moveL(para, 0.05, [1.05, 0.425, 0.5])
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1156,7 +1156,7 @@ movePR(para, 1, p, R)
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1198,7 +1198,7 @@ moveGrasp(para, 1, "belt", offset=[0, 0, 0.05], grasp_id=0)
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1237,7 +1237,7 @@ moveGraspByIKCenters(para, 1, "belt", offset=[0, 0, 0.05], grasp_id=0, ik_center
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1275,7 +1275,7 @@ moveRelative(para, 0.05, [0, 0, 0.1])
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1313,7 +1313,7 @@ movePose(para, 1, theta=90, rotate_axis="x", palm_axis_offset=[0.2, 0, 0], palm_
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1351,7 +1351,7 @@ moveCircle(para, 1, theta=90, rotate_axis="x", palm_axis_offset=[0.2, 0, 0], pal
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1391,7 +1391,7 @@ translationMoveAtPalm(para, 0.05, [0.1, 0, 0])
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1428,7 +1428,7 @@ rotationMoveAtPalm(para, 1, euler=[0, 0, 45], axis_offset=[0.02, 0, 0], palm_off
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1465,7 +1465,7 @@ movePoseAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.2, 0, 0], palm_offset=[
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
@@ -1482,29 +1482,29 @@ moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset
 
 
 ## <a name = "anchor2_2">IRGripper指令</a>
-+ **IRGripper($`\textcolor{mediumblue}{\text{JaksInterface}}`$ shut, $`\textcolor{mediumblue}{\text{string}}`$ command, $`\textcolor{mediumblue}{\text{boolean}}`$ direction, $`\textcolor{mediumblue}{\text{float}}`$ rotate_deg, $`\textcolor{mediumblue}{\text{int}}`$ speed, $`\textcolor{mediumblue}{\text{int}}`$ width)**
-無限回転グリッパ(IRGripper)の諸機能を使用する．
++ **IRGripper($`\textcolor{mediumblue}{\text{JaksInterface}}`$ shut, $`\textcolor{mediumblue}{\text{string}}`$ command, $`\textcolor{mediumblue}{\text{boolean}}`$ direction, $`\textcolor{mediumblue}{\text{float}}`$ rotate_deg, $`\textcolor{mediumblue}{\text{int}}`$ speed, $`\textcolor{mediumblue}{\text{int}}`$ width)**  
+無限回転グリッパ(IRGripper)の諸機能を使用する．  
 :arrow_forward: 引数:  
-　①JaksInterface shut:　IRGripperのロボットインターフェース.
-　②String command: IRGripperに送信する指令．大文字小文字は区別しない．
-　　 1. Open/Close: グリッパの指の開閉．どちらを使用しても機能は同じ．
-　　 2. InitMotor: モータの初期化．基本使用することはない．
- 　　3. SyncRotate: 回転量を指定するグリッパの低速回転．最高速度は60[rpm]．
-　　 4. InfSyncRotate: グリッパの高速無限回転．最高速度は167[rpm]だが，一応それ以上出すことも可能．
-　　 5. InfSyncRotStop: グリッパの高速無限回転停止．InfSyncRotateを止めるのに使う．
-　　 6. EmergencyStop: グリッパの緊急停止
-　③boolean direction: 3,4で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue
-　④float rotate_deg: 3で使用．グリッパの回転量を指定．デフォルトは360
-　⑤int speed: 3,4で使用．グリッパの回転速度を0~100で指定．4のみ100を超えても動作可能．デフォルトは100
-　⑥int width: 1で使用．指の開閉幅を0~100で指定．0が閉じきり，100が全開で，物の把持用にマイナスを指定することもできる
+　①JaksInterface shut:　IRGripperのロボットインターフェース.  
+　②String command: IRGripperに送信する指令．大文字小文字は区別しない．  
+　　 1. Open/Close: グリッパの指の開閉．どちらを使用しても機能は同じ．  
+　　 2. InitMotor: モータの初期化．基本使用することはない．  
+ 　　3. SyncRotate: 回転量を指定するグリッパの低速回転．最高速度は60[rpm]．  
+　　 4. InfSyncRotate: グリッパの高速無限回転．最高速度は167[rpm]だが，一応それ以上出すことも可能．  
+　　 5. InfSyncRotStop: グリッパの高速無限回転停止．InfSyncRotateを止めるのに使う．  
+　　 6. EmergencyStop: グリッパの緊急停止．  
+　③boolean direction: 3,4で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue  
+　④float rotate_deg: 3で使用．グリッパの回転量を指定．単位はdeg，デフォルトは360  
+　⑤int speed: 3,4で使用．グリッパの回転速度を0\~100で指定．4のみ100を超えても動作可能．デフォルトは100  
+　⑥int width: 1で使用．指の開閉幅を0\~100で指定．0が閉じきり，100が全開で，物の把持用にマイナスを指定することもできる  
 :arrow_heading_up: 返り値:  
 　①boolean:　動作の成否.  
 　　・True:　成功.  
-　　・False:　失敗.(コマンドのタイポ含む)
+　　・False:　失敗.(コマンドのタイポ含む)  
 
 <details><summary>サンプルコード</summary>
 
-```
+```python
 from cnoid.JaksInterface import *
 from cnoid.Util import *
 import sys
