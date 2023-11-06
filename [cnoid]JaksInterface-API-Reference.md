@@ -10,6 +10,7 @@
    + [その他](#anchor1_8)
 + [Python Motion Module](#anchor2)
    + [ロボット動作指令](#anchor2_1)
+   + [IRGripper指令](#anchor2_2)
 
 # <a name = "anchor1">JaksInterface</a>
 ## <a name = "anchor1_1">インターフェース作成</a>
@@ -807,6 +808,7 @@ para.moveGrasp(1, "belt", [0, 0, 0.05], 0, [20, 20, 20, 1, 1, 1], True, True)
 ```
 </details><br><br>
 
+
 ## <a name = "anchor1_8">その他</a>
 + **getGraspJointAngles($`\textcolor{mediumblue}{\text{string}}`$ target_item_name, $`\textcolor{mediumblue}{\text{int}}`$ grasp_id)**  
 把持パターンを解いたときの各関節角度を取得する.  
@@ -1475,5 +1477,54 @@ from MotionModule import *
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.GP7.setMode(REAL_MODE)
 moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset=[0, 0, 0.05])
+```
+</details><br><br>
+
+
+## <a name = "anchor2_2">IRGripper指令</a>
++ **IRGripper($`\textcolor{mediumblue}{\text{JaksInterface}}`$ shut, $`\textcolor{mediumblue}{\text{string}}`$ command, $`\textcolor{mediumblue}{\text{boolean}}`$ direction, $`\textcolor{mediumblue}{\text{float}}`$ rotate_deg, $`\textcolor{mediumblue}{\text{int}}`$ speed, $`\textcolor{mediumblue}{\text{int}}`$ width)**
+無限回転グリッパ(IRGripper)の諸機能を使用する．
+:arrow_forward: 引数:  
+　①JaksInterface shut:　IRGripperのロボットインターフェース.
+　②String command: IRGripperに送信する指令．大文字小文字は区別しない．
+　　 1. Open/Close: グリッパの指の開閉．どちらを使用しても機能は同じ．
+　　 2. InitMotor: モータの初期化．基本使用することはない．
+ 　　3. SyncRotate: 回転量を指定するグリッパの低速回転．最高速度は60[rpm]．
+　　 4. InfSyncRotate: グリッパの高速無限回転．最高速度は167[rpm]だが，一応それ以上出すことも可能．
+　　 5. InfSyncRotStop: グリッパの高速無限回転停止．InfSyncRotateを止めるのに使う．
+　　 6. EmergencyStop: グリッパの緊急停止
+　③boolean direction: 3,4で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue
+　④float rotate_deg: 3で使用．グリッパの回転量を指定．デフォルトは360
+　⑤int speed: 3,4で使用．グリッパの回転速度を0~100で指定．4のみ100を超えても動作可能．デフォルトは100
+　⑥int width: 1で使用．指の開閉幅を0~100で指定．0が閉じきり，100が全開で，物の把持用にマイナスを指定することもできる
+:arrow_heading_up: 返り値:  
+　①boolean:　動作の成否.  
+　　・True:　成功.  
+　　・False:　失敗.(コマンドのタイポ含む)
+
+<details><summary>サンプルコード</summary>
+
+```
+from cnoid.JaksInterface import *
+from cnoid.Util import *
+import sys
+topdir = executableTopDirectory
+python_module_path = topdir + "/ext/graspPlugin/JaksInterface/RobotCompetition/Sample/scripts/SampleModule/"
+sys.path.append(python_module_path)
+from Sub_MotionModule import *
+
+shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper_4finger")
+shut.IRShut.setMode(REAL_MODE)
+
+IRGripper(shut, "open", width = 40) # グリッパの開閉
+IRGripper(shut, "close", width = 100) # これでも全開する
+
+IRGripper(shut, "infsyncrotate", speed = 100) # グリッパの167[rpm]でのCW方向高速無限回転
+IRGripper(shut, "infsyncrotstop") # 無限回転停止
+
+IRGripper(shut, "syncrotate", direction=False, rotate_deg=5, speed=50) # 30[rpm]で-5[deg]にグリッパを低速回転
+
+IRGripper(shut, "infsyncrotate", speed = 150) # グリッパの250[rpm]でのCW方向高速無限回転
+IRGripper(shut, "eMeRGencYsTOp) # 緊急停止 大小文字を区別しないのでこれでもOK
 ```
 </details><br><br>
