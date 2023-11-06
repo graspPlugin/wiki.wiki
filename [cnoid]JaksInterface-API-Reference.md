@@ -1525,6 +1525,6 @@ IRGripper(shut, "infsyncrotstop") # 無限回転停止
 IRGripper(shut, "syncrotate", direction=False, rotate_deg=5, speed=50) # 30[rpm]で-5[deg]にグリッパを低速回転
 
 IRGripper(shut, "infsyncrotate", speed = 150) # グリッパの250[rpm]でのCW方向高速無限回転
-IRGripper(shut, "eMeRGencYsTOp) # 緊急停止 大小文字を区別しないのでこれでもOK
+IRGripper(shut, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しないのでこれでもOK
 ```
 </details><br><br>
