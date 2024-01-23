@@ -27,6 +27,8 @@ unzip opencv.zip
 cd opencv-4.2.0
 # buildディレクトリを作成し移動
 mkdir build && cd build
+# cmake
+cmake ..
 # ccmakeでオプションを設定
 ccmake ..
 ```
