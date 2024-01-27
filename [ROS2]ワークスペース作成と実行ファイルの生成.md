@@ -1,7 +1,5 @@
 # はじめに
-ROS2開発用のワークスペースおよびパッケージを作成し，C++のソースファイルから実行ファイルを生成するまでの手順を解説します．
-
-今回はC++の標準ライブラリのみを用いて文字列を出力するプログラムを作ります．
+ROS2開発用のワークスペースを作成し，PythonまたはC++で構成されたパッケージを作製する手順を解説します．
 
 # 環境
 |-|version|
@@ -9,7 +7,18 @@ ROS2開発用のワークスペースおよびパッケージを作成し，C++�
 | Ubuntu | 20.04 |
 |ROS2 | Foxy|
 
-# ワークスペースディレクトリの作成
+# 目次
++ [ワークスペースディレクトリの作製](#anchor1)
++ [C++](#anchor2)
+    + [パッケージの作製](#anchor2_1)
+    + [ソースファイルの作成と記述](#anchor2_2)
+    + [CMakeLists.txtの記述](#anchor2_3)
++ [Python](#anchor3)
+    + [パッケージの作製](#anchor3_1)
+    + [スクリプトファイルの作成と記述](#anchor3_2)
+    + [package.xmlの記述](#anchor3_3)
+
+# <a name = "anchor1">ワークスペースディレクトリの作成</a>
 任意の場所でワークスペースの大元となるディレクトリを作成し，そこに移動します．
 
 今回はホームディレクトリ直下に作成します．ディレクトリ名は`ros2_ws`とします．
@@ -19,19 +28,25 @@ cd ~
 ```sh
 mkdir ros2_ws && cd ros2_ws
 ```
-# パッケージの作成
+
+# <a name = "anchor2">C++</a>
+## <a name = "anchor2_1">パッケージの作成</a>
 ワークスペースディレクトリ内に`src`ディレクトリを作成します．
 ```sh
 mkdir src && cd src
 ```
 パッケージのひな型を作成します．パッケージ名は`my_pkg`とします．
 
+C++のソースファイルから実行ファイルを生成するまでの手順を解説します．
+
+今回はC++の標準ライブラリのみを用いて文字列を出力するプログラムを作ります．
+
 `build-type`オプションでC++を用いてビルドするように指定します．
 ```sh
 ros2 pkg create --build-type ament_cmake my_pkg
 ```
 
-# ソースファイルの作成と記述
+## <a name = "anchor2_2">ソースファイルの作成と記述</a>
 パッケージディレクトリ内の`src`ディレクトリに移動し，ソースファイル`hello_world.cpp`を作成します．
 ```sh
 cd my_pkg/src/
@@ -49,8 +64,7 @@ int main() {
   return 0;
 }
 ```
-
-# CMakeLists.txtの記述
+## <a name = "anchor2_3">CMakeLists.txtの記述</a>
 パッケージディレクトリ`my_pkg`直下の`CMakeLists.txt`の最後尾に以下を追記します．
 ```sh
 add_executable(hello_world src/hello_world.cpp)
@@ -66,6 +80,8 @@ install(
   DESTINATION lib/${PROJECT_NAME}
 )
 ```
+
+
 
 # ビルド
 ROS2からはビルドツールにcolconが採用されています．このツールにより指定した依存関係から適切な順序でビルドを行ってくれます．
