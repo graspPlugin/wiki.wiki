@@ -1482,24 +1482,25 @@ moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset
 
 
 ## <a name = "anchor2_2">IRGripper指令</a>
-+ **IRGripper($`\textcolor{mediumblue}{\text{JaksInterface}}`$ shut, $`\textcolor{mediumblue}{\text{string}}`$ command, $`\textcolor{mediumblue}{\text{boolean}}`$ direction, $`\textcolor{mediumblue}{\text{float}}`$ rotate_deg, $`\textcolor{mediumblue}{\text{int}}`$ speed, $`\textcolor{mediumblue}{\text{int}}`$ width)**  
-無限回転グリッパ(IRGripper)の諸機能を使用する．  
++ **IRChuck($`\textcolor{mediumblue}{\text{JaksInterface}}`$ shut, $`\textcolor{mediumblue}{\text{string}}`$ command, $`\textcolor{mediumblue}{\text{boolean}}`$ direction, $`\textcolor{mediumblue}{\text{int}}`$ speed, $`\textcolor{mediumblue}{\text{int}}`$ width)**  
+無限回転グリッパ(IRGripper)の諸機能を使用する．   
 :arrow_forward: 引数:  
 　①JaksInterface shut:　IRGripperのロボットインターフェース.  
 　②String command: IRGripperに送信する指令．大文字小文字は区別しない．  
-　　 1. Open/Close: グリッパの指の開閉．どちらを使用しても機能は同じ．  
-　　 2. InitMotor: モータの初期化．基本使用することはない．  
-　　 3. SyncRotate: 回転量を指定するグリッパの低速回転．最高速度は60[rpm]．  
-　　 4. InfSyncRotate: グリッパの高速無限回転．最高速度は167[rpm]だが，一応それ以上出すことも可能．  
-　　 5. InfSyncRotStop: グリッパの高速無限回転停止．InfSyncRotateを止めるのに使う．  
-　　 6. EmergencyStop: グリッパの緊急停止．  
-　③boolean direction: 3,4で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue  
-　④float rotate_deg: 3で使用．グリッパの回転量を指定．単位はdeg，デフォルトは360  
-　⑤int speed: 3,4で使用．グリッパの回転速度を0\~100で指定．4のみ100を超えても動作可能．デフォルトは100  
-　⑥int width: 1で使用．指の開閉幅を0\~100で指定．0が閉じきり，100が全開で，物の把持用にマイナスを指定することもできる  
+　　 1. Open/Close: グリッパの指の開閉．どちらを使用しても機能は同じ．
+　　 2. Grasp:      指が物体に衝突して停止するまで閉める．  
+　　 3. Reset:      指のエンコーダをリセットする．ちゃんと閉じ切らなくなった時などに使用．  
+　　 4. Keep:       指の開き幅を固定する．  
+　　 5. IR:         掌部の無限回転．  
+　　 6. Stop_ir:    グリッパの高速無限回転停止．(4)IRを止めるのに使用．  
+　　 7. EmergencyStop: グリッパの緊急停止．  
+　　 8. Reboot:     モータの再起動．  
+　③boolean direction: 5で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue  
+　⑤int speed: 5で使用．グリッパの回転速度を0\~100で指定．デフォルトは100  
+　⑥int width: 1で使用．指の開閉幅を0\~100で指定．0が閉じきり，100が全開．  
 :arrow_heading_up: 返り値:  
 　①boolean:　動作の成否.  
-　　・True:　成功.  
+　　・True:　成功．  
 　　・False:　失敗.(コマンドのタイポ含む)  
 
 <details><summary>サンプルコード</summary>
@@ -1514,17 +1515,16 @@ sys.path.append(python_module_path)
 from Sub_MotionModule import *
 
 shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper_4finger")
-shut.IRShut.setMode(REAL_MODE)
+shut.IRChuck.setMode(REAL_MODE)
 
-IRGripper(shut, "open", width = 40) # グリッパの開閉
-IRGripper(shut, "close", width = 100) # これでも全開する
+IRChuck(shut, "open", width = 40) # グリッパの開閉
+IRChuck(shut, "close", width = 100) # これでも全開する
+IRChuck(shut, "grasp") #把持
+IRChuck(shut, "keep") #指の位置固定
 
-IRGripper(shut, "infsyncrotate", speed = 100) # グリッパの167[rpm]でのCW方向高速無限回転
-IRGripper(shut, "infsyncrotstop") # 無限回転停止
+IRChuck(shut, "ir", speed = 100) # グリッパのCW方向高速無限回転
+IRChuck(shut, "stop_ir") # 無限回転停止
 
-IRGripper(shut, "syncrotate", direction=False, rotate_deg=5, speed=50) # 30[rpm]で-5[deg]にグリッパを低速回転
-
-IRGripper(shut, "infsyncrotate", speed = 150) # グリッパの250[rpm]でのCW方向高速無限回転
-IRGripper(shut, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しないのでこれでもOK
+IRChuck(shut, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しないのでこれでもOK
 ```
 </details><br><br>
