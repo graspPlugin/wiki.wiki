@@ -1528,3 +1528,36 @@ IRGripper(shut, "stop_ir") # 無限回転停止
 IRGripper(shut, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しないのでこれでもOK
 ```
 </details><br><br>
+
+## <a name = "anchor2_3">ビジョンシステム</a>
++ **getPartsPositionByYolo($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{string}}`$ yaml_file, $`\textcolor{mediumblue}{\text{string}}`$ parts_name)**
+Yolov7による物体検出を行い，指定した物体の位置やカメラとの相対位置を取得する．  
+:arrow_forward: 引数:  
+    　①JaksInterface gp7:　ロボットインターフェース．  
+      ②string yaml_file:　検出したい部品のyamlファイル名．  
+      ③string parts_name:　検出したい部品の名前．  
+:arrow_heading_up: 返り値:  
+    　①bool:　検出の成否．  
+    　　・True:　成功．  
+    　　・False:　失敗．  
+      ②list:　検出した部品とカメラ中心との相対位置．[x, y]．  
+      ③list:　検出した部品の位置．[x, y]．    
+      ④list:　カメラ中心の位置．[x, y]．  
+
+<details><summary>サンプルコード</summary>
+
+```python
+from cnoid.JaksInterface import *
+from cnoid.Util import *
+import sys
+topdir = executableTopDirectory
+python_module_path = topdir + "/ext/graspPlugin/JaksInterface/python_Module/"
+sys.path.append(python_module_path)
+from VisualSensing import *
+
+shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper_4finger")
+yaml_file = "peg_16_pick.yaml"
+parts_name = "peg_16"
+
+getPartsPositionByYolo(shut, yaml_file, parts_name)
+```
