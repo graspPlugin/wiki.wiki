@@ -1482,8 +1482,8 @@ moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset
 
 
 ## <a name = "anchor2_2">IRGripper指令</a>
-+ **IRChuck($`\textcolor{mediumblue}{\text{JaksInterface}}`$ shut, $`\textcolor{mediumblue}{\text{string}}`$ command, $`\textcolor{mediumblue}{\text{boolean}}`$ direction, $`\textcolor{mediumblue}{\text{int}}`$ speed, $`\textcolor{mediumblue}{\text{int}}`$ width)**  
-無限回転グリッパ(IRGripper)の諸機能を使用する．   
++ **IRGripper($`\textcolor{mediumblue}{\text{JaksInterface}}`$ shut, $`\textcolor{mediumblue}{\text{string}}`$ command, $`\textcolor{mediumblue}{\text{boolean}}`$ direction, $`\textcolor{mediumblue}{\text{int}}`$ speed, $`\textcolor{mediumblue}{\text{int}}`$ width)**  
+無限回転グリッパ(IRGripper)の諸機能を使用する．  
 :arrow_forward: 引数:  
 　①JaksInterface shut:　IRGripperのロボットインターフェース.  
 　②String command: IRGripperに送信する指令．大文字小文字は区別しない．  
@@ -1517,14 +1517,14 @@ from Sub_MotionModule import *
 shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper_4finger")
 shut.IRChuck.setMode(REAL_MODE)
 
-IRChuck(shut, "open", width = 40) # グリッパの開閉
-IRChuck(shut, "close", width = 100) # これでも全開する
-IRChuck(shut, "grasp") #把持
-IRChuck(shut, "keep") #指の位置固定
+IRGripper(shut, "open", width = 40) # グリッパの開閉
+IRGripper(shut, "close", width = 100) # これでも全開する
+IRGripper(shut, "grasp") #把持
+IRGripper(shut, "keep") #指の位置固定
 
-IRChuck(shut, "ir", speed = 100) # グリッパのCW方向高速無限回転
-IRChuck(shut, "stop_ir") # 無限回転停止
+IRGripper(shut, "ir", speed = 100) # グリッパのCW方向高速無限回転
+IRGripper(shut, "stop_ir") # 無限回転停止
 
-IRChuck(shut, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しないのでこれでもOK
+IRGripper(shut, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しないのでこれでもOK
 ```
 </details><br><br>
