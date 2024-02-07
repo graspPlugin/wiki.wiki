@@ -1492,7 +1492,7 @@ moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset
 　　 3. Reset:      指のエンコーダをリセットする．ちゃんと閉じ切らなくなった時などに使用．  
 　　 4. Keep:       指の開き幅を固定する．  
 　　 5. IR:         掌部の無限回転．  
-　　 6. Stop_ir:    グリッパの高速無限回転停止．(4)IRを止めるのに使用．  
+　　 6. Stop_ir:    グリッパの高速無限回転停止．(5)のIRを止めるのに使用．  
 　　 7. EmergencyStop: グリッパの緊急停止．  
 　　 8. Reboot:     モータの再起動．  
 　③boolean direction: 5で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue  
