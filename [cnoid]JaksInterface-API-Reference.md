@@ -1531,10 +1531,10 @@ IRGripper(shut, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しない�
 </details><br><br>
 
 ## <a name = "anchor2_3">ビジョンシステム</a>
-+ **getPartsPositionByYolo($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{string}}`$ yaml_file, $`\textcolor{mediumblue}{\text{string}}`$ parts_name)**
++ **getPartsPositionByYolo($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{string}}`$ yaml_file, $`\textcolor{mediumblue}{\text{string}}`$ parts_name)**  
 Yolov7による物体検出を行い，指定した物体の位置やカメラとの相対位置を取得する．  
 :arrow_forward: 引数:  
-    　①JaksInterface gp7:　ロボットインターフェース．  
+      ①JaksInterface gp7:　ロボットインターフェース．  
       ②string yaml_file:　検出したい部品のyamlファイル名．  
       ③string parts_name:　検出したい部品の名前．  
 :arrow_heading_up: 返り値:  
