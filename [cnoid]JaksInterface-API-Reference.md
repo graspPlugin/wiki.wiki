@@ -1487,7 +1487,7 @@ moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset
 :arrow_forward: 引数:  
 　①JaksInterface shut:　IRGripperのロボットインターフェース.  
 　②String command: IRGripperに送信する指令．大文字小文字は区別しない．  
-　　 1. Open/Close: グリッパの指の開閉．どちらを使用しても機能は同じ．
+　　 1. Open/Close: グリッパの指の開閉．どちらを使用しても機能は同じ．  
 　　 2. Grasp:      指が物体に衝突して停止するまで閉める．  
 　　 3. Reset:      指のエンコーダをリセットする．ちゃんと閉じ切らなくなった時などに使用．  
 　　 4. Keep:       指の開き幅を固定する．  
