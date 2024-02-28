@@ -29,7 +29,7 @@
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")  # parallelのInterfaceの作成
-shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper")  # shutterのInterfaceの作成
+chuck = JaksInterface.createJaksInterface("/gp7_chuck/", "gp7_chucktergripper")  # chuckterのInterfaceの作成
 ```
 </details><br><br>
 
@@ -250,13 +250,13 @@ para.Gripper.moveGripper("close_low", [0])  # パラレルグリッパを弱め�
 para.Gripper.moveGripper("close_middle", [0])  # パラレルグリッパを中くらいの力（300pwm）で閉じる
 para.Gripper.moveGripper("close_high", [0])  # パラレルグリッパを強めの力（350pwm）で閉じる
 
-shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper")
-shut.Gripper.realModeReady()
-shut.Gripper.setMode(REAL_MODE)
-shut.moveGripper("open", [30]) # シャッターグリッパを30*2.69[mA]で開く(電流制御)
-shut.moveGripper("move", [30]) # シャッターグリッパを30*2.69[mA]で閉じる(電流制御)
-shut.moveGripper("rotate", [30]) # シャッターグリッパを30[rpm]で回転させる(速度制御)
-shut.moveGripper("keep", [0]) # シャッターグリッパの回転を止める
+chuck = JaksInterface.createJaksInterface("/gp7_chuck/", "gp7_chucktergripper")
+chuck.Gripper.realModeReady()
+chuck.Gripper.setMode(REAL_MODE)
+chuck.moveGripper("open", [30]) # シャッターグリッパを30*2.69[mA]で開く(電流制御)
+chuck.moveGripper("move", [30]) # シャッターグリッパを30*2.69[mA]で閉じる(電流制御)
+chuck.moveGripper("rotate", [30]) # シャッターグリッパを30[rpm]で回転させる(速度制御)
+chuck.moveGripper("keep", [0]) # シャッターグリッパの回転を止める
 ```
 </details><br><br>
 
@@ -579,7 +579,7 @@ para.GP7.setSpeedLimit(0.35)
 
 <details><summary>サンプルコード</summary>
 
-```python
+```python  
 from cnoid.JaksInterface import *
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
@@ -588,6 +588,26 @@ para.GP7.setMode(REAL_MODE)
 para.GP7.getSpeedLimit()
 ```
 </details><br><br>
+
++ **stopMotion($`\textcolor{mediumblue}{\text{float}}`$ wait_time = 0)**  
+ロボットの動作を停止する.  
+:arrow_forward: 引数:  
+    　① wait_time 指定した時間後に停止する.  
+:arrow_heading_up: 返り値:  
+    　① bool: 停止の成否.
+
+<details><summary>サンプルコード</summary>
+
+```python  
+from cnoid.JaksInterface import *
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.GP7.realModeReady()
+para.GP7.setMode(REAL_MODE)
+
+para.moveJ(1, [0, -30, -30, 0, -90, 90], [20, 20, 20, 1, 1, 1], True, True)
+para.GP7.stopMotion() # 即停止
+```
 
 ## <a name = "anchor1_6">干渉環境設定</a>
 + **setEnvironment($`\textcolor{mediumblue}{\text{string}}`$ body_item_name)**  
@@ -1483,10 +1503,10 @@ moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset
 
 
 ## <a name = "anchor2_2">IRGripper指令</a>
-+ **IRGripper($`\textcolor{mediumblue}{\text{JaksInterface}}`$ shut, $`\textcolor{mediumblue}{\text{string}}`$ command, $`\textcolor{mediumblue}{\text{boolean}}`$ direction, $`\textcolor{mediumblue}{\text{int}}`$ speed, $`\textcolor{mediumblue}{\text{int}}`$ width)**  
++ **IRGripper($`\textcolor{mediumblue}{\text{JaksInterface}}`$ chuck, $`\textcolor{mediumblue}{\text{string}}`$ command, $`\textcolor{mediumblue}{\text{boolean}}`$ direction, $`\textcolor{mediumblue}{\text{int}}`$ speed, $`\textcolor{mediumblue}{\text{int}}`$ width)**  
 無限回転グリッパ(IRGripper)の諸機能を使用する．  
 :arrow_forward: 引数:  
-　①JaksInterface shut:　IRGripperのロボットインターフェース.  
+　①JaksInterface chuck:　IRGripperのロボットインターフェース.  
 　②String command: IRGripperに送信する指令．大文字小文字は区別しない．  
 　　 1. Open/Close: グリッパの指の開閉．どちらを使用しても機能は同じ．  
 　　 2. Grasp:      指が物体に衝突して停止するまで閉める．  
@@ -1515,18 +1535,18 @@ python_module_path = topdir + "/ext/graspPlugin/JaksInterface/RobotCompetition/S
 sys.path.append(python_module_path)
 from Sub_MotionModule import *
 
-shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper_4finger")
-shut.IRChuck.setMode(REAL_MODE)
+chuck = JaksInterface.createJaksInterface("/gp7_chuck/", "gp7_chuckgripper")
+chuck.IRChuck.setMode(REAL_MODE)
 
-IRGripper(shut, "open", width = 40) # グリッパの開閉
-IRGripper(shut, "close", width = 100) # これでも全開する
-IRGripper(shut, "grasp") #把持
-IRGripper(shut, "keep") #指の位置固定
+IRGripper(chuck, "open", width = 40) # グリッパの開閉
+IRGripper(chuck, "close", width = 100) # これでも全開する
+IRGripper(chuck, "grasp") #把持
+IRGripper(chuck, "keep") #指の位置固定
 
-IRGripper(shut, "ir", speed = 100) # グリッパのCW方向高速無限回転
-IRGripper(shut, "stop_ir") # 無限回転停止
+IRGripper(chuck, "ir", speed = 100) # グリッパのCW方向高速無限回転
+IRGripper(chuck, "stop_ir") # 無限回転停止
 
-IRGripper(shut, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しないのでこれでもOK
+IRGripper(chuck, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しないのでこれでもOK
 ```
 </details><br><br>
 
@@ -1556,9 +1576,9 @@ python_module_path = topdir + "/ext/graspPlugin/JaksInterface/python_Module/"
 sys.path.append(python_module_path)
 from VisualSensing import *
 
-shut = JaksInterface.createJaksInterface("/gp7_shut/", "gp7_shuttergripper_4finger")
+chuck = JaksInterface.createJaksInterface("/gp7_chuck/", "gp7_chuckgripper")
 yaml_file = "peg_16_pick.yaml"
 parts_name = "peg_16"
 
-getPartsPositionByYolo(shut, yaml_file, parts_name)
+getPartsPositionByYolo(chuck, yaml_file, parts_name)
 ```
