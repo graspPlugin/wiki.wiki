@@ -40,7 +40,7 @@ GraspPluginを含めた状態でchoreonoidを再ビルドします．
 ```sh
 cd ~/choreonoid-1.7.0/
 cmake .
-make
+make -j16
 ```
 
 # CnoidInterfaceの導入
