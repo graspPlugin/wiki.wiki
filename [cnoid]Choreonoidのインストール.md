@@ -39,7 +39,7 @@ misc/script/install-requisites-ubuntu-18.04.sh
 choreonoid本体のビルド（インストール）
 ```sh
 cmake .
-make
+make -j16
 sudo make install
 ```
 
