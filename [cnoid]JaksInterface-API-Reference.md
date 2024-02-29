@@ -609,6 +609,8 @@ para.moveJ(1, [0, -30, -30, 0, -90, 90], [20, 20, 20, 1, 1, 1], True, True)
 para.GP7.stopMotion() # 即停止
 ```
 
+</details><br><br>
+
 ## <a name = "anchor1_6">干渉環境設定</a>
 + **setEnvironment($`\textcolor{mediumblue}{\text{string}}`$ body_item_name)**  
 指定したオブジェクトを干渉環境にセットする.  
