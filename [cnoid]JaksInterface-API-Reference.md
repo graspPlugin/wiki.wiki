@@ -1512,15 +1512,16 @@ moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset
 　②String command: IRGripperに送信する指令．大文字小文字は区別しない．  
 　　 1. Open/Close: グリッパの指の開閉．どちらを使用しても機能は同じ．  
 　　 2. Grasp:      指が物体に衝突して停止するまで閉める．  
-　　 3. Reset:      指のエンコーダをリセットする．ちゃんと閉じ切らなくなった時などに使用．  
+　　 3. Reset:      指の開き幅とエンコーダ値をリセットする．7の後に使用推奨．  
 　　 4. Keep:       指の開き幅を固定する．  
 　　 5. IR:         掌部の無限回転．  
 　　 6. Stop_ir:    グリッパの高速無限回転停止．(5)のIRを止めるのに使用．  
-　　 7. EmergencyStop: グリッパの緊急停止．  
-　　 8. Reboot:     モータの再起動．  
-　③boolean direction: 5で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue  
+     7. rotate:     掌の角度指定回転．  
+　　 8. EmergencyStop: グリッパの緊急停止．  
+　　 9. Reboot:     モータの再起動．  
+　③boolean direction: 5，7で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue  
 　⑤int speed: 5で使用．グリッパの回転速度を0\~100で指定．デフォルトは100  
-　⑥int width: 1で使用．指の開閉幅を0\~100で指定．0が閉じきり，100が全開．  
+　⑥int width: 1,7で使用．指の開閉幅を0\~100で指定．0が閉じきり，100が全開．  
 :arrow_heading_up: 返り値:  
 　①boolean:　動作の成否.  
 　　・True:　成功．  
@@ -1547,6 +1548,9 @@ IRGripper(chuck, "keep") #指の位置固定
 
 IRGripper(chuck, "ir", speed = 100) # グリッパのCW方向高速無限回転
 IRGripper(chuck, "stop_ir") # 無限回転停止
+
+IRGripper(chuck, "rotate", direction = True, width = 30) # 掌のCW方向30度回転
+IRGripper(chuck, "reset") # 指の開き幅とエンコーダ値をリセット
 
 IRGripper(chuck, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しないのでこれでもOK
 ```
