@@ -1516,12 +1516,12 @@ moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset
 　　 4. Keep:       指の開き幅を固定する．  
 　　 5. IR:         掌部の無限回転．  
 　　 6. Stop_ir:    グリッパの高速無限回転停止．(5)のIRを止めるのに使用．  
-     7. rotate:     掌の角度指定回転．  
+　　 7. rotate:     掌の角度指定回転．  
 　　 8. EmergencyStop: グリッパの緊急停止．  
 　　 9. Reboot:     モータの再起動．  
 　③boolean direction: 5，7で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue  
-　⑤int speed: 5で使用．グリッパの回転速度を0\~100で指定．デフォルトは100  
-　⑥int width: 1,7で使用．指の開閉幅を0\~100で指定．0が閉じきり，100が全開．  
+　④int speed: 5で使用．グリッパの回転速度を0\~100で指定．デフォルトは100  
+　⑤int width: 1,7で使用．指の開閉幅を0\~100で指定．0が閉じきり，100が全開．  
 :arrow_heading_up: 返り値:  
 　①boolean:　動作の成否.  
 　　・True:　成功．  
