@@ -1550,7 +1550,7 @@ IRGripper(chuck, "ir", speed = 100) # グリッパのCW方向高速無限回転
 IRGripper(chuck, "stop_ir") # 無限回転停止
 
 IRGripper(chuck, "rotate", direction = True, width = 30) # 掌のCW方向30度回転
-IRGripper(chuck, "reset") # 指の開き幅とエンコーダ値をリセット
+IRGripper(chuck, "reset", width = 10) # 指の開き幅とエンコーダ値をリセットし，開き幅を10にする
 
 IRGripper(chuck, "eMeRGencYsTOp") # 緊急停止 大小文字を区別しないのでこれでもOK
 ```
