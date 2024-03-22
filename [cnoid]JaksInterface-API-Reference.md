@@ -1546,7 +1546,7 @@ IRGripper(chuck, "close", width = 100) # これでも全開する
 IRGripper(chuck, "grasp") #把持
 IRGripper(chuck, "keep") #指の位置固定
 
-IRGripper(chuck, "ir", speed = 100) # グリッパのCW方向高速無限回転
+IRGripper(chuck, "ir", speed = 80) # グリッパのCW方向高速無限回転
 IRGripper(chuck, "stop_ir") # 無限回転停止
 
 IRGripper(chuck, "rotate", direction = True, width = 30) # 掌のCW方向30度回転
