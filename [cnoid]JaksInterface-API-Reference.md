@@ -1518,7 +1518,8 @@ moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset
 　　 6. Stop_ir:    グリッパの高速無限回転停止．(5)のIRを止めるのに使用．  
 　　 7. rotate:     掌の角度指定回転．  
 　　 8. EmergencyStop: グリッパの緊急停止．  
-　　 9. Reboot:     モータの再起動．  
+　　 9. Reboot:     モータの再起動．
+　　 10. center:    指の中心位置で把持する．   
 　③boolean direction: 5，7で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue  
 　④int speed: 5で使用．グリッパの回転速度を0\~100で指定．デフォルトは100  
 　⑤int width: 1,7で使用．指の開閉幅を0\~100で指定．0が閉じきり，100が全開．  
@@ -1544,6 +1545,7 @@ chuck.IRChuck.setMode(REAL_MODE)
 IRGripper(chuck, "open", width = 40) # グリッパの開閉
 IRGripper(chuck, "close", width = 100) # これでも全開する
 IRGripper(chuck, "grasp") #把持
+IRGripper(chuck, "center", width = 30) # 一度把持し，30度回転してもう一度把持(中心位置で把持
 IRGripper(chuck, "keep") #指の位置固定
 
 IRGripper(chuck, "ir", speed = 80) # グリッパのCW方向高速無限回転
