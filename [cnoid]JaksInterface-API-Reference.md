@@ -1519,7 +1519,8 @@ moveCircleAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.1, 0, 0], palm_offset
 　　 7. rotate:     掌の角度指定回転．  
 　　 8. EmergencyStop: グリッパの緊急停止．  
 　　 9. Reboot:     モータの再起動．
-　　 10. center:    指の中心位置で把持する．   
+　　 10. center:    指の中心位置で把持する． 
+　　 11. initpospalm:掌の位置を初期化する    
 　③boolean direction: 5，7で使用．グリッパの回転方向．TrueでCW回転，FalseでCCW回転．デフォルトはTrue  
 　④int speed: 5で使用．グリッパの回転速度を0\~100で指定．デフォルトは100  
 　⑤int width: 1,7で使用．指の開閉幅を0\~100で指定．0が閉じきり，100が全開．  
@@ -1551,6 +1552,7 @@ IRGripper(chuck, "keep") #指の位置固定
 IRGripper(chuck, "ir", speed = 80) # グリッパのCW方向高速無限回転
 IRGripper(chuck, "stop_ir") # 無限回転停止
 
+IRGripper(chuck, "initpospalm", width = 30) # 掌を定位置に戻し指の開き幅を30にする
 IRGripper(chuck, "rotate", direction = True, width = 30) # 掌のCW方向30度回転
 IRGripper(chuck, "reset", width = 10) # 指の開き幅とエンコーダ値をリセットし，開き幅を10にする
 
@@ -1570,7 +1572,7 @@ Yolov7による物体検出を行い，指定した物体の位置やカメラ�
     　　・True:　成功．  
     　　・False:　失敗．  
       ②list:　検出した部品とカメラ中心との相対位置．[x, y]．  
-      ③list:　検出した部品の位置．[x, y]．    
+      ③list:　検出した部品の全ての位置．[x1, y1]．　最も近い部品座標をpos[0], pos[1]に格納    
       ④list:　カメラ中心の位置．[x, y]．  
 
 <details><summary>サンプルコード</summary>
