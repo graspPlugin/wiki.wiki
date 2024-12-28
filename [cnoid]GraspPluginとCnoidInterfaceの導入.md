@@ -65,11 +65,11 @@ ccmake .
 方向キーで`GRASP_PLUGINS`を選択し，
 Enterキーを押してから以下のように記述します．これは`~/choreonoid-1.7.0/ext/graspPlugin/`配下のうちビルドしたいプラグインを羅列したものです．
 ```
-Grasp;GeometryHandler;PRM;TaskBase;ROS2;CnoidInterface
+Grasp;GeometryHandler;PRM;TaskBase;ROS2;CnoidInterface;JaksInterface
 ```
 記述後に再びEnterキーを押します．
 
-方向キーで`BUILD_GEOMETRY_EXE`を選択し，
+方向キーで`BUILD_GEOMETRY_EXE`と`BUILD_POSE_SEQ_PLUGIN`を選択し，
 Enterキーを押して`ON`に切り替えます．
 
 `c`->`e`->`c`->`e`->`g`の順にキーに押します．
