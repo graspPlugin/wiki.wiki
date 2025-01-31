@@ -11,10 +11,10 @@
 + [rcs-ros2のインストール](#anchor3)
 
 # <a name = anchor1>環境</a>
-|-|version|
-|:---:|:---:|
-| Ubuntu | 20.04 |
-|ROS2 | Foxy|
+|-|version|-|
+|:---:|:---:|:---:|
+| Ubuntu | 20.04 |24.04|
+|ROS2 | Foxy|Jazzy|
 
 # <a name = anchor2>ROS2のインストール</a>
 [このページ](https://github.com/graspPlugin/wiki/wiki/%5BROS2%5DROS2%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にROS2をシステムにインストールする．
@@ -48,10 +48,23 @@ sudo make install
 cd
 git clone git@github.com:graspPlugin/rcs-ros2.git rcs_ros2
 ```
-必要な前提ソフトウェアをスクリプトファイルを用いてインストールする．
+ブランチ切り替え
+ubuntu20.04の場合は`ubuntu_2004_master`を、ubuntu24.04の場合は`ubuntu_2404_main`ブランチを使用します。
 ```sh
 cd ~/rcs_ros2/
+git switch ubntu_2004_master
+```
+```sh
+cd ~/rcs_ros2/
+git switch ubntu_2404_main
+```
+
+必要な前提ソフトウェアをスクリプトファイルを用いてインストールする．
+```sh
 bash script/install-requisites-ubuntu-20.04.sh
+```
+```sh
+bash script/install-requisites-ubuntu-24.04.sh
 ```
 最後に`colcon`を用いてビルドを行う．
 ```sh
