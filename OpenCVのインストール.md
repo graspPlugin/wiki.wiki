@@ -16,6 +16,10 @@ sudo apt update && sudo apt install -y cmake g++ wget unzip cmake-curses-gui
 ```
 
 ### OpenCVのソースコードのダウンロード
+
+<details>
+<summary>ubuntu20.04</summary>
+
 ```sh
 # ホームディレクトリへ移動
 cd
@@ -24,6 +28,14 @@ wget -O opencv.zip https://github.com/opencv/opencv/archive/4.2.0.zip
 # ダウンロードしたzipファイルを解凍
 unzip opencv.zip
 ```
+
+</details>
+
+
+<details>
+<summary>ubuntu24.04</summary>
+
+
 ```sh
 # ホームディレクトリへ移動
 cd
@@ -33,15 +45,30 @@ wget -O opencv.zip https://github.com/opencv/opencv/archive/4.10.0.zip
 unzip opencv.zip
 ```
 
+</details>
+
 ### ビルドオプションの設定（GStreamerの無効化）
+
+<details>
+<summary>ubuntu20.04</summary>
+
 ```sh
 # 解凍したディレクトリへ移動
 cd opencv-4.2.0
 ```
+
+</details>
+
+
+<details>
+<summary>ubuntu24.04</summary>
+
 ```sh
 # 解凍したディレクトリへ移動
 cd opencv-4.10.0
 ```
+
+</details>
 
 ```sh
 # buildディレクトリを作成し移動
