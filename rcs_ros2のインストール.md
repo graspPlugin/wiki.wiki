@@ -52,11 +52,11 @@ git clone git@github.com:graspPlugin/rcs-ros2.git rcs_ros2
 ubuntu20.04の場合は`ubuntu_2004_master`を、ubuntu24.04の場合は`ubuntu_2404_main`ブランチを使用します。
 ```sh
 cd ~/rcs_ros2/
-git switch ubntu_2004_master
+git switch ubuntu_2004_master
 ```
 ```sh
 cd ~/rcs_ros2/
-git switch ubntu_2404_main
+git switch ubuntu_2404_main
 ```
 
 必要な前提ソフトウェアをスクリプトファイルを用いてインストールする．
