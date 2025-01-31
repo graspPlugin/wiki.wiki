@@ -1,9 +1,12 @@
 # はじめに
-APTで`ros-foxy-desktop`パッケージをインストールした際にOpenCVも一緒にインストールされますが，GStreamerという無効にしたい機能が有効の状態でインストールされます．
+APTでros2パッケージをインストールした際にOpenCVも一緒にインストールされますが，GStreamerという無効にしたい機能が有効の状態でインストールされます．
 そこでこのページではGstreamerを無効にした上でOpenCVをビルドし，使えるようにする手順を説明します．
 
+なお、本項ではv4.10.0のインストール方法も掲載しています。ubuntu24.04を使用される場合のみこちらを選択してください。
+
 # 環境・バージョン
-OS: Ubuntu 20.04
+OS: Ubuntu 20.04 : 4.2.0
+OS: Ubuntu 24.04 : 4.10.0
 
 # インストール
 ### 前提パッケージのインストール
@@ -15,8 +18,9 @@ sudo apt update && sudo apt install -y cmake g++ wget unzip
 ```sh
 # ホームディレクトリへ移動
 cd
-# ソースコードをダウンロード
+# ソースコードをダウンロード(どちらかを選択)
 wget -O opencv.zip https://github.com/opencv/opencv/archive/4.2.0.zip
+wget -O opencv.zip https://github.com/opencv/opencv/archive/4.10.0.zip
 # ダウンロードしたzipファイルを解凍
 unzip opencv.zip
 ```
@@ -25,6 +29,7 @@ unzip opencv.zip
 ```sh
 # 解凍したディレクトリへ移動
 cd opencv-4.2.0
+cd opencv-4.10.0
 # buildディレクトリを作成し移動
 mkdir build && cd build
 # cmake
@@ -41,7 +46,7 @@ ccmake ..
 ```sh
 # nprocコマンドで確認した数値をjオプションで指定することでマルチスレッドで処理しビルドが早くなる
 # nprocで8の場合 -> make -j8
-make
+make -j16
 ```
 終了したらビルドでできた成果物をシステムにインストールする．
 ```sh
