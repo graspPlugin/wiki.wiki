@@ -22,38 +22,54 @@
 特にブランチ選択に気をつけてください。
 
 ソースファイルのダウンロード
+
+<details>
+<summary>ubuntu20.04</summary>
+
 ```sh
 cd ~/choreonoid-1.7.0/ext/
 git clone git@github.com:graspPlugin/grasp-plugin.git graspPlugin
 ```
+
+</details>
+
+<details>
+<summary>ubuntu24.04</summary>
+
 ```sh
 cd ~/choreonoid-2.2.0/ext/
 git clone git@github.com:graspPlugin/grasp-plugin.git graspPlugin
 ```
+
+</details>
+
 前提ソフトウェアのインストール
 ```sh
 bash ./graspPlugin/Grasp/install-requisities-ubuntu.sh
 ```
 
 ### ブランチの切り替え
+
+<details>
+<summary>ubuntu20.04</summary>
+
 ```sh
 cd graspPlugin/
 git checkout ubuntu-2004_premaster
+# cmake
+cd ~/choreonoid-1.7.0/
+cmake .
 ```
+
+</details>
+
+<details>
+<summary>ubuntu24.04</summary>
+
 ```sh
 cd graspPlugin/
 git checkout ubuntu-2404_main
-```
-
-### ビルド
-GraspPluginを含めた状態でchoreonoidを再ビルドします．
-一旦`choreonoid`ディレクトリに移動しcmakeを実行
-```sh
-cd ~/choreonoid-1.7.0/
-cmake .
-make -j16
-```
-```sh
+# cmake
 cd ~/choreonoid-2.2.0/
 cmake .
 # ccmakeでオプションを設定
@@ -62,6 +78,10 @@ ccmake ..
 ここでビルドオプションの画面が表示されるので，方向キーで`ENABLE_BACKWARD_COMPATIBILITY`を選択し， Enterキーを押して`ON`に切り替える．
 
 `c`->`g`キーを押し設定変更を適用する．
+
+</details>
+
+### ビルド
 ```sh
 make -j16
 ```
@@ -74,25 +94,40 @@ make -j16
 
 ### 必須パッケージのインストール
 `JaksInterface`に必要な必須パッケージをインストールします．
+
+<details>
+<summary>ubuntu24.04</summary>
+
 ```sh
 cd ~/choreonoid-1.7.0/ext/graspPlugin/CnoidInterface
 bash install-requisities-ubuntu.sh
 ```
-```sh
-cd ~/choreonoid-2.2.0/ext/graspPlugin/CnoidInterface
-bash install-requisities-ubuntu.sh
-```
 
-### ccmakeによるビルド設定とビルド実行
 ccmakeを用いてCnoidInterface他必要なプラグインを設定します．
 ```sh
 cd ~/choreonoid-1.7.0/
 ccmake .
 ```
+
+</details>
+
+<details>
+<summary>ubuntu24.04</summary>
+
+```sh
+cd ~/choreonoid-2.2.0/ext/graspPlugin/CnoidInterface
+bash install-requisities-ubuntu.sh
+```
+
+ccmakeを用いてCnoidInterface他必要なプラグインを設定します．
 ```sh
 cd ~/choreonoid-2.2.0/
 ccmake .
 ```
+
+</details>
+
+### ccmakeによるビルド設定とビルド実行
 方向キーで`GRASP_PLUGINS`を選択し，
 Enterキーを押してから以下のように記述します．これは`~/choreonoid-1.7.0/ext/graspPlugin/`配下のうちビルドしたいプラグインを羅列したものです．
 ```
