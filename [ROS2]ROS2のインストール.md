@@ -50,7 +50,7 @@ echo -e "\nsource /opt/ros/foxy/setup.bash\n" >> ~/.bashrc
 </details>
 
 <details>
-<summary>ubuntu20.04</summary>
+<summary>ubuntu24.04</summary>
 
 ```sh
 echo -e "\nsource /opt/ros/jazzy/setup.bash\n" >> ~/.bashrc
