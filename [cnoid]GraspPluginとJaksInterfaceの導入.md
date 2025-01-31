@@ -1,5 +1,5 @@
 # はじめに
-本実験室のロボットシステムを動作させるためにはChoreonoidに`GraspPlugin`と`CnoidInterface`プラグインを導入する必要があります．
+本実験室のロボットシステムを動作させるためにはChoreonoidに`GraspPlugin`と`JaksInterface`プラグインを導入する必要があります．
 ここではその手順を示します．
 
 なお前提として以下の2つのセットアップが必要となるので済ませておいてください．
@@ -18,9 +18,16 @@
 ### ソースコードのダウンロードと必須パッケージのインストール
 この手順を行う前にあらかじめGitHubとSSH接続を確立しておく必要があります．[このページ](https://github.com/graspPlugin/wiki/wiki/GitHub%E3%81%A8%E3%81%AESSH%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A)を参考にあらかじめ接続しておきましょう．
 
+なお、ubuntu20.04環境とubuntu24.04環境では少し操作が異なります。
+特にブランチ選択に気をつけてください。
+
 ソースファイルのダウンロード
 ```sh
 cd ~/choreonoid-1.7.0/ext/
+git clone git@github.com:graspPlugin/grasp-plugin.git graspPlugin
+```
+```sh
+cd ~/choreonoid-2.2.0/ext/
 git clone git@github.com:graspPlugin/grasp-plugin.git graspPlugin
 ```
 前提ソフトウェアのインストール
@@ -33,26 +40,39 @@ bash ./graspPlugin/Grasp/install-requisities-ubuntu.sh
 cd graspPlugin/
 git checkout ubuntu-2004_premaster
 ```
+```sh
+cd graspPlugin/
+git checkout ubuntu-2404_main
+```
 
 ### ビルド
 GraspPluginを含めた状態でchoreonoidを再ビルドします．
-一旦`choreonoid-1.7.0`ディレクトリに移動しcmakeを実行
+一旦`choreonoid`ディレクトリに移動しcmakeを実行
 ```sh
 cd ~/choreonoid-1.7.0/
 cmake .
 make -j16
 ```
+```sh
+cd ~/choreonoid-2.2.0/
+cmake .
+make -j16
+```
 
-# CnoidInterfaceの導入
-### CnoidInterfaceとは？
-`CnoidInterface`とはChoreonoid上で`rcs-ros2`と通信を行いロボットシステムを制御するためのプラグインです．
+# JaksInterfaceの導入
+### JaksInterfaceとは？
+`JaksInterface`とはChoreonoid上で`rcs-ros2`と通信を行いロボットシステムを制御するためのプラグインです．
 
 現在は`GraspPlugin`やその他プラグインの機能を使いつつ開発を行っています．
 
 ### 必須パッケージのインストール
-`CnoidInterface`に必要な必須パッケージをインストールします．
+`JaksInterface`に必要な必須パッケージをインストールします．
 ```sh
 cd ~/choreonoid-1.7.0/ext/graspPlugin/CnoidInterface
+bash install-requisities-ubuntu.sh
+```
+```sh
+cd ~/choreonoid-2.2.0/ext/graspPlugin/CnoidInterface
 bash install-requisities-ubuntu.sh
 ```
 
@@ -62,6 +82,10 @@ ccmakeを用いてCnoidInterface他必要なプラグインを設定します．
 cd ~/choreonoid-1.7.0/
 ccmake .
 ```
+```sh
+cd ~/choreonoid-2.2.0/
+ccmake .
+```
 方向キーで`GRASP_PLUGINS`を選択し，
 Enterキーを押してから以下のように記述します．これは`~/choreonoid-1.7.0/ext/graspPlugin/`配下のうちビルドしたいプラグインを羅列したものです．
 ```
@@ -69,14 +93,16 @@ Grasp;GeometryHandler;PRM;TaskBase;ROS2;CnoidInterface;JaksInterface
 ```
 記述後に再びEnterキーを押します．
 
-方向キーで`BUILD_GEOMETRY_EXE`と`BUILD_POSE_SEQ_PLUGIN`を選択し，
+方向キーで`BUILD_GEOMETRY_EXE`を選択し，
 Enterキーを押して`ON`に切り替えます．
+
+ubuntu24.04環境の場合、`BUILD_POSE_SEQ_PLUGIN`も選択し`ON`にしてください。
 
 `c`->`e`->`c`->`e`->`g`の順にキーに押します．
 
 再度choreonoidをビルドします．
 ```sh
-make
+make -j16
 ```
 
 # 動作確認
