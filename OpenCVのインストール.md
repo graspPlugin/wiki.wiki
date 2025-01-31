@@ -19,8 +19,15 @@ sudo apt update && sudo apt install -y cmake g++ wget unzip
 ```sh
 # ホームディレクトリへ移動
 cd
-# ソースコードをダウンロード(どちらかを選択)
+# ソースコードをダウンロード
 wget -O opencv.zip https://github.com/opencv/opencv/archive/4.2.0.zip
+# ダウンロードしたzipファイルを解凍
+unzip opencv.zip
+```
+```sh
+# ホームディレクトリへ移動
+cd
+# ソースコードをダウンロード
 wget -O opencv.zip https://github.com/opencv/opencv/archive/4.10.0.zip
 # ダウンロードしたzipファイルを解凍
 unzip opencv.zip
@@ -30,7 +37,13 @@ unzip opencv.zip
 ```sh
 # 解凍したディレクトリへ移動
 cd opencv-4.2.0
+```
+```sh
+# 解凍したディレクトリへ移動
 cd opencv-4.10.0
+```
+
+```sh
 # buildディレクトリを作成し移動
 mkdir build && cd build
 # cmake
