@@ -8,11 +8,14 @@
 pwd
 ```
 
+現在ubuntu20.04のサポート終了予告に伴いubunt24.04へのアップデート作業中です。
+下記環境表をもとに対応するchoreonoidのバージョンを選択してください。
+
 # 環境
 |-|version|
 |:---:|:---:|
-| Ubuntu | 20.04 |
-|Choreonoid|1.7.0|
+| Ubuntu | 20.04 | 24.04 |
+|Choreonoid|1.7.0|2.2.0|
 
 # Choreonoidのインストール
 
