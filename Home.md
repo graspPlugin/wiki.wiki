@@ -2,12 +2,13 @@
 本実験室のロボットシステムを動作させるためには，rcs-ros2とChoreonoidが必要となります．
 
 前提となる環境は以下に示す通りです．
-現在ubuntu20.04のサポート終了予告に伴いubunt24.04へのアップデート作業中です。 下記環境表をもとに対応するchoreonoid,ROS2のバージョンを選択してください。
+現在ubuntu20.04のサポート終了予告に伴いubunt24.04へのアップデート作業中です。 下記環境表をもとに対応するchoreonoid,ROS2,OpenCVのバージョンを選択してください。
 |-|version|-|
 |:---:|:---:|:---:|
 | Ubuntu | 20.04 | 24.04|
 |ROS2 | Foxy| Jazzy |
 |Choreonoid | 1.7.0|2.2.0|
+|OpenCV | 4.2.0|4.10.0|
 
 以下はそれらのセットアップ方法です．上から順に行ってください．
 * [rcs_ros2のインストール](https://github.com/graspPlugin/wiki/wiki/rcs_ros2%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
