@@ -27,14 +27,25 @@ cd
 ```sh
 wget https://choreonoid.org/_downloads/82c0099aa3492a273519e1906ea56e54/choreonoid-1.7.0.zip
 ```
+バージョン2.2.0
+```sh
+wget https://choreonoid.org/_downloads/a2dce3a4e92a511ba45c7ef0094f72ab/choreonoid-2.2.0.zip
+```
 ZIPファイルの解凍
 ```sh
 unzip choreonoid-1.7.0.zip
+```
+```sh
+unzip choreonoid-2.2.0.zip
 ```
 開発ツールと依存ソフトウェアのインストール
 ```sh
 cd ~/choreonoid-1.7.0/
 misc/script/install-requisites-ubuntu-18.04.sh
+```
+```sh
+cd ~/choreonoid-2.2.0/
+misc/script/install-requisites-ubuntu-24.04.sh
 ```
 choreonoid本体のビルド（インストール）
 ```sh
@@ -49,6 +60,10 @@ sudo make install
 それを実行し起動確認を行う．
 ```sh
 cd ~/choreonoid-1.7.0
+bin/choreonoid
+```
+```sh
+cd ~/choreonoid-2.2.0
 bin/choreonoid
 ```
 
@@ -73,6 +88,9 @@ sudo rm /usr/local/bin/choreonoid
 先ほどビルドしたchoreonoidへのシンボリックリンクを作成
 ```sh
 sudo ln -s /home/robotlab/choreonoid-1.7.0/bin/choreonoid /usr/local/bin/choreonoid
+```
+```sh
+sudo ln -s /home/robotlab/choreonoid-2.2.0/bin/choreonoid /usr/local/bin/choreonoid
 ```
 作成したリンクの確認
 ```sh
