@@ -6,7 +6,7 @@
 # 目次
 + [環境](#anchor1)
 + [ROS2のインストール](#anchor2)
-+ [OpenCV4.2.0のインストール](#install_opencv)
++ [OpenCVのインストール](#install_opencv)
 + [Dynamixel SDKのインストール](#install_dxl)
 + [rcs-ros2のインストール](#anchor3)
 
@@ -19,8 +19,8 @@
 # <a name = anchor2>ROS2のインストール</a>
 [このページ](https://github.com/graspPlugin/wiki/wiki/%5BROS2%5DROS2%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にROS2をシステムにインストールする．
 
-# <a name=install_opencv>OpenCV4.2.0のインストール</a>
-[このページ](https://github.com/graspPlugin/wiki/wiki/OpenCV4.2.0%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にOpenCVをシステムにインストールする．
+# <a name=install_opencv>OpenCVのインストール</a>
+[このページ](https://github.com/graspPlugin/wiki/wiki/OpenCV%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にOpenCVをシステムにインストールする．
 
 # <a name=install_dxl>Dynamixel SDKのインストール</a>
 グリッパで使用しているサーボモータ`Dynamixel`の開発用キットをインストールする．
