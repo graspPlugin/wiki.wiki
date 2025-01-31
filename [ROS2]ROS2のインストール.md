@@ -22,25 +22,41 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-a
 ### APTパッケージリストの更新とROS2のインストール
 <details>
 <summary>ubuntu20.04</summary>
+
 ```sh
 sudo apt update && sudo apt install -y ros-foxy-desktop
 ```
+
 </details>
+
 <details>
 <summary>ubuntu24.04</summary>
+
 ```sh
 sudo apt update && sudo apt install -y ros-jazzy-desktop
 ```
+
 </details>
 
 ### パスの設定
 端末を開いた際にROS2用のコマンドを使用できるようにする．
+<details>
+<summary>ubuntu20.04</summary>
+
 ```sh
 echo -e "\nsource /opt/ros/foxy/setup.bash\n" >> ~/.bashrc
 ```
+
+</details>
+
+<details>
+<summary>ubuntu20.04</summary>
+
 ```sh
 echo -e "\nsource /opt/ros/jazzy/setup.bash\n" >> ~/.bashrc
 ```
+
+</details>
 
 上を入力後，現在開いている端末を閉じ再度開く．
 <details>
