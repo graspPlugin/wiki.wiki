@@ -1,10 +1,10 @@
 UbuntuへのROS2のインストール手順を示す．
 
 # 環境
-|-|version|
-|:---:|:---:|
-| Ubuntu | 20.04 |
-|ROS2 | Foxy|
+|-|version|-|
+|:---:|:---:|:---:|
+| Ubuntu | 20.04 |24.04|
+|ROS2 | Foxy|Jazzy|
 
 # ROS2のインストール
 ### APTリポジトリの追加
@@ -23,11 +23,17 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-a
 ```sh
 sudo apt update && sudo apt install -y ros-foxy-desktop
 ```
+```sh
+sudo apt update && sudo apt install -y ros-jazzy-desktop
+```
 
 ### パスの設定
 端末を開いた際にROS2用のコマンドを使用できるようにする．
 ```sh
 echo -e "\nsource /opt/ros/foxy/setup.bash\n" >> ~/.bashrc
+```
+```sh
+echo -e "\nsource /opt/ros/jazzy/setup.bash\n" >> ~/.bashrc
 ```
 
 上を入力後，現在開いている端末を閉じ再度開く．
