@@ -25,13 +25,13 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-a
 ```sh
 sudo apt update && sudo apt install -y ros-foxy-desktop
 ```
-<\details>
+</details>
 <details>
 <summary>ubuntu24.04</summary>
 ```sh
 sudo apt update && sudo apt install -y ros-jazzy-desktop
 ```
-<\details>
+</details>
 
 ### パスの設定
 端末を開いた際にROS2用のコマンドを使用できるようにする．
