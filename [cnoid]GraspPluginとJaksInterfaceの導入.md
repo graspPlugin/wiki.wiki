@@ -56,6 +56,13 @@ make -j16
 ```sh
 cd ~/choreonoid-2.2.0/
 cmake .
+# ccmakeでオプションを設定
+ccmake ..
+```
+ここでビルドオプションの画面が表示されるので，方向キーで`ENABLE_BACKWARD_COMPATIBILITY`を選択し， Enterキーを押して`ON`に切り替える．
+
+`c`->`g`キーを押し設定変更を適用する．
+```sh
 make -j16
 ```
 
