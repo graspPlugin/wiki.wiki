@@ -12,7 +12,7 @@ OS: Ubuntu 24.04 : 4.10.0
 # インストール
 ### 前提パッケージのインストール
 ```
-sudo apt update && sudo apt install -y cmake g++ wget unzip
+sudo apt update && sudo apt install -y cmake g++ wget unzip cmake-curses-gui
 ```
 
 ### OpenCVのソースコードのダウンロード
