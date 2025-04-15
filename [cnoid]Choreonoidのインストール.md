@@ -26,34 +26,58 @@ pwd
 ```sh
 cd
 ```
+
+<details>
+<summary>ubuntu20.04</summary>
+
 バージョン1.7.0のZIPファイルをダウンロード
+
 ```sh
 wget https://choreonoid.org/_downloads/82c0099aa3492a273519e1906ea56e54/choreonoid-1.7.0.zip
 ```
-バージョン2.2.0
-```sh
-wget https://choreonoid.org/_downloads/a2dce3a4e92a511ba45c7ef0094f72ab/choreonoid-2.2.0.zip
-```
+
 ZIPファイルの解凍
+
 ```sh
 unzip choreonoid-1.7.0.zip
 ```
-```sh
-unzip choreonoid-2.2.0.zip
-```
+
 開発ツールと依存ソフトウェアのインストール
+
 ```sh
 cd ~/choreonoid-1.7.0/
 misc/script/install-requisites-ubuntu-18.04.sh
 ```
+
+</details>
+
+<details>
+<summary>ubuntu24.04</summary>
+
+バージョン2.2.0のZIPファイルをダウンロード
+
+```sh
+wget https://choreonoid.org/_downloads/a2dce3a4e92a511ba45c7ef0094f72ab/choreonoid-2.2.0.zip
+```
+
+ZIPファイルの解凍
+
+```sh
+unzip choreonoid-2.2.0.zip
+```
+
+開発ツールと依存ソフトウェアのインストール
+
 ```sh
 cd ~/choreonoid-2.2.0/
 misc/script/install-requisites-ubuntu-24.04.sh
 ```
+</details>
+
 choreonoid本体のビルド（インストール）
 ```sh
 cmake .
-make -j16
+make -j32
 sudo make install
 ```
 
@@ -61,14 +85,26 @@ sudo make install
 インストールで生成したchoreonoidの実行ファイルは`~/choreonoid-1.7.0/bin`に配置される．
 
 それを実行し起動確認を行う．
+
+<details>
+<summary>ubuntu20.04</summary>
+
 ```sh
 cd ~/choreonoid-1.7.0
 bin/choreonoid
 ```
+
+</details>
+
+<details>
+<summary>ubuntu24.04</summary>
+
 ```sh
 cd ~/choreonoid-2.2.0
 bin/choreonoid
 ```
+
+</details>
 
 ### bin/choreonoidへのシンボリックリンク作成
 現状のままだと，カレントディレクトリによってchoreonoidを起動するためのコマンドを適宜変えないといけない．
@@ -89,16 +125,28 @@ which choreonoid
 sudo rm /usr/local/bin/choreonoid
 ```
 先ほどビルドしたchoreonoidへのシンボリックリンクを作成
+
+<details>
+<summary>ubuntu20.04</summary>
+
 ```sh
 sudo ln -s /home/robotlab/choreonoid-1.7.0/bin/choreonoid /usr/local/bin/choreonoid
 ```
+</details>
+
+<details>
+<summary>ubuntu24.04</summary>
+
 ```sh
 sudo ln -s /home/robotlab/choreonoid-2.2.0/bin/choreonoid /usr/local/bin/choreonoid
 ```
+
+</details>
+
 作成したリンクの確認
 ```sh
 readlink /usr/local/bin/choreonoid
-# /home/robotlab/choreonoid-1.7.0/bin/choreonoid
+# /home/robotlab/choreonoid-*.*.0/bin/choreonoid
 ```
 
 # 参考文献

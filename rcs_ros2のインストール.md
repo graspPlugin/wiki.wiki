@@ -48,24 +48,31 @@ sudo make install
 cd
 git clone git@github.com:graspPlugin/rcs-ros2.git rcs_ros2
 ```
-ブランチ切り替え
+ブランチ切り替え&前提ソフトウェアのインストール
 ubuntu20.04の場合は`ubuntu_2004_master`を、ubuntu24.04の場合は`ubuntu_2404_main`ブランチを使用します。
+
+<details>
+<summary>ubuntu20.04</summary>
+
 ```sh
 cd ~/rcs_ros2/
 git switch ubuntu_2004_master
+bash script/install-requisites-ubuntu-20.04.sh
 ```
+
+</details>
+
+<details>
+<summary>ubuntu24.04</summary>
+
 ```sh
 cd ~/rcs_ros2/
 git switch ubuntu_2404_main
-```
-
-必要な前提ソフトウェアをスクリプトファイルを用いてインストールする．
-```sh
-bash script/install-requisites-ubuntu-20.04.sh
-```
-```sh
 bash script/install-requisites-ubuntu-24.04.sh
 ```
+
+</details>
+
 最後に`colcon`を用いてビルドを行う．
 ```sh
 colcon build
