@@ -82,7 +82,7 @@ sudo make install
 ```
 
 ### 動作確認（起動）
-インストールで生成したchoreonoidの実行ファイルは`~/choreonoid-1.7.0/bin`に配置される．
+インストールで生成したchoreonoidの実行ファイルは`~/choreonoid-*.*.0/bin`に配置される．
 
 それを実行し起動確認を行う．
 
