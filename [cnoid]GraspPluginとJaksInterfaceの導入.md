@@ -73,7 +73,7 @@ git checkout ubuntu-2404_main
 cd ~/choreonoid-2.2.0/
 cmake .
 # ccmakeでオプションを設定
-ccmake ..
+ccmake .
 ```
 ここでビルドオプションの画面が表示されるので，方向キーで`ENABLE_BACKWARD_COMPATIBILITY`を選択し， Enterキーを押して`ON`に切り替える．
 
