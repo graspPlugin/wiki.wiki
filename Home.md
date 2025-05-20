@@ -13,6 +13,7 @@
 以下はそれらのセットアップ方法です．上から順に行ってください．
 * [rcs_ros2のインストール](https://github.com/graspPlugin/wiki/wiki/rcs_ros2%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
 * [Choreonoidのインストール](https://github.com/graspPlugin/wiki/wiki/%5Bcnoid%5DChoreonoid%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
+* [graspPluginのインストール](https://github.com/graspPlugin/wiki/wiki/%5Bcnoid%5DGraspPlugin%E3%81%A8JaksInterface%E3%81%AE%E5%B0%8E%E5%85%A5)
 
 ### C++によるROS2開発
 ROS2 FoxyとC++を用いた開発のための記事です．
