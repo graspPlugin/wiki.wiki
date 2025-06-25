@@ -96,7 +96,7 @@ make -j16
 `JaksInterface`に必要な必須パッケージをインストールします．
 
 <details>
-<summary>ubuntu24.04</summary>
+<summary>ubuntu20.04</summary>
 
 ```sh
 cd ~/choreonoid-1.7.0/ext/graspPlugin/CnoidInterface
