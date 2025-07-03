@@ -1391,11 +1391,11 @@ translationMoveAtPalm(para, 0.05, [0.1, 0, 0])
 
 + **rotationMoveAtPalm($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ euler, $`\textcolor{mediumblue}{\text{list}}`$ axis_offset=[0, 0, 0],  
 　　　　　　　　　　　$`\textcolor{mediumblue}{\text{list}}`$ palm_offset=[0, 0, 0], $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True, $`\textcolor{mediumblue}{\text{bool}}`$ check_coll=True)**  
-手先座標系の軸を回転軸として，指定した角度だけロボットを回転動作させる.　  
+手先座標系の軸を回転軸として，指定した角度だけロボットを回転動作させる.　 回転軌道の補間を行わない． 
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
-　③list euler:　回転角度.　（１×３）配列のハンド座標系[x軸周り,y軸回り,z軸回り].　単位は[deg].  
+　③list euler:　回転角度.　（１×３）配列の手先座標系[x軸周り,y軸回り,z軸回り].　単位は[deg].  
 　④list axis_offset:　回転軸の手先からのオフセット量.（１×３）配列の手先座標系[x,y,z].　単位は[m].  
 　⑤list palm_offset:　手先のオフセット量.　（１×３）配列の手先座標系[x,y,z].　単位は[m].  
 　⑥list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
@@ -1435,7 +1435,7 @@ rotationMoveAtPalm(para, 1, euler=[0, 0, 45], axis_offset=[0.02, 0, 0], palm_off
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
-　③list euler:　回転角度.　（１×３）配列のハンド座標系[x軸周り,y軸回り,z軸回り].　単位は[deg].  
+　③list euler:　回転角度.　（１×３）配列の手先座標系[x軸周り,y軸回り,z軸回り].　単位は[deg].  
 　④list axis_offset:　回転軸の手先からのオフセット量.（１×３）配列の手先座標系[x,y,z].　単位は[m].  
 　⑤list palm_offset:　回転中の手先のオフセット量.　（１×３）配列の手先座標系[x,y,z].　単位は[m].  
 　⑥list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
@@ -1472,7 +1472,7 @@ movePoseAtPalm(para, 1, euler=[0, 0, 90], axis_offset=[0.2, 0, 0], palm_offset=[
 :arrow_forward: 引数:  
 　①JaksInterface gp7:　ロボットインターフェース.  
 　②int servo_power:　動作スピードを決める値.　値が大きいほど動作スピードが上がる.　上限値(デフォルト)は10[%].  
-　③list euler:　回転角度.　（１×３）配列のハンド座標系[x軸周り,y軸回り,z軸回り].　単位は[deg].  
+　③list euler:　回転角度.　（１×３）配列の手先座標系[x軸周り,y軸回り,z軸回り].　単位は[deg].  
 　④list axis_offset:　回転軸の手先からのオフセット量.（１×３）配列の手先座標系[x,y,z].　単位は[m].  
 　⑤list palm_offset:　回転中の手先のオフセット量.　（１×３）配列の手先座標系[x,y,z].　単位は[m].  
 　⑥list thresh_forces:　現在の力覚値からの相対量を指定する.　相対分を足した/引いた力覚値が力覚上限値となる.  
