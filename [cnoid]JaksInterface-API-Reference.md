@@ -405,10 +405,10 @@ if is_successful:
 </details><br><br>
 
 + **getCameraDepthValue($`\textcolor{mediumblue}{\text{int}}`$ x, $`\textcolor{mediumblue}{\text{int}}`$ y)**  
-指定したピクセルのdepth値を取得する．デフォルトで画像中央のdepth値を取得できる．
+指定したピクセルのdepth値を取得する．デフォルトで画像中央のdepth値を取得できる．  
 :arrow_forward: 引数:  
-　①int x:　画像座標系の座標x(0~640)．デフォルトは320
-　②int y:　画像座標系の座標x(0~480)．デフォルトは240
+　①int x:　画像座標系の座標x(0\~640)．デフォルトは320 
+　②int y:　画像座標系の座標x(0\~480)．デフォルトは240  
 :arrow_heading_up: 返り値:  
 　①bool:　depth値取得の成否.  
 　　・True:　成功.  
@@ -431,8 +431,8 @@ if is_successful:
 </details><br><br>
 
 + **setCameraParameter($`\textcolor{mediumblue}{\text{int}}`$ parameter, $`\textcolor{mediumblue}{\text{int}}`$ value)**  
-カメラのパラメータを設定する. 
-**Realsense移行後はこの関数は使用できません**
+~カメラのパラメータを設定する.~   
+**Realsense移行後はこの関数は使用できません**   
 :arrow_forward: 引数:  
 　①int parameter:　設定するパラメータ.  
 　　・AUTOFOCUS:　オートフォーカスモードの設定.  
