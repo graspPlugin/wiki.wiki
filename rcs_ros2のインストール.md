@@ -42,7 +42,8 @@ sudo make install
 ```
 
 # <a name=install_rs2>librealsenseのインストール</a>
-[このページ](https://github.com/graspPlugin/wiki/wiki/%5BROS2%5DROS2%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にROS2をシステムにインストールする．
+(ubuntu24.04システム構成限定)
+[このページ](https://github.com/graspPlugin/wiki/wiki/librealsense%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にlibrealsense2をシステムにインストールする．
 
 # <a name=anchor3>rcs-ros2のインストール</a>
 
