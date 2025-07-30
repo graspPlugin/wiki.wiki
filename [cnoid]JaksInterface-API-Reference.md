@@ -350,8 +350,89 @@ if is_successful:
 ```
 </details><br><br>
 
++ **getCameraDepth()**  
+Depth画像を取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①bool:　Depth画像取得の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+　②array:　カメラ画像.  
+　③array:　カメラ内部パラメータ行列.  
+　④array:　レンズ歪み係数.    
+
+<details><summary>サンプルコード</summary>
+
+```python
+from cnoid.JaksInterface import *
+import cv2
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Camera.realModeReady()
+para.Camera.setMode(REAL_MODE)
+is_successful, img, K_mtx, dist_coef = para.Camera.getCameraDepth()
+if is_successful:
+    cv2.imwrite("/home/robotlab/para_sample_depth.png", img)
+```
+</details><br><br>
+
++ **getCameraInfrared()**  
+赤外線画像を取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①bool:　赤外線画像取得の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+　②array:　カメラ画像.  
+　③array:　カメラ内部パラメータ行列.  
+　④array:　レンズ歪み係数.    
+
+<details><summary>サンプルコード</summary>
+
+```python
+from cnoid.JaksInterface import *
+import cv2
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Camera.realModeReady()
+para.Camera.setMode(REAL_MODE)
+is_successful, img, K_mtx, dist_coef = para.Camera.getCameraInfrared()
+if is_successful:
+    cv2.imwrite("/home/robotlab/para_sample_infrared.png", img)
+```
+</details><br><br>
+
++ **getCameraDepthValue($`\textcolor{mediumblue}{\text{int}}`$ x, $`\textcolor{mediumblue}{\text{int}}`$ y)**  
+指定したピクセルのdepth値を取得する．デフォルトで画像中央のdepth値を取得できる．
+:arrow_forward: 引数:  
+　①int x:　画像座標系の座標x(0~640)．デフォルトは320
+　②int y:　画像座標系の座標x(0~480)．デフォルトは240
+:arrow_heading_up: 返り値:  
+　①bool:　depth値取得の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+　②float:　depth値
+
+<details><summary>サンプルコード</summary>
+
+```python
+from cnoid.JaksInterface import *
+import cv2
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Camera.realModeReady()
+para.Camera.setMode(REAL_MODE)
+is_successful, depth = para.Camera.getCameraDepthValue()
+if is_successful:
+    print(depth)
+```
+</details><br><br>
+
 + **setCameraParameter($`\textcolor{mediumblue}{\text{int}}`$ parameter, $`\textcolor{mediumblue}{\text{int}}`$ value)**  
-カメラのパラメータを設定する.  
+カメラのパラメータを設定する. 
+**Realsense移行後はこの関数は使用できません**
 :arrow_forward: 引数:  
 　①int parameter:　設定するパラメータ.  
 　　・AUTOFOCUS:　オートフォーカスモードの設定.  
