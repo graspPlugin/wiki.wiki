@@ -83,7 +83,7 @@ ccmake .
 
 ### ビルド
 ```sh
-make -j16
+make -j$(nproc)
 ```
 
 # JaksInterfaceの導入
@@ -144,7 +144,7 @@ ubuntu24.04環境の場合、`BUILD_POSE_SEQ_PLUGIN`も選択し`ON`にしてく
 
 再度choreonoidをビルドします．
 ```sh
-make -j16
+make -j$(nproc)
 ```
 
 # 動作確認
