@@ -27,10 +27,9 @@ sudo apt-get install libssl-dev libusb-1.0-0-dev libudev-dev pkg-config libgtk-3
 cd
 # ソースコードをクローン
 git clone https://github.com/IntelRealSense/librealsense.git
-# パーミッション設定&パッチ
+# パーミッション設定
 cd librealsense
 ./scripts/setup_udev_rules.sh
-./scripts/patch-realsense-ubuntu-lts-hwe.sh
 ```
 
 ### ビルドオプションの設定
