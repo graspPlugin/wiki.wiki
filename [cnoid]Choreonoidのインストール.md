@@ -77,7 +77,7 @@ misc/script/install-requisites-ubuntu-24.04.sh
 choreonoid本体のビルド（インストール）
 ```sh
 cmake .
-make -j32
+make -j$(nproc)
 sudo make install
 ```
 
