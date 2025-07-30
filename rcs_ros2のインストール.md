@@ -8,6 +8,7 @@
 + [ROS2のインストール](#anchor2)
 + [OpenCVのインストール](#install_opencv)
 + [Dynamixel SDKのインストール](#install_dxl)
++ [librealsenseのインストール](#install_rs2)
 + [rcs-ros2のインストール](#anchor3)
 
 # <a name = anchor1>環境</a>
@@ -39,6 +40,9 @@ make
 # システムへのインストール
 sudo make install
 ```
+
+# <a name=install_rs2>librealsenseのインストール</a>
+[このページ](https://github.com/graspPlugin/wiki/wiki/%5BROS2%5DROS2%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参考にROS2をシステムにインストールする．
 
 # <a name=anchor3>rcs-ros2のインストール</a>
 
