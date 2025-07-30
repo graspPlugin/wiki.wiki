@@ -15,7 +15,6 @@ OS: Ubuntu 24.04
 # インストール
 ### 前提パッケージのインストール
 ```
-
 sudo apt-get update && sudo apt-get upgrade && sudo apt-get dist-upgrade
 
 sudo apt-get install libssl-dev libusb-1.0-0-dev libudev-dev pkg-config libgtk-3-dev libglfw3-dev libgl1-mesa-dev libglu1-mesa-dev v4l-utils at
