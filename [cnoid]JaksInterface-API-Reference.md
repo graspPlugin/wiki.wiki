@@ -430,6 +430,34 @@ if is_successful:
 ```
 </details><br><br>
 
++ **getDepthArray($`\textcolor{mediumblue}{\text{int}}`$ ltx, $`\textcolor{mediumblue}{\text{int}}`$ lty, $`\textcolor{mediumblue}{\text{int}}`$ rbx, $`\textcolor{mediumblue}{\text{int}}`$ rby)**  
+指定した範囲のdepth配列を取得する．  
+:arrow_forward: 引数:  
+　①int ltx:　画像座標系の左上座標x(0\~640)．  
+　②int lty:　画像座標系の左上座標y(0\~480)．  
+　③int rbx:　画像座標系の右下座標x(0\~640)．  
+　④int rby:　画像座標系の右下座標y(0\~480)．  
+:arrow_heading_up: 返り値:  
+　①bool:　depth値取得の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+　②array<float>:　depth値の配列
+
+<details><summary>サンプルコード</summary>
+
+```python
+from cnoid.JaksInterface import *
+import cv2
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
+para.Camera.realModeReady()
+para.Camera.setMode(REAL_MODE)
+is_successful, depth = para.Camera.getDepthArray(100, 150, 200, 250)
+if is_successful:
+    print(depth)
+```
+</details><br><br>
+
 + **setCameraParameter($`\textcolor{mediumblue}{\text{int}}`$ parameter, $`\textcolor{mediumblue}{\text{int}}`$ value)**  
 ~カメラのパラメータを設定する.~   
 **Realsense移行後はこの関数は使用できません**   
