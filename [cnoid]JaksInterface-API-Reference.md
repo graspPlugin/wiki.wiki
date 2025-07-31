@@ -407,8 +407,8 @@ if is_successful:
 + **getCameraDepthValue($`\textcolor{mediumblue}{\text{int}}`$ x, $`\textcolor{mediumblue}{\text{int}}`$ y)**  
 指定したピクセルのdepth値を取得する．デフォルトで画像中央のdepth値を取得できる．  
 :arrow_forward: 引数:  
-　①int x:　画像座標系の座標x(0\~640)．デフォルトは320  
-　②int y:　画像座標系の座標x(0\~480)．デフォルトは240  
+　①int x:　画像座標系の座標x(0\~1280)．デフォルトは640  
+　②int y:　画像座標系の座標x(0\~720)．デフォルトは360  
 :arrow_heading_up: 返り値:  
 　①bool:　depth値取得の成否.  
 　　・True:　成功.  
@@ -433,10 +433,10 @@ if is_successful:
 + **getDepthArray($`\textcolor{mediumblue}{\text{int}}`$ ltx, $`\textcolor{mediumblue}{\text{int}}`$ lty, $`\textcolor{mediumblue}{\text{int}}`$ rbx, $`\textcolor{mediumblue}{\text{int}}`$ rby)**  
 指定した範囲のdepth配列を取得する．  
 :arrow_forward: 引数:  
-　①int ltx:　画像座標系の左上座標x(0\~640)．  
-　②int lty:　画像座標系の左上座標y(0\~480)．  
-　③int rbx:　画像座標系の右下座標x(0\~640)．  
-　④int rby:　画像座標系の右下座標y(0\~480)．  
+　①int ltx:　画像座標系の左上座標x(0\~1280)．  
+　②int lty:　画像座標系の左上座標y(0\~720)．  
+　③int rbx:　画像座標系の右下座標x(0\~1280)．  
+　④int rby:　画像座標系の右下座標y(0\~720)．  
 :arrow_heading_up: 返り値:  
 　①bool:　depth値取得の成否.  
 　　・True:　成功.  
