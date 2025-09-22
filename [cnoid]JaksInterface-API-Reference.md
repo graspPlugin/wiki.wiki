@@ -458,14 +458,14 @@ if is_successful:
 ```
 </details><br><br>
 
-+ **setCameraParameter($`\textcolor{mediumblue}{\text{int}}`$ parameter, $`\textcolor{mediumblue}{\text{int}}`$ value)**  
-~カメラのパラメータを設定する.~   
-**Realsense移行後はこの関数は使用できません**   
++ **changeDepthFilter($`\textcolor{mediumblue}{\text{int}}`$ filter_mode)**  
+depthの穴埋めフィルタを設定する.     
 :arrow_forward: 引数:  
-　①int parameter:　設定するパラメータ.  
-　　・AUTOFOCUS:　オートフォーカスモードの設定.  
-　　・FOCAL_LENGTH:　焦点距離の設定.  
-　②int value:　パラメータの詳細情報を指定する.  
+　①int filter_mode:　設定するフィルタ.  
+　　・-1:　フィルタの無効化.  
+　　・0:　左のピクセルで穴埋め.   
+　　・1:　周囲のピクセル値で最も遠い値で穴埋め.   
+　　・2:　周囲のピクセル値で最も近い値で穴埋め.   
 :arrow_heading_up: 返り値:  
 　①bool:　カメラパラメータ設定の成否.  
 　　・True:　成功.  
