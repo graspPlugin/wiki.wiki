@@ -479,9 +479,8 @@ from cnoid.JaksInterface import *
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.Camera.realModeReady()
 para.Camera.setMode(REAL_MODE)
-para.Camera.setCameraParameter(para.Camera.AUTOFOCUS, 0)  # オートフォーカスを無効化
-para.Camera.setCameraParameter(para.Camera.AUTOFOCUS, 1)  # オートフォーカスを有効化
-para.Camera.setCameraParameter(para.Camera.FOCAL_LENGTH, 100)  # 焦点距離の設定値(0〜225)を100に設定
+para.Camera.changeDepthFilter(-1)  # 無効化
+para.Camera.changeDepthFilter(1)  # デフォルトのフィルタ
 ```
 </details><br><br>
 
