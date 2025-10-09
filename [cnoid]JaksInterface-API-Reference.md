@@ -247,8 +247,8 @@ para.Gripper.moveGripper("open", [0])  # パラレルグリッパを最大まで
 para.Gripper.moveGripper("open_width", [50])  # パラレルグリッパを50mm開く
 para.Gripper.moveGripper("close", [200])  # パラレルグリッパを200pwmで閉じる
 para.Gripper.moveGripper("close_low", [0])  # パラレルグリッパを弱め力（120pwm）で閉じる
-para.Gripper.moveGripper("close_middle", [0])  # パラレルグリッパを中くらいの力（300pwm）で閉じる
-para.Gripper.moveGripper("close_high", [0])  # パラレルグリッパを強めの力（350pwm）で閉じる
+para.Gripper.moveGripper("close_middle", [0])  # パラレルグリッパを中くらいの力（300pwm or 500pwm）で閉じる
+para.Gripper.moveGripper("close_high", [0])  # パラレルグリッパを強めの力（350pwm or 750pwm）で閉じる
 
 chuck = JaksInterface.createJaksInterface("/gp7_chuck/", "gp7_chucktergripper")
 chuck.Gripper.realModeReady()
