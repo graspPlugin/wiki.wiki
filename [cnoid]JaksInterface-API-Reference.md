@@ -1151,8 +1151,8 @@ para.rosNameSpace()
 　①String order: 　コンベアベルトの動作指令.    
 　　 1. start: コンベアベルトを動かす.  
      2. stop: コンベアベルトを止める.  
-     3. forward: コンベア回転方向を前進に設定.
-     4. backward: コンベア回転方向を後退に設定.
+     3. forward: コンベア回転方向を前進に設定.  
+     4. backward: コンベア回転方向を後退に設定.  
      5. es: 緊急停止.  
 :arrow_heading_up: 返り値:  
 　①bool:　指令送信の成否.  
