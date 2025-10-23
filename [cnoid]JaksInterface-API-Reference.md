@@ -12,6 +12,7 @@
    + [ロボット動作指令](#anchor2_1)
    + [IRGripper指令](#anchor2_2)
    + [ビジョンシステム](#anchor2_3)
+   + [その他](#anchor2_4)
 
 # <a name = "anchor1">JaksInterface</a>
 ## <a name = "anchor1_1">インターフェース作成</a>
@@ -1141,6 +1142,57 @@ from cnoid.JaksInterface import *
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.GP7.setMode(SIM_MODE)
 para.rosNameSpace()
+```
+</details><br><br>
+
++ **moveConveyor($`\textcolor{mediumblue}{\text{string}}`$ order)**  
+コンベアベルトを動かす指令を送る.  
+:arrow_forward: 引数:  
+　①String order: 　コンベアベルトの動作指令.    
+　　 1. start: コンベアベルトを動かす.  
+     2. stop: コンベアベルトを止める.  
+     3. forward: コンベア回転方向を前進に設定.
+     4. backward: コンベア回転方向を後退に設定.
+     5. es: 緊急停止.  
+:arrow_heading_up: 返り値:  
+　①bool:　指令送信の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+
+<details><summary>サンプルコード</summary>
+
+```python  
+from cnoid.JaksInterface import *  
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")  
+
+para.Conveyor.moveConveyor("forward") # コンベア回転方向を前進に設定(まだ動かない)  
+para.Conveyor.moveConveyor("start") # コンベアベルトはここで動く  
+
+para.Conveyor.moveConveyor("stop") # コンベアベルトを止める  
+
+```
+</details><br><br>
+
++ **getConveyorState()**  
+コンベアベルトの状態を取得する.  
+:arrow_forward: 引数:  
+　なし.  
+:arrow_heading_up: 返り値:  
+　①string:　コンベアベルトの状態.  
+　　 1. STOP : コンベアベルトが停止  
+     2. MOVE_FORWARD : コンベアベルトが前進中  
+     3. MOVE_BACKWARD : コンベアベルトが後退中  
+
+<details><summary>サンプルコード</summary>
+
+```python  
+from cnoid.JaksInterface import *  
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")  
+
+print(para.Conveyor.getConveyorState())
+
 ```
 </details><br><br>
 
