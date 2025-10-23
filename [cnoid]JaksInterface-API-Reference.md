@@ -1149,11 +1149,11 @@ para.rosNameSpace()
 コンベアベルトを動かす指令を送る.  
 :arrow_forward: 引数:  
 　①String order: 　コンベアベルトの動作指令.    
-　　 1. start: コンベアベルトを動かす.  
-     2. stop: コンベアベルトを止める.  
-     3. forward: コンベア回転方向を前進に設定.  
-     4. backward: コンベア回転方向を後退に設定.  
-     5. es: 緊急停止.  
+　　 1. start:      コンベアベルトを動かす.  
+　　 2. stop:       コンベアベルトを止める.  
+　　 3. forward:    コンベア回転方向を前進に設定.  
+　　 4. backward:   コンベア回転方向を後退に設定.  
+　　 5. es:         緊急停止.  
 :arrow_heading_up: 返り値:  
 　①bool:　指令送信の成否.  
 　　・True:　成功.  
@@ -1181,8 +1181,8 @@ para.Conveyor.moveConveyor("stop") # コンベアベルトを止める
 :arrow_heading_up: 返り値:  
 　①string:　コンベアベルトの状態.  
 　　 1. STOP : コンベアベルトが停止  
-     2. MOVE_FORWARD : コンベアベルトが前進中  
-     3. MOVE_BACKWARD : コンベアベルトが後退中  
+　　 2. MOVE_FORWARD : コンベアベルトが前進中  
+　　 3. MOVE_BACKWARD : コンベアベルトが後退中  
 
 <details><summary>サンプルコード</summary>
 
