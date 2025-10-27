@@ -325,10 +325,11 @@ para.Camera.getMode()
 ```
 </details><br><br>
 
-+ **getCameraImage()**  
++ **getImage($`\textcolor{mediumblue}{\text{string}}`$ image_type)**  
 カメラ画像を取得する.  
+**GetCameraImage**と**GetCameraDepth**,**GetCameraInfrared**の統合版関数.これらの関数は非推奨となります.  
 :arrow_forward: 引数:  
-　なし.  
+　①string image_type:　カラー画像"color"か深度画像"depth",深度画像のカラー化"depth_color"を指定する.  
 :arrow_heading_up: 返り値:  
 　①bool:　カメラ画像取得の成否.  
 　　・True:　成功.  
@@ -346,63 +347,13 @@ import cv2
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.Camera.realModeReady()
 para.Camera.setMode(REAL_MODE)
-is_successful, img, K_mtx, dist_coef = para.Camera.getCameraImage()
+is_successful, img, K_mtx, dist_coef = para.Camera.getImage("color") # カラー画像
+is_successful, img_depth, K_mtx, dist_coef = para.Camera.getImage("depth") # デプス画像
+is_successful, img_depth_color, K_mtx, dist_coef = para.Camera.getImage("depth_color") # デプスのカラー化画像
 if is_successful:
     cv2.imwrite("/home/robotlab/para_sample_image.png", img)
-```
-</details><br><br>
-
-+ **getCameraDepth()**  
-Depth画像を取得する.  
-:arrow_forward: 引数:  
-　なし.  
-:arrow_heading_up: 返り値:  
-　①bool:　Depth画像取得の成否.  
-　　・True:　成功.  
-　　・False:　失敗.  
-　②array:　カメラ画像.  
-　③array:　カメラ内部パラメータ行列.  
-　④array:　レンズ歪み係数.    
-
-<details><summary>サンプルコード</summary>
-
-```python
-from cnoid.JaksInterface import *
-import cv2
-
-para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
-para.Camera.realModeReady()
-para.Camera.setMode(REAL_MODE)
-is_successful, img, K_mtx, dist_coef = para.Camera.getCameraDepth()
-if is_successful:
-    cv2.imwrite("/home/robotlab/para_sample_depth.png", img)
-```
-</details><br><br>
-
-+ **getCameraInfrared()**  
-赤外線画像を取得する.  
-:arrow_forward: 引数:  
-　なし.  
-:arrow_heading_up: 返り値:  
-　①bool:　赤外線画像取得の成否.  
-　　・True:　成功.  
-　　・False:　失敗.  
-　②array:　カメラ画像.  
-　③array:　カメラ内部パラメータ行列.  
-　④array:　レンズ歪み係数.    
-
-<details><summary>サンプルコード</summary>
-
-```python
-from cnoid.JaksInterface import *
-import cv2
-
-para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
-para.Camera.realModeReady()
-para.Camera.setMode(REAL_MODE)
-is_successful, img, K_mtx, dist_coef = para.Camera.getCameraInfrared()
-if is_successful:
-    cv2.imwrite("/home/robotlab/para_sample_infrared.png", img)
+    cv2.imwrite("/home/robotlab/para_sample_depth.png", img_depth)
+    cv2.imwrite("/home/robotlab/para_sample_depth_color.png", img_depth_color)
 ```
 </details><br><br>
 
