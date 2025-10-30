@@ -248,9 +248,9 @@ para.Gripper.moveGripper("open", [0])  # パラレルグリッパを最大まで
 para.Gripper.moveGripper("open_width", [50])  # パラレルグリッパを50mm開く
 para.Gripper.moveGripper("close", [200])  # パラレルグリッパを200pwmで閉じる
 para.Gripper.moveGripper("close_low", [0])  # パラレルグリッパを弱め力（120pwm）で閉じる
-para.Gripper.moveGripper("close_middle", [0])  # パラレルグリッパを中くらいの力（300pwm or 500pwm）で閉じる
-para.Gripper.moveGripper("close_high", [0])  # パラレルグリッパを強めの力（350pwm or 750pwm）で閉じる
-para.Gripper.moveGripper("grasp_by_current", [1.0])  # パラレルグリッパを1.0Aで閉じる paraなら0.1~1.8,paraSなら0.7~4.2の間
+para.Gripper.moveGripper("close_middle", [0])  # パラレルグリッパを中くらいの力（300pwm）で閉じる
+para.Gripper.moveGripper("close_high", [0])  # パラレルグリッパを強めの力（350pwm）で閉じる
+para.Gripper.moveGripper("grasp_by_current", [1.0])  # パラレルグリッパを1.0Aで閉じる paraなら0.1~1.7,paraSなら0.7~4.0の間
 para.Gripper.moveGripper("restart", [0])  # グリッパ再起動
 para.Gripper.moveGripper("servo_off", [0])  # グリッパの力を抜く
 
