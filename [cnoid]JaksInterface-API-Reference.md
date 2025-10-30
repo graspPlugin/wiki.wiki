@@ -251,6 +251,8 @@ para.Gripper.moveGripper("close_low", [0])  # パラレルグリッパを弱め�
 para.Gripper.moveGripper("close_middle", [0])  # パラレルグリッパを中くらいの力（300pwm or 500pwm）で閉じる
 para.Gripper.moveGripper("close_high", [0])  # パラレルグリッパを強めの力（350pwm or 750pwm）で閉じる
 para.Gripper.moveGripper("grasp_by_current", [1.0])  # パラレルグリッパを1.0Aで閉じる paraなら0.1~1.8,paraSなら0.7~4.2の間
+para.Gripper.moveGripper("restart", [0])  # グリッパ再起動
+para.Gripper.moveGripper("servo_off", [0])  # グリッパの力を抜く
 
 chuck = JaksInterface.createJaksInterface("/gp7_chuck/", "gp7_chucktergripper")
 chuck.Gripper.realModeReady()
