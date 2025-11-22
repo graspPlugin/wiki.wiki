@@ -253,7 +253,9 @@ para.Gripper.moveGripper("close_high", [0])  # パラレルグリッパを強め
 para.Gripper.moveGripper("grasp_by_current", [1.0])  # パラレルグリッパを1.0Aで閉じる paraなら0.1~1.7,paraSなら0.7~4.0の間
 para.Gripper.moveGripper("restart", [0])  # グリッパ再起動
 para.Gripper.moveGripper("servo_off", [0])  # グリッパの力を抜く
-para.Gripper.moveGripper("alt_tools_rotate", [2048])  # 追加ツールの回転(ポジション値，半回転)
+paraS.Gripper.moveGripper("alt_tools_rotate", [2048])  # 追加ツールの回転(ポジション値，半回転)
+paraS.Gripper.moveGripper("alt_tools_sensor_detect", [])  # センサが反応するまで回転
+paraS.Gripper.moveGripper("alt_tools_sensor_undetect", [])  # センサが反応しなくなるまで回転
 
 chuck = JaksInterface.createJaksInterface("/gp7_chuck/", "gp7_chucktergripper")
 chuck.Gripper.realModeReady()
@@ -1119,6 +1121,8 @@ para.rosNameSpace()
 from cnoid.JaksInterface import *  
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")  
+para.Conveyor.RealModeReady()
+para.Conveyor.setMode(REAL_MODE)
 
 para.Conveyor.moveConveyor("forward") # コンベア回転方向を前進に設定(まだ動かない)  
 para.Conveyor.moveConveyor("start") # コンベアベルトはここで動く  
@@ -1144,6 +1148,8 @@ para.Conveyor.moveConveyor("stop") # コンベアベルトを止める
 from cnoid.JaksInterface import *  
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")  
+para.Conveyor.RealModeReady()
+para.Conveyor.setMode(REAL_MODE)
 
 print(para.Conveyor.getConveyorState())
 
