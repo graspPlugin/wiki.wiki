@@ -246,6 +246,7 @@ para.Gripper.realModeReady()
 para.Gripper.setMode(REAL_MODE)
 para.Gripper.moveGripper("open", [0])  # パラレルグリッパを最大まで開く
 para.Gripper.moveGripper("open_width", [50])  # パラレルグリッパを50mm開く
+para.Gripper.moveGripper("speed_init", [20])  # パラレルグリッパをリセットしてから20mm開く
 para.Gripper.moveGripper("close", [200])  # パラレルグリッパを200pwmで閉じる
 para.Gripper.moveGripper("close_low", [0])  # パラレルグリッパを弱め力（120pwm）で閉じる
 para.Gripper.moveGripper("close_middle", [0])  # パラレルグリッパを中くらいの力（300pwm）で閉じる
