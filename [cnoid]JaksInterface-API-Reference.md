@@ -1158,12 +1158,11 @@ print(para.Conveyor.getConveyorState())
 </details><br><br>
 
 + **moveJig($`\textcolor{mediumblue}{\text{string}}`$ order)**  
-カートン組み立て治具を動かす指令を送る.  
+カートン組み立て治具を動かす指令を送る.  releaseの初期値は起動した時点の位置．
 :arrow_forward: 引数:  
 　①String order: 　カートン組み立て治具の動作指令.    
 　　 1. reboot:      再起動.  
-　　 2. catch:       弱い力で掴みに行く.  
-　　 3. assembly:    強い力で組み立てる.  
+　　 3. assembly:    組み立てる.  
 　　 4. release:   assemblyする前の位置まで戻る.  
 　　 5. servooff:         緊急停止.  
 :arrow_heading_up: 返り値:  
@@ -1177,7 +1176,6 @@ print(para.Conveyor.getConveyorState())
 from cnoid.JaksInterface import *  
 
 para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")  
-para.CartonJig.RealModeReady()
 para.CartonJig.setMode(REAL_MODE)
 
 para.CartonJig.moveJig("assembly")
