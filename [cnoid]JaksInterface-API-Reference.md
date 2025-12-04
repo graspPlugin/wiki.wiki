@@ -1157,6 +1157,36 @@ print(para.Conveyor.getConveyorState())
 ```
 </details><br><br>
 
++ **moveJig($`\textcolor{mediumblue}{\text{string}}`$ order)**  
+カートン組み立て治具を動かす指令を送る.  
+:arrow_forward: 引数:  
+　①String order: 　カートン組み立て治具の動作指令.    
+　　 1. reboot:      再起動.  
+　　 2. catch:       弱い力で掴みに行く.  
+　　 3. assembly:    強い力で組み立てる.  
+　　 4. release:   assemblyする前の位置まで戻る.  
+　　 5. servooff:         緊急停止.  
+:arrow_heading_up: 返り値:  
+　①bool:　指令送信の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+
+<details><summary>サンプルコード</summary>
+
+```python  
+from cnoid.JaksInterface import *  
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")  
+para.CartonJig.RealModeReady()
+para.CartonJig.setMode(REAL_MODE)
+
+para.CartonJig.moveConveyor("assembly")
+para.CartonJig.moveConveyor("release") 
+
+
+```
+</details><br><br>
+
 # <a name = "anchor2">Python Motion Module</a>
 ## <a name = "anchor2_1">ロボット動作指令</a>
 + **moveJ($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ joint_angles, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True,  
