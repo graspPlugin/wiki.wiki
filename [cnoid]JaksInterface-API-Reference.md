@@ -8,6 +8,7 @@
    + [干渉環境設定](#anchor1_6)
    + [ロボット動作指令](#anchor1_7)
    + [その他](#anchor1_8)
+   + [WRS2025治具関連](#anchor1_9)
 + [Python Motion Module](#anchor2)
    + [ロボット動作指令](#anchor2_1)
    + [IRGripper指令](#anchor2_2)
@@ -1102,6 +1103,8 @@ para.rosNameSpace()
 ```
 </details><br><br>
 
+## <a name = "anchor1_9">WRS2025治具関連</a>
+
 + **moveConveyor($`\textcolor{mediumblue}{\text{string}}`$ order)**  
 コンベアベルトを動かす指令を送る.  
 :arrow_forward: 引数:  
@@ -1158,7 +1161,7 @@ print(para.Conveyor.getConveyorState())
 </details><br><br>
 
 + **moveJig($`\textcolor{mediumblue}{\text{string}}`$ order)**  
-カートン組み立て治具を動かす指令を送る.  releaseの初期値は起動した時点の位置．
+カートン組み立て治具を動かす指令を送る.  releaseの初期値は起動した時点の位置．  
 :arrow_forward: 引数:  
 　①String order: 　カートン組み立て治具の動作指令.    
 　　 1. reboot:      再起動.  
