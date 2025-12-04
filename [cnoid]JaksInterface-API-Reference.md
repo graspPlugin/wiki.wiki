@@ -1180,8 +1180,8 @@ para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")
 para.CartonJig.RealModeReady()
 para.CartonJig.setMode(REAL_MODE)
 
-para.CartonJig.moveConveyor("assembly")
-para.CartonJig.moveConveyor("release") 
+para.CartonJig.moveJig("assembly")
+para.CartonJig.moveJig("release") 
 
 
 ```
