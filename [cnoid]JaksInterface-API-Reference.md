@@ -1188,6 +1188,33 @@ para.CartonJig.moveJig("release")
 ```
 </details><br><br>
 
+
++ **moveSupplyBox($`\textcolor{mediumblue}{\text{string}}`$ order)**  
+供給ボックス固定治具を動かす指令を送る.  
+:arrow_forward: 引数:  
+　①String order: 　供給ボックス固定治具の動作指令.    
+　　 1. push:      ボックスを押し込む．  
+　　 2. servooff_supply:      パワーオフ.  
+:arrow_heading_up: 返り値:  
+　①bool:　指令送信の成否.  
+　　・True:　成功.  
+　　・False:　失敗.  
+
+<details><summary>サンプルコード</summary>
+
+```python  
+from cnoid.JaksInterface import *  
+
+para = JaksInterface.createJaksInterface("/gp7_para/", "gp7_parallelgripper")  
+para.CartonJig.setMode(REAL_MODE)
+
+para.CartonJig.moveSupplyBox("push")
+para.CartonJig.moveSupplyBox("servooff_supply") 
+
+
+```
+</details><br><br>
+
 # <a name = "anchor2">Python Motion Module</a>
 ## <a name = "anchor2_1">ロボット動作指令</a>
 + **moveJ($`\textcolor{mediumblue}{\text{JaksInterface}}`$ gp7, $`\textcolor{mediumblue}{\text{int}}`$ servo_power, $`\textcolor{mediumblue}{\text{list}}`$ joint_angles, $`\textcolor{mediumblue}{\text{list}}`$ thresh_forces=[], $`\textcolor{mediumblue}{\text{bool}}`$ is_wait=True,  
